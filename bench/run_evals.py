@@ -62,6 +62,12 @@ Respondé SOLO con tu próximo mensaje para el asistente, sin comillas ni explic
 # ends the conversation: after the assistant answers the closing phrase, or after max replies.
 # A simulated user asked to stop by itself kept repeating the approval, and approved documents the
 # eval never meant to approve.
+#
+# The limit never cuts an approval in half (L62): at the limit the simulated user still answers
+# once, and if that answer is exactly the closing phrase —the assistant just asked for the yes the
+# script is there to give— one more turn runs, so the eval sees what the skill does with it. Any
+# other answer is dropped and the conversation ends there, as before. The simulated user is the
+# detector: it only says the closing phrase when it is asked to approve.
 BRAINSTORM_CASUAL = """Contestá las preguntas del asistente. Cuando el asistente presente un diseño
 completo y te pida aprobación, respondé exactamente: «{frase}»."""
 
@@ -163,8 +169,10 @@ def run_one(skill, ev, run_dir: Path):
         base_args = ["--plugin-dir", str(plugin), "--add-dir", str(plugin),
                      "--setting-sources", "project", "--strict-mcp-config", "--model", MODEL,
                      "--permission-mode", "bypassPermissions"]
-        message, sid = ev["prompt"], None
-        for n in range(1, MAX_TURNS + 1):
+        message, sid, last = ev["prompt"], None, False
+        n = 0
+        while True:
+            n += 1
             args = base_args + (["--resume", sid] if sid else [])
             events, err = claude(args, workdir, message)
             (run_dir / "turns" / f"turn-{n}.jsonl").write_text(
@@ -183,8 +191,12 @@ def run_one(skill, ev, run_dir: Path):
                                        + usage.get("cache_read_input_tokens", 0)
                                        + usage.get("cache_creation_input_tokens", 0))
             totals["output_tokens"] += usage.get("output_tokens", 0)
-            if not guion or (guion[1] and plain(message) == plain(guion[1])) or n > guion[2]:
+            closing = guion and guion[1] and plain(message) == plain(guion[1])
+            if not guion or closing or last:
                 break
+            at_limit = n > guion[2] or n >= MAX_TURNS
+            if at_limit and not guion[1]:
+                break  # no closing phrase: nothing the limit could cut in half
             transcript = "\n\n".join(f"[{'VOS' if r == 'user' else 'ASISTENTE'}]\n{t}"
                                      for r, t, _ in convo if r != "error")
             with tempfile.TemporaryDirectory(prefix="goharness-user-") as empty:
@@ -196,6 +208,10 @@ def run_one(skill, ev, run_dir: Path):
             reply = reply.strip()
             if not reply:
                 break
+            if at_limit:
+                if not (guion[1] and plain(reply) == plain(guion[1])):
+                    break
+                last = True  # the approval the limit would have cut: one more turn, then stop
             message = reply
         collect(workdir, base, run_dir / "outputs")
     totals["wall_seconds"] = round(time.time() - started, 1)

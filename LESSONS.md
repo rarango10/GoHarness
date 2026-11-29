@@ -42,7 +42,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L59](#l59--one-question-at-a-time-announced-four-asked--watching) | "One question at a time", announced; four asked | `watching` | 1 of 1 in the baseline; four passes since: the phase 3 evals and both features of each phase 6 run |
 | [L60](#l60--the-task-writer-carries-over-spec-gaps-already-resolved--open) | The task writer carries over spec gaps already resolved | `open` | seen in the phase 2 workflow test |
 | [L61](#l61--the-compound-criterion-detector-only-knows-spanish--resolved) | The compound-criterion detector only knows Spanish | `resolved` | 0.6.1 · one rule per language; on the real English specs, 4 false alarms → 0 |
-| [L62](#l62--an-eval-script-shorter-than-the-conversation-leaves-expectations-unevaluated--ready-to-apply) | An eval script shorter than the conversation leaves expectations unevaluated | **`ready to apply`** | `run_evals.py`, script of brainstorming 5 |
+| [L62](#l62--an-eval-script-shorter-than-the-conversation-leaves-expectations-unevaluated--resolved) | An eval script shorter than the conversation leaves expectations unevaluated | `resolved` | 0.6.1 · one approval turn past the limit; checked with a fake `claude`, confirmed for real by the 0.6.1 baseline |
 | [L63](#l63--the-contract-marks-are-still-in-spanish--open) | The contract marks are still in Spanish | `open` | requested by the maintainer; after phase 6 |
 | [L64](#l64--dod-checker-can-read-the-previous-features-commit--resolved) | `dod-checker` can read the previous feature's commit | `resolved` | phase 6 fixes · used by the Spanish run's first feature; the search only matters from a task's second round |
 | [L65](#l65--a-triagers-json-value-escaped-into-an-english-report--resolved) | A triager's JSON value escaped into an English report | `resolved` | phase 6 fixes · mapping in the triager and the glossary; checked on the next English feature |
@@ -515,7 +515,7 @@ identical, character for character.
 
 ---
 
-## L62 · An eval script shorter than the conversation leaves expectations unevaluated · `ready to apply`
+## L62 · An eval script shorter than the conversation leaves expectations unevaluated · `resolved`
 
 **What happened.** In the phase 3 evals (2026-09-30), brainstorming eval 5 left 2 expectations not
 evaluated: the skill presented the design in its 7th reply, and the runner ends the conversation
@@ -528,6 +528,16 @@ as a pass in a total.
 waiting for an approval that the eval's script is there to give: the cut has to come after it,
 whatever turn the design arrives in. And keep writing in the results README when an expectation
 couldn't be evaluated and why, as that run did.
+
+**Applied (0.6.1).** At the limit, `run_evals.py` lets the simulated user answer once more. If the
+answer is exactly the script's closing phrase, one more turn runs and the conversation ends there;
+any other answer is dropped and the cut is the old one. The simulated user is the detector —it
+only says the closing phrase when asked to approve—, so nothing guesses from the skill's text. A
+script without a closing phrase cuts as before, without that extra call. Checked without spending
+quota, with a fake `claude` on six conversations against the old runner: the case of this lesson
+went from 8 turns ending on "do you approve?" to 9 ending on the skill's answer to the yes; the
+other five end on the same turn with the same reply. The real check is brainstorming eval 5 in the
+0.6.1 baseline. The README half stays a practice, not code.
 
 ---
 
