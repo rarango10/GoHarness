@@ -41,7 +41,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--watching) | An approval that carries a verb to start starts the next step | `watching` | 2 of 2 in the 0.5.2 baseline, passed once in English |
 | [L59](#l59--one-question-at-a-time-announced-four-asked--watching) | "One question at a time", announced; four asked | `watching` | 1 of 1 in the baseline; four passes since: the phase 3 evals and both features of each phase 6 run |
 | [L60](#l60--the-task-writer-carries-over-spec-gaps-already-resolved--open) | The task writer carries over spec gaps already resolved | `open` | seen in the phase 2 workflow test |
-| [L61](#l61--the-compound-criterion-detector-only-knows-spanish--ready-to-apply) | The compound-criterion detector only knows Spanish | **`ready to apply`** | `check_specs.py` |
+| [L61](#l61--the-compound-criterion-detector-only-knows-spanish--resolved) | The compound-criterion detector only knows Spanish | `resolved` | 0.6.1 · one rule per language; on the real English specs, 4 false alarms → 0 |
 | [L62](#l62--an-eval-script-shorter-than-the-conversation-leaves-expectations-unevaluated--ready-to-apply) | An eval script shorter than the conversation leaves expectations unevaluated | **`ready to apply`** | `run_evals.py`, script of brainstorming 5 |
 | [L63](#l63--the-contract-marks-are-still-in-spanish--open) | The contract marks are still in Spanish | `open` | requested by the maintainer; after phase 6 |
 | [L64](#l64--dod-checker-can-read-the-previous-features-commit--resolved) | `dod-checker` can read the previous feature's commit | `resolved` | phase 6 fixes · used by the Spanish run's first feature; the search only matters from a task's second round |
@@ -485,7 +485,7 @@ with a plan that has a resolved gap.
 
 ---
 
-## L61 · The compound-criterion detector only knows Spanish · `ready to apply`
+## L61 · The compound-criterion detector only knows Spanish · `resolved`
 
 **What happened.** `check_specs.py` became bilingual in phase 2 for section names, but its detector
 of compound criteria (the mechanical check of [L31]) looks for a conjunction followed by a verb in
@@ -498,6 +498,20 @@ that is missing looks exactly like a spec that is fine.
 **What should be done.** Give the detector an English pattern —`and` followed by a second verb after
 `shall`— and check it against an English spec with a compound criterion planted on purpose: it has
 to go red.
+
+**It was worse than "never fires".** Run on the 24 criteria of the English run of phase 6, the old
+pattern raised 4 alarms, all false: its `and` followed by an English noun in -er ("a negative
+*integer*", "a whole *number*") inside the `WHEN` trigger — two events of one condition, not two
+behaviors. So in English it didn't just stay silent; it was noisy for the wrong reason.
+
+**Applied (0.6.1).** One pattern per language in `check_specs.py`. Spanish keeps its own (`y`, `e`,
+`además` + an infinitive) without `and`. English looks only after `SHALL`: an `and` followed by a
+word that isn't an article, a determiner or a number counts as a second verb ("save the row **and
+show** a confirmation"; "show the name **and the** amount" doesn't fire). Known false positive: two
+nouns without an article ("the date and amount"); it is a warning, not a block. Checked: a planted
+English spec flags its 3 compound criteria and none of its 4 quiet ones; the real English specs go
+from 4 false alarms to 0; the output on both saved bench runs (baseline 0.5.2 and phase 3) is
+identical, character for character.
 
 ---
 

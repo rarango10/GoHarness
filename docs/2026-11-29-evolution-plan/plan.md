@@ -223,18 +223,18 @@ Items 8, 9 and 11 are adopted as plain fixes inside each version. The rest are t
 - **Estimated bench quota:** 0.6.1 ~15 USD (a full baseline); 0.7 and 0.8 ~7 USD each (`specify`);
   0.9 ~15 USD (both skills); 0.10 depends on adapting the runner.
 
-[L6]: ../../LESSONS.md#l6--playwrights-mcp-could-pick-better-selectors--watching
-[L8]: ../../LESSONS.md#l8--gates-are-instructions-not-mechanisms--accepted-limit
-[L12]: ../../LESSONS.md#l12--dod-checker-trusts-that-a-passing-test-proves-what-it-claims--partially-resolved
-[L29]: ../../LESSONS.md#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--partially-resolved
-[L50]: ../../LESSONS.md#l50--a-requested-domain-skill-wasnt-invoked-the-contract-pointed-to-its-copy--open
-[L53]: ../../LESSONS.md#l53--dependency-security-has-no-step-it-was-seen-by-accident--partially-resolved
-[L58]: ../../LESSONS.md#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--watching
-[L60]: ../../LESSONS.md#l60--the-task-writer-carries-over-spec-gaps-already-resolved--open
-[L61]: ../../LESSONS.md#l61--the-compound-criterion-detector-only-knows-spanish--ready-to-apply
-[L62]: ../../LESSONS.md#l62--an-eval-script-shorter-than-the-conversation-leaves-expectations-unevaluated--ready-to-apply
-[L63]: ../../LESSONS.md#l63--the-contract-marks-are-still-in-spanish--open
-[L66]: ../../LESSONS.md#l66--a-closing-with-nothing-to-commit-leaves-no-trace--resolved
-[L69]: ../../LESSONS.md#l69--a-feature-that-needs-to-change-the-contract-has-no-route--open
-[L70]: ../../LESSONS.md#l70--the-plan-creates-guard-tasks--open
-[L72]: ../../LESSONS.md#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open
+[L6]: ../../LESSONS.md#status-index
+[L8]: ../../LESSONS.md#status-index
+[L12]: ../../LESSONS.md#status-index
+[L29]: ../../LESSONS.md#status-index
+[L50]: ../../LESSONS.md#status-index
+[L53]: ../../LESSONS.md#status-index
+[L58]: ../../LESSONS.md#status-index
+[L60]: ../../LESSONS.md#status-index
+[L61]: ../../LESSONS.md#status-index
+[L62]: ../../LESSONS.md#status-index
+[L63]: ../../LESSONS.md#status-index
+[L66]: ../../LESSONS.md#status-index
+[L69]: ../../LESSONS.md#status-index
+[L70]: ../../LESSONS.md#status-index
+[L72]: ../../LESSONS.md#status-index

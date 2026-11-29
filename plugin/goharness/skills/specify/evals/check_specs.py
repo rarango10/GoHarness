@@ -86,11 +86,25 @@ def es_placeholder(token: str) -> bool:
 # clausula queda con test y la otra sin, y dod-checker no tiene como decir "medio cumplido"
 # porque su veredicto es por criterio, no por clausula.
 #
-# Heuristico y con falsos positivos aceptables, igual que la lista de librerias de arriba: busca
-# una conjuncion seguida, mas adelante, de otro verbo en infinitivo. Un "y" que solo une dos
-# sustantivos ("el nombre y el monto") no dispara.
+# Heuristico y con falsos positivos aceptables, igual que la lista de librerias de arriba. Un
+# patron por idioma, porque cada uno marca el verbo distinto:
+#
+# - Español: una conjuncion seguida, mas adelante, de otro verbo en infinitivo. Un "y" que solo
+#   une dos sustantivos ("el nombre y el monto") no dispara.
+# - Inglés: el verbo no tiene terminacion que lo delate ("show", "keep"), asi que se mira lo que
+#   viene despues de un "and" que esta despues de SHALL: si no es un articulo, un determinante o
+#   un numero, se toma como otro verbo. "save the row and show a confirmation" dispara; "show the
+#   name and the amount" no. El "and" de la condicion ("WHEN the user presses Add and...") no
+#   cuenta: une dos eventos del disparador, no dos comportamientos. Falso positivo conocido: dos
+#   sustantivos sin articulo ("the date and amount"). Es un aviso, no un bloqueo.
+#
+# El "and" estuvo en el patron español hasta L61: ahi agarraba sustantivos ingleses terminados en
+# -er/-ar ("integer", "number") y en los specs en inglés daba falsos positivos en vez de avisos.
+_NO_VERBO_EN = (r"(?:the|a|an|its|their|his|her|our|your|my|this|that|these|those|each|every"
+                r"|all|any|some|no|both|either|neither|other|another|one|two|three|\d[\w.,]*)")
 COMPOUND_PATTERNS = [
-    (r"\b(?:y|e|además|and)\b[^.]{0,80}?\b\w+(?:ar|er|ir)\b", "conjunción + otro verbo"),
+    (r"\b(?:y|e|además)\b[^.]{0,80}?\b\w+(?:ar|er|ir)\b", "conjunción + otro verbo"),
+    (r"\bshall\b[^.]{0,120}?\band\s+(?!" + _NO_VERBO_EN + r"\b)\w+", "and + otro verbo (inglés)"),
 ]
 
 
