@@ -35,8 +35,9 @@ skill describes the default cycle, it does not impose it on a repo that already 
 ## Language
 
 The harness's instructions are in English; the project writes in its own language. **The project's
-language is the one the `Language` slot of its `CLAUDE.md` declares** (`<!-- ranura: idioma -->`);
-a contract from before that slot existed uses the language it is written in. In that language you
+language is the one the `Language` slot of its `CLAUDE.md` declares** (`<!-- slot: language -->`;
+in a contract seeded before 0.6.1 the mark is the Spanish `ranura: idioma`); a contract from before
+that slot existed uses the language it is written in. In that language you
 write every document of the cycle: prose, section titles and keywords. The keywords (`done`,
 `meets`, `Covers`, `Log`…) have a canonical English form and a Spanish alias; the glossary in
 `task-format` maps them.
@@ -70,19 +71,19 @@ is exactly what made taking the harness to another repo manual work.
 
 ## The four rules that hold the cycle up
 
-<!-- regla: single-producer -->
+<!-- rule: single-producer -->
 1. **A single producer per document.** The plan in `tasks.md` is written only by the
    `tasks-fanout` workflow; the e2e tests, only by `e2e-test-writer`; the e2e report, only by
    `e2e-triager`. Never by hand, never with another subagent.
 
-<!-- regla: progress-by-implementer -->
+<!-- rule: progress-by-implementer -->
 2. **Progress is written by whoever implements**, and only in the regions of the task they are
    doing: its `Status` cell and its `Log` block — plus the approval header of `tasks.md`, once,
    when the person confirms the plan. This is not an exception to the previous rule — they are
    different regions with different owners. The only thing forbidden is implementing while a
    `tasks-fanout` run is in flight.
 
-<!-- regla: task-is-the-unit -->
+<!-- rule: task-is-the-unit -->
 3. **The unit of step 5 is the task, not the phase.** Eleven tasks are eleven cycles, each closed
    by a `dod-checker` verdict and its approval. The gate between tasks is waived only with
    `implement-task`'s vocabulary (`--modo corrido`), never by inference; each task's verification
@@ -90,8 +91,8 @@ is exactly what made taking the harness to another repo manual work.
    verdict came out lower than `meets`— also waits for the yes, always: it is not "the next task",
    so `--modo corrido` does not reach it.
 
-<!-- regla: done-means-verified -->
-<!-- regla: verdict-on-a-state -->
+<!-- rule: done-means-verified -->
+<!-- rule: verdict-on-a-state -->
 4. **`done` means verified, and on a given state.** A task moves to `done` only when `dod-checker`
    returned `meets` and that verdict was recorded in its `Log`; any lesser result leaves it
    `in progress`. And that `meets` holds for the repo as it was when it was taken: it can become

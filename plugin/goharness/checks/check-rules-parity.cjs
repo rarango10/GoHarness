@@ -15,7 +15,7 @@
  * and the project seeded tomorrow is born with the old version. This script turns that into a red.
  *
  * **Rules are compared by tag, not by wording.** Every rule carries an invisible comment above it,
- * `<!-- regla: done-means-verified -->`, just like the slots carry `<!-- ranura: … -->`. Before,
+ * `<!-- rule: done-means-verified -->`, just like the slots carry `<!-- slot: … -->`. Before,
  * the identity was the bold title, and that was enough while everything was in one language; once
  * translated, "`hecho` significa verificado" and "`done` means verified" would be two different
  * rules. The tag is never translated.
@@ -30,7 +30,7 @@
  * The contract template exists in English and in Spanish, and the router is compared against both.
  *
  * **The two languages are compared by structure, not by wording.** The two contract templates have
- * to carry the same `regla` and `ranura` marks in the same order, and the same cycle table. Every
+ * to carry the same `rule` and `slot` marks in the same order, and the same cycle table. Every
  * template has to have its twin in the other language, with the same skeleton: the same heading
  * levels in the same order, and as many table rows and hidden comments. That catches the typical
  * drift —a section added in one language and forgotten in the other— without pretending to judge a
@@ -38,6 +38,11 @@
  *
  * Up to 0.5.2 it also compared the repo's own `CLAUDE.md`, which was the calculator's contract.
  * That file stayed in `GoHarness-es`.
+ *
+ * **The marks were in Spanish until 0.6.1** (`regla`, `ranura`, and the slots `idioma`,
+ * `correccion`, `higiene`; L63). Contracts seeded before keep them, and `harness-init` reads both
+ * forms there. But the plugin only writes the new one: an old mark in the router or in a contract
+ * template is a red, because the comparison below would skip it without a word.
  *
  * Usage: node plugin/goharness/checks/check-rules-parity.cjs
  * Exits 0 if there is parity, 1 if not.
@@ -64,7 +69,8 @@ for (const lang of LANGS) {
   };
 }
 
-const TAG = /^<!--\s*regla:\s*([\w-]+)\s*-->$/;
+const TAG = /^<!--\s*rule:\s*([\w-]+)\s*-->$/;
+const OLD_MARK = /<!--\s*(?:regla|ranura):\s*[\w-]+\s*-->/g;
 
 function read(source) {
   if (!fs.existsSync(source.file)) {
@@ -74,7 +80,7 @@ function read(source) {
   // HTML comments are dropped before parsing, except the rule tags. The template closes its rules
   // section with a "what does NOT go in this file" comment block that has its own bullets: they
   // are notes for whoever edits the template, not rules of the method.
-  return text.replace(/<!--(?!\s*regla:)[\s\S]*?-->/g, '');
+  return text.replace(/<!--(?!\s*rule:)[\s\S]*?-->/g, '');
 }
 
 /**
@@ -89,7 +95,7 @@ function rules(text, label, errors) {
   const lines = text.split('\n');
   const from = lines.findIndex((l) => TAG.test(l.trim()));
   if (from === -1) {
-    errors.push(`${label}: it has no \`<!-- regla: … -->\` tag.`);
+    errors.push(`${label}: it has no \`<!-- rule: … -->\` tag.`);
     return [];
   }
   const tags = [];
@@ -133,9 +139,9 @@ function cycleTable(text) {
   return rows;
 }
 
-/** The `regla` and `ranura` marks of a file, in order, as `regla:tdd`, `ranura:stack`… */
+/** The `rule` and `slot` marks of a file, in order, as `rule:tdd`, `slot:stack`… */
 function marks(raw) {
-  return [...raw.matchAll(/<!--\s*(regla|ranura):\s*([\w-]+)\s*-->/g)].map((m) => `${m[1]}:${m[2]}`);
+  return [...raw.matchAll(/<!--\s*(rule|slot):\s*([\w-]+)\s*-->/g)].map((m) => `${m[1]}:${m[2]}`);
 }
 
 /**
@@ -183,6 +189,13 @@ function setDifference(a, b) {
 
 function main() {
   const errors = [];
+
+  // --- The plugin writes only the new form of the marks ---
+  for (const source of Object.values(SOURCES)) {
+    const old = fs.readFileSync(source.file, 'utf8').match(OLD_MARK);
+    if (old) errors.push(`${source.label}: old form of a mark, write it as rule/slot: ${old.join(', ')}.`);
+  }
+
   const router = read(SOURCES.router);
   const routerRules = new Set(rules(router, SOURCES.router.label, errors));
   const routerTable = cycleTable(router);

@@ -4,14 +4,14 @@
 
 ## Idioma
 
-<!-- ranura: idioma -->
+<!-- slot: language -->
 Los documentos del ciclo —este archivo, los specs, los planes, los reportes y el backlog— se
 escriben en **<inglés | español: preguntá antes de completar>**, palabras clave incluidas. La charla
 no: cada persona habla en su idioma.
 
 ## Stack
 
-<!-- ranura: stack -->
+<!-- slot: stack -->
 - <stack: preguntá antes de completar. El lenguaje, el runner de tests y poco más. Las librerías
   concretas de cada feature se deciden en su `design.md`, no acá.>
 
@@ -20,7 +20,7 @@ no: cada persona habla en su idioma.
 Son **dos ranuras con propósitos distintos**. Conflacionarlas ensucia el veredicto de cada tarea,
 que es el registro durable de qué está hecho.
 
-<!-- ranura: correccion -->
+<!-- slot: correctness -->
 **Corrección** — la del paso 5 al cerrar una tarea, y la que corre `dod-checker` en el paso 6.
 Contesta «¿el código cumple los criterios de aceptación?». Typecheck y tests; nada más.
 
@@ -29,7 +29,7 @@ Contesta «¿el código cumple los criterios de aceptación?». Typecheck y test
 <comando de tests: preguntá antes de completar>
 ```
 
-<!-- ranura: higiene -->
+<!-- slot: hygiene -->
 **Higiene** — la del paso 8, una vez, sobre el estado final del repo. Contesta otra cosa: «¿el repo
 entero está sano con todo esto adentro?». Acá sí van lint, formato, build y el e2e.
 
@@ -38,7 +38,7 @@ entero está sano con todo esto adentro?». Acá sí van lint, formato, build y 
 repetí los de corrección y decilo — la ranura existe igual y se llena cuando aparezcan.>
 ```
 
-<!-- ranura: auditor -->
+<!-- slot: auditor -->
 **Auditor de dependencias** — lo corre el paso 8 para ver qué vulnerabilidades trajo la feature.
 Es informativo, no es parte de la higiene: bloquea solo lo que la feature introdujo.
 
@@ -74,7 +74,7 @@ el camino para ese tipo de feature.
 Todo el papeleo de una feature vive en `docs/AAAA-MM-DD-<feature>/`, salvo los specs de Playwright,
 que van en `end2end/` en la raíz porque son código y los tiene que ver `playwright.config.ts`.
 
-<!-- ranura: backlog -->
+<!-- slot: backlog -->
 **Backlog del proyecto:** <`docs/pendientes.md` —el default, se crea la primera vez que hace
 falta— o el tracker que ya use el proyecto (GitHub Issues, Jira): preguntá antes de completar>. Es
 el lugar de lo que aparece en una feature y le corresponde a otra.
@@ -90,45 +90,45 @@ sigue — solo lo nombra.
 
 ## Reglas
 
-<!-- regla: one-feature-at-a-time -->
+<!-- rule: one-feature-at-a-time -->
 - Una feature a la vez. No abrir frentes en paralelo.
-<!-- regla: tdd -->
+<!-- rule: tdd -->
 - TDD: test que falla → implementar → test que pasa.
-<!-- regla: no-needless-deps -->
+<!-- rule: no-needless-deps -->
 - No agregar dependencias sin necesidad.
-<!-- regla: single-producer -->
+<!-- rule: single-producer -->
 - **El plan lo escribe solo el workflow `tasks-fanout`**, nunca a mano ni con otro subagente: qué
   tareas existen, sus ids, su orden, su título y su `Cubre`. El workflow revisa en paralelo con
   agentes de solo lectura y materializa con un único escritor; planificar por afuera reintroduce el
   segundo escritor que eso elimina.
-<!-- regla: progress-by-implementer -->
+<!-- rule: progress-by-implementer -->
 - **El avance lo escribe quien implementa**, y solo en las regiones de la tarea que está haciendo:
   su celda de `Estado` y su bloque de `Registro` — más el encabezado de aprobación de `tasks.md`,
   una vez, cuando la persona confirma el plan. Son regiones distintas con dueños distintos. Lo único
   prohibido es implementar mientras hay una corrida de `tasks-fanout` en vuelo: entre que el scout
   lee y el escritor guarda, tu `hecho` se pierde.
-<!-- regla: done-means-verified -->
+<!-- rule: done-means-verified -->
 - **`hecho` significa verificado.** Una tarea pasa a `hecho` solo cuando `dod-checker` devolvió
   `cumple` y su `Registro` deja asentado ese veredicto; cualquier resultado menor la deja en
   `en curso`. Ese es el **DoD** del proyecto. La columna `Estado` es el registro durable de qué está
   terminado de verdad.
-<!-- regla: task-is-the-unit -->
+<!-- rule: task-is-the-unit -->
 - **La unidad del paso 5 es la tarea, no la fase.** Once tareas son once ciclos. La compuerta entre
   tareas se renuncia solo con el vocabulario de `implement-task` (`--modo corrido`), nunca por
   inferencia; que cada tarea se verifique y que un veredicto menor corte la corrida no se renuncian
   en ningún modo. Y la segunda ronda de una misma tarea —cuando un veredicto salió menor que
   `cumple`— también espera el sí, siempre, en cualquier modo: no es «la tarea siguiente», así que
   `--modo corrido` no la alcanza.
-<!-- regla: one-commit-per-task -->
+<!-- rule: one-commit-per-task -->
 - **Un commit por tarea, con su id en el mensaje.**
-<!-- regla: verdict-on-a-state -->
+<!-- rule: verdict-on-a-state -->
 - **Un veredicto se toma sobre un estado.** El `cumple` de `dod-checker` vale para el repo tal como
   estaba al tomarlo, y puede volverse falso sin que la tarea cambie una línea. Por eso el paso 8
   corre la higiene sobre el estado final, y un rojo ahí reabre la tarea afectada.
-<!-- regla: e2e-does-not-fix-code -->
+<!-- rule: e2e-does-not-fix-code -->
 - **El ciclo e2e no repara código.** `e2e-triager` diagnostica y rutea; si la causa es el código, la
   tarea baja a `en curso` y se arregla con el TDD de siempre.
-<!-- regla: change-enters-at-top -->
+<!-- rule: change-enters-at-top -->
 - **Un cambio entra por el documento más alto que toca.** Lo que a mitad de camino obliga a volver
   atrás —un criterio mal, un design que ya no describe lo que existe, una tarea que falta— no se
   arregla donde apareció: se clasifica y entra por el productor de ese documento (`specify` con una

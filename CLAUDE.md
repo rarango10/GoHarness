@@ -30,8 +30,9 @@ too — they cost quota, so only the skills you touched, one run per eval.
 
 - **Instructions in English; each project writes in its own language.** A template is two files
   (`assets/en/`, `assets/es/`); a keyword is two words (canonical + Spanish alias, in the glossary
-  of `task-format`). The contract literals stay in Spanish: `--modo …`, `--sin …`,
-  `<!-- ranura: … -->`, `<!-- regla: … -->`, the triager's JSON and `docs/pendientes.md`.
+  of `task-format`). The contract literals stay in Spanish: `--modo …`, `--sin …`, the triager's
+  JSON and `docs/pendientes.md`. The marks are `<!-- slot: … -->` and `<!-- rule: … -->` since
+  0.6.1; contracts from before keep the Spanish ones, and both are read.
 - **Don't edit the harness with a run of the cycle in flight** — afterwards you can't tell what
   caused what.
 - **Fewer rules, not more.** A lesson becomes a rule only if, without it, something that matters

@@ -43,7 +43,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L60](#l60--the-task-writer-carries-over-spec-gaps-already-resolved--open) | The task writer carries over spec gaps already resolved | `open` | seen in the phase 2 workflow test |
 | [L61](#l61--the-compound-criterion-detector-only-knows-spanish--resolved) | The compound-criterion detector only knows Spanish | `resolved` | 0.6.1 · one rule per language; on the real English specs, 4 false alarms → 0 |
 | [L62](#l62--an-eval-script-shorter-than-the-conversation-leaves-expectations-unevaluated--resolved) | An eval script shorter than the conversation leaves expectations unevaluated | `resolved` | 0.6.1 · one approval turn past the limit; checked with a fake `claude`, confirmed for real by the 0.6.1 baseline |
-| [L63](#l63--the-contract-marks-are-still-in-spanish--open) | The contract marks are still in Spanish | `open` | requested by the maintainer; after phase 6 |
+| [L63](#l63--the-contract-marks-are-still-in-spanish--resolved) | The contract marks are still in Spanish | `resolved` | 0.6.1 · `slot:` / `rule:` and three slot ids in English; old contracts read in both forms, not migrated |
 | [L64](#l64--dod-checker-can-read-the-previous-features-commit--resolved) | `dod-checker` can read the previous feature's commit | `resolved` | phase 6 fixes · used by the Spanish run's first feature; the search only matters from a task's second round |
 | [L65](#l65--a-triagers-json-value-escaped-into-an-english-report--resolved) | A triager's JSON value escaped into an English report | `resolved` | phase 6 fixes · mapping in the triager and the glossary; checked on the next English feature |
 | [L66](#l66--a-closing-with-nothing-to-commit-leaves-no-trace--resolved) | A closing with nothing to commit leaves no trace | `resolved` | phase 6 fixes · confirmed: the Spanish run's second brainstorming saw the first feature closed |
@@ -541,7 +541,7 @@ other five end on the same turn with the same reply. The real check is brainstor
 
 ---
 
-## L63 · The contract marks are still in Spanish · `open`
+## L63 · The contract marks are still in Spanish · `resolved`
 
 **What happened.** In phase 4 of the move the invisible marks of the contract —`<!-- ranura: … -->`
 and `<!-- regla: … -->`— were kept in Spanish in both templates, because they are contract: the
@@ -555,6 +555,23 @@ what it means, and the harness claims to be in English.
 bench fixture's `CLAUDE.md` (which means a new baseline). **To be decided:** how contracts seeded
 before the change are read — accepting both forms when reading, the same way the glossary does with
 keywords, is the obvious candidate.
+
+**Applied (0.6.1), with two decisions of the maintainer.** The marks are `<!-- slot: … -->` and
+`<!-- rule: … -->`, and the three Spanish slot ids moved too (`idioma` → `language`, `correccion`
+→ `correctness`, `higiene` → `hygiene`): changing only the word `ranura` would have left
+`slot: correccion`. And **old contracts are read, not migrated**: `harness-init` holds the old → new
+table and counts an old mark as the same mark, without proposing to rename it — nothing fails if it
+stays. So the bench fixture keeps its old marks on purpose, as the standing case of an old contract,
+and **this change needs no new baseline**.
+
+The parity guard had a hole this change would have opened: it only compares the marks it knows, so
+an old mark written the same way in both templates passed green. Now an old mark in the router or a
+contract template is a red of its own. Checked on copies: a rule tag written the old way, and an old
+slot mark added to both templates, each go red; the second went green with the previous guard. The
+old → new table, run on the three old contracts at hand (the fixture, `calc-en`, `calc-es`; 5, 17
+and 17 marks), leaves no mark unknown; the only template slot it doesn't find is the fixture's
+`language`, which the fixture never had. How the model applies the table is exercised the first
+time `harness-init` reviews an old contract.
 
 ---
 

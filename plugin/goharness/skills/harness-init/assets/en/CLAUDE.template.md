@@ -4,14 +4,14 @@
 
 ## Language
 
-<!-- ranura: idioma -->
+<!-- slot: language -->
 The cycle's documents —this file, the specs, the plans, the reports and the backlog— are written in
 **<English | Spanish: ask before filling in>**, keywords included. The chat is not bound by it: each
 person talks in their own language.
 
 ## Stack
 
-<!-- ranura: stack -->
+<!-- slot: stack -->
 - <stack: ask before filling in. The language, the test runner and little else. The concrete
   libraries of each feature are decided in its `design.md`, not here.>
 
@@ -20,7 +20,7 @@ person talks in their own language.
 They are **two slots with different purposes**. Conflating them muddies each task's verdict, which
 is the durable record of what is done.
 
-<!-- ranura: correccion -->
+<!-- slot: correctness -->
 **Correctness** — the one for step 5 when closing a task, and the one `dod-checker` runs in step 6.
 It answers "does the code meet the acceptance criteria?". Typecheck and tests; nothing else.
 
@@ -29,7 +29,7 @@ It answers "does the code meet the acceptance criteria?". Typecheck and tests; n
 <test command: ask before filling in>
 ```
 
-<!-- ranura: higiene -->
+<!-- slot: hygiene -->
 **Hygiene** — the one for step 8, once, on the final state of the repo. It answers something else:
 "is the whole repo healthy with all of this inside?". This is where lint, format, build and e2e go.
 
@@ -38,7 +38,7 @@ It answers "does the code meet the acceptance criteria?". Typecheck and tests; n
 correctness ones and say so — the slot exists anyway and gets filled when they show up.>
 ```
 
-<!-- ranura: auditor -->
+<!-- slot: auditor -->
 **Dependency auditor** — step 8 runs it to see which vulnerabilities the feature brought in.
 It is informative, not part of hygiene: it blocks only what the feature introduced.
 
@@ -74,7 +74,7 @@ it is the path for that kind of feature.
 All of a feature's paperwork lives in `docs/YYYY-MM-DD-<feature>/`, except the Playwright specs,
 which go in `end2end/` at the root because they are code and `playwright.config.ts` has to see them.
 
-<!-- ranura: backlog -->
+<!-- slot: backlog -->
 **Project backlog:** <`docs/pendientes.md` —the default, created the first time it is needed— or
 the tracker the project already uses (GitHub Issues, Jira): ask before filling in>. It is the place
 for what shows up in one feature and belongs to another.
@@ -89,44 +89,44 @@ it — it only names it.
 
 ## Rules
 
-<!-- regla: one-feature-at-a-time -->
+<!-- rule: one-feature-at-a-time -->
 - One feature at a time. Don't open parallel fronts.
-<!-- regla: tdd -->
+<!-- rule: tdd -->
 - TDD: failing test → implement → passing test.
-<!-- regla: no-needless-deps -->
+<!-- rule: no-needless-deps -->
 - Don't add dependencies without need.
-<!-- regla: single-producer -->
+<!-- rule: single-producer -->
 - **The plan is written only by the `tasks-fanout` workflow**, never by hand or with another
   subagent: which tasks exist, their ids, their order, their title and their `Covers`. The workflow
   reviews in parallel with read-only agents and materializes with a single writer; planning from
   outside reintroduces the second writer that this eliminates.
-<!-- regla: progress-by-implementer -->
+<!-- rule: progress-by-implementer -->
 - **Progress is written by whoever implements**, and only in the regions of the task they are
   doing: its `Status` cell and its `Log` block — plus the approval header of `tasks.md`, once, when
   the person confirms the plan. They are different regions with different owners. The only thing
   forbidden is implementing while a `tasks-fanout` run is in flight: between the scout reading and
   the writer saving, your `done` gets lost.
-<!-- regla: done-means-verified -->
+<!-- rule: done-means-verified -->
 - **`done` means verified.** A task moves to `done` only when `dod-checker` returned `meets` and
   its `Log` records that verdict; any lesser result leaves it `in progress`. That is the project's
   **DoD**. The `Status` column is the durable record of what is truly finished.
-<!-- regla: task-is-the-unit -->
+<!-- rule: task-is-the-unit -->
 - **The unit of step 5 is the task, not the phase.** Eleven tasks are eleven cycles. The gate
   between tasks is waived only with `implement-task`'s vocabulary (`--modo corrido`), never by
   inference; each task's verification and the stop on a lesser verdict are never waived, in any
   mode. And the second round of the same task —when a verdict came out lower than `meets`— also
   waits for the yes, always, in any mode: it is not "the next task", so `--modo corrido` does not
   reach it.
-<!-- regla: one-commit-per-task -->
+<!-- rule: one-commit-per-task -->
 - **One commit per task, with its id in the message.**
-<!-- regla: verdict-on-a-state -->
+<!-- rule: verdict-on-a-state -->
 - **A verdict is taken on a state.** `dod-checker`'s `meets` holds for the repo as it was when it
   was taken, and it can become false without the task changing a line. That is why step 8 runs
   hygiene on the final state, and a red there reopens the affected task.
-<!-- regla: e2e-does-not-fix-code -->
+<!-- rule: e2e-does-not-fix-code -->
 - **The e2e cycle does not fix code.** `e2e-triager` diagnoses and routes; if the cause is the code,
   the task drops to `in progress` and is fixed with the usual TDD.
-<!-- regla: change-enters-at-top -->
+<!-- rule: change-enters-at-top -->
 - **A change enters through the highest document it touches.** Whatever forces going back midway —a
   wrong criterion, a design that no longer describes what exists, a missing task— is not fixed where
   it showed up: it is classified and enters through that document's producer (`specify` with a

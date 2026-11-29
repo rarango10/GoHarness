@@ -110,8 +110,9 @@ its `CLAUDE.md`. `harness-init` asks for it first.
   glossary is in the `task-format` skill.
 
 A few literals stay in Spanish in every project, because they are part of the contract and older
-projects depend on them: the modes `--modo corrido` and `--modo autonomo`, the slot markers
-`<!-- ranura: … -->` and the backlog file `docs/pendientes.md`.
+projects depend on them: the modes `--modo corrido` and `--modo autonomo`, and the backlog file
+`docs/pendientes.md`. The contract's invisible markers (`<!-- slot: … -->`, `<!-- rule: … -->`)
+were in Spanish until 0.6.1: a contract seeded before keeps them, and the harness reads both forms.
 
 ---
 

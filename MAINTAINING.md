@@ -78,10 +78,11 @@ copies —the router talks to the harness, the template to the project being bor
 name the same rules and the same producers. Fixing a rule on one side breaks nothing visible: the
 next seeded project is born with the old version. The guard compares:
 
-- each rule by its invisible tag (`<!-- regla: done-means-verified -->`): every tag of the router
+- each rule by its invisible tag (`<!-- rule: done-means-verified -->`): every tag of the router
   has to exist in both contract templates, and a rule without a tag is a red;
 - the producer of each step of the cycle table;
-- the two contract templates: same `regla` and `ranura` marks in the same order;
+- the two contract templates: same `rule` and `slot` marks in the same order — and no mark in its
+  old Spanish form (`regla`, `ranura`) in them or in the router;
 - each template against its twin: same heading levels, as many table rows and hidden comments.
 
 It compares structure, not wording: it catches a section added in one language and forgotten in
@@ -113,9 +114,14 @@ its `CLAUDE.md`. Keeping both working means four things when you edit:
   one agent writes it and another reads it, and if they disagree the chain breaks without any
   visible error.
 - **Some literals are never translated**, because they are contract and older projects depend on
-  them: the modes (`--modo corrido`, `--modo autonomo`, `--sin plan` and its siblings), the marks
-  `<!-- ranura: … -->` and `<!-- regla: … -->`, the triager's JSON (`ruteo`, `aFase2`, `aTDD`,
-  `aSpecify`, `indeterminado`, `causa`) and `docs/pendientes.md`.
+  them: the modes (`--modo corrido`, `--modo autonomo`, `--sin plan` and its siblings), the
+  triager's JSON (`ruteo`, `aFase2`, `aTDD`, `aSpecify`, `indeterminado`, `causa`) and
+  `docs/pendientes.md`.
+- **The contract marks moved to English in 0.6.1** ([L63](LESSONS.md#status-index)): `<!-- slot: … -->` and
+  `<!-- rule: … -->`, with the slots `language`, `correctness` and `hygiene` renamed. The plugin
+  writes only the new form —the parity guard turns an old one red—, and `harness-init` reads both
+  in contracts seeded before, without proposing to rename them. The bench fixture keeps the old
+  form on purpose: it is the case that proves the old form is still read.
 - **Trigger phrases go in both languages** in each skill's `description`
   (`'let's write the spec / escribamos el spec'`): the description is what triggers the skill, so a
   phrase only in English leaves a Spanish speaker without it.

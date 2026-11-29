@@ -65,12 +65,17 @@ Look at five things:
 4. **The configs** from the "What to seed" section exist, say what they have to say, **and their
    dependency is installed** — run the doctor from the section below, don't inspect it by eye.
 5. **Every slot of the template exists in the contract, with its mark.** The template marks the
-   slots that the cycle's steps read with an invisible comment, `<!-- ranura: auditor -->`. Look
+   slots that the cycle's steps read with an invisible comment, `<!-- slot: auditor -->`. Look
    for every mark of `assets/<lang>/CLAUDE.template.md` in the project's `CLAUDE.md`: if one is missing,
    that slot doesn't exist yet —the template added it after the contract was written— and it is
    proposed, with its mark, like any other fix. If the slot is there but without the mark (written
    in another form, for example a table), only the mark is proposed: the project's wording is not
    touched.
+
+   **A contract seeded before 0.6.1 carries the marks in Spanish**: `ranura` for `slot`, `regla`
+   for `rule`, and three slot names, `idioma` = `language`, `correccion` = `correctness`,
+   `higiene` = `hygiene`. They are the same mark: a slot marked the old way is not missing, and
+   renaming it isn't proposed — nothing reads the difference.
 
 A change to the `CLAUDE.md` of a project that is already working is a change of contract: it is
 proposed and the yes is awaited. Don't apply it in one go.
@@ -135,8 +140,8 @@ rule of the contract and from then on nobody questions it again.
 Copy `assets/<lang>/CLAUDE.template.md` —`<lang>` is the language of the documents— to `CLAUDE.md` at the project root and fill the slots with what
 came out of the interview. The cycle table and the harness's rules **come already written**: they
 are the method's memory, not the project's decisions, and they are not reopened on every init.
-**The `<!-- ranura: … -->` marks stay**: they are invisible when reading, and they are what lets a
-future review know which slots the template added later.
+**The `<!-- slot: … -->` and `<!-- rule: … -->` marks stay**: they are invisible when reading, and
+they are what lets a future review know which slots the template added later.
 
 **The check before calling the step finished**, and it is mechanical on purpose:
 
