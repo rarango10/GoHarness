@@ -78,6 +78,13 @@ tests — which is exactly what a project working with TDD needs.
    was left uncovered.
 5. **Bound the scope**: include only what was agreed, and make explicit what stays out for now. One
    requirement too many is one feature too many that someone is going to build.
+
+   **If a container is part of the deliverable** —the feature ships an image that something else
+   starts: an orchestrator, a compose file, the CI—, starting it is a behavior with a criterion of
+   its own: `WHEN the container starts, THE SYSTEM SHALL answer 200 on /health`. It is one of those
+   cases where the exact value is the requirement, because whatever starts the container checks it:
+   say so. Without it, "the image builds" passes for "it works", and a container that dies on its
+   first connection to the database reaches `done`.
 6. **Reread every criterion looking for conjunctions, before presenting.** One criterion, one
    behavior: if it says "show two editable fields **and** a third read-only one", that is two
    criteria, not one. It is a short pass and it has to be done explicitly, because the cost of
