@@ -115,6 +115,14 @@ destaca la fila») necesita el código que produce el efecto corriendo: si la fe
 JavaScript de cliente, declará acá **con qué DOM de pruebas** se prueban esos criterios en el paso
 5 (en el stack `typescript-node`, jsdom por defecto).>
 
+<**Un criterio que hace cumplir la base se prueba contra la base real.** Una unicidad, una clave
+foránea, una columna obligatoria, una migración: un mock o un falso en memoria acepta la segunda
+fila idéntica sin quejarse, así que el test pasa y el criterio no queda verificado. Si el contrato
+lleva el bloque de servicios, decí acá **qué criterios corren contra el servicio real** —el que
+levanta el comando de corrección— y cómo arranca cada test de un estado conocido (una transacción
+que se deshace, un truncate, una base por archivo). La lógica que no necesita la base queda en
+funciones que se prueban sin ella.>
+
 <**«Lo confirma el e2e» no es una respuesta** para un criterio que va a estar en el `Cubre` de una
 tarea: el paso 7 arranca con todas las tareas ya en `hecho`, y una tarea no llega a `hecho` sin un
 `cumple` del paso 6. Si un criterio de efecto de verdad solo se puede probar navegando, decilo acá

@@ -117,6 +117,14 @@ highlighted") needs the code that produces the effect running: if the feature ha
 JavaScript, declare here **with which test DOM** those criteria are tested in step 5 (in the
 `typescript-node` stack, jsdom by default).>
 
+<**A criterion the database enforces is tested against the real database.** A uniqueness, a
+foreign key, a required column, a migration: a mock or an in-memory fake accepts the second
+identical row without complaint, so the test passes and the criterion isn't verified. If the
+contract carries the services block, say here **which criteria run against the real service** —the
+one the correctness command brings up— and how each test starts from a known state (a transaction
+rolled back, a truncate, a database per file). The logic that doesn't need the database stays in
+functions tested without it.>
+
 <**"The e2e confirms it" is not an answer** for a criterion that is going to be in a task's
 `Covers`: step 7 starts with every task already `done`, and a task doesn't reach `done` without a
 `meets` from step 6. If an effect criterion truly can only be tested by navigating, say so here
