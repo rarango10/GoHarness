@@ -80,6 +80,12 @@ Look at five things:
 A change to the `CLAUDE.md` of a project that is already working is a change of contract: it is
 proposed and the yes is awaited. Don't apply it in one go.
 
+**When a feature sends you here** (the router's class "the contract has to change"), the change it
+names goes first: a command, a slot, the Stack or a rule that the feature makes stop being true.
+Check it against the repo like any other sentence, and if it will only be true once a task lands —a
+build that doesn't exist yet—, write it as a conditional rather than as a present fact. Commit it on
+its own, and then name the step that was waiting, not step 1: the feature resumes where it stopped.
+
 ## The interview
 
 Before asking anything, **look at what's already there**: `package.json`, `pyproject.toml`,
@@ -228,7 +234,8 @@ work.
 
 Say in three lines what was left: the agreed stack, the two commands, and which configs you seeded
 (and whether Playwright stayed out because there is no interface yet). Then name **step 1**, the
-`brainstorming` skill: it is where the first feature comes in. Don't start it yourself.
+`brainstorming` skill: it is where the first feature comes in — or, if a feature sent you here, the
+step it was waiting at. Don't start it yourself.
 
 ## This skill's files
 

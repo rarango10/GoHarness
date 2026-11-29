@@ -130,7 +130,8 @@ it — it only names it.
 - **A change enters through the highest document it touches.** Whatever forces going back midway —a
   wrong criterion, a design that no longer describes what exists, a missing task— is not fixed where
   it showed up: it is classified and enters through that document's producer (`specify` with a
-  short amendment, `planning-tasks` for the plan), and cascades down. Every `meets` that relied on
+  short amendment, `planning-tasks` for the plan, `harness-init` in review mode for this file), and
+  cascades down. Every `meets` that relied on
   what was amended stops being valid, and its task goes back to `in progress` with the yes. What
   belongs to another feature goes to the project backlog. The classes and their paths are in the
   `goharness` router.

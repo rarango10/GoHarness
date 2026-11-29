@@ -121,9 +121,15 @@ progress (or in their step's report), put it in a class and name the path:
 | A decision is needed now | Is it impossible to continue without the person choosing? | `[decide now]` in `Follow-ups` |
 | It belongs to another feature | Is it another feature's code, or something cross-cutting: toolchain, runner, dependencies? | `[backlog]` in `Follow-ups`, and `close-feature` moves it to the project backlog |
 | The feature itself changed | Did the problem it solves change, or does the amendment leave much of the plan without a purpose? | `brainstorming`; the person decides whether this feature closes with what it has |
+| The contract has to change | Does this feature make a command, a slot, the Stack or a rule of `CLAUDE.md` stop being true? | `harness-init` in review mode, with the yes, before the next step that runs or reads what changes; then the feature resumes where it stopped |
 
 When in doubt between two classes, **the higher one**: treating a wrong criterion as a bug covers
 it up with code; treating a bug as a wrong criterion costs a short amendment.
+
+**The contract is the highest document of all**: every feature trusts it, and edited from inside a
+task it skips the only step that checks it against the repo. A design that needs it changed says
+so, and so does a task that runs into it; neither edits `CLAUDE.md`. It happened: a design decided
+the change "in the task that introduces it", and the plan handed `implement-task` a contract edit.
 
 **A major jump of the runner or the toolchain always belongs to another feature.** It invalidates
 every existing verdict at once, and its verification is a different one: that the whole suite stays

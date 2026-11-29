@@ -132,7 +132,8 @@ sigue — solo lo nombra.
 - **Un cambio entra por el documento más alto que toca.** Lo que a mitad de camino obliga a volver
   atrás —un criterio mal, un design que ya no describe lo que existe, una tarea que falta— no se
   arregla donde apareció: se clasifica y entra por el productor de ese documento (`specify` con una
-  enmienda corta, `planning-tasks` para el plan), y baja en cascada. Todo `cumple` que se apoyaba en
+  enmienda corta, `planning-tasks` para el plan, `harness-init` en modo revisión para este
+  archivo), y baja en cascada. Todo `cumple` que se apoyaba en
   lo enmendado deja de valer, y su tarea vuelve a `en curso` con el sí. Lo que le corresponde a otra
   feature va al backlog del proyecto. Las clases y sus caminos están en el router `goharness`.
 - <reglas propias de este proyecto: opcional, y solo las que valen para **toda** feature. Ej. «la

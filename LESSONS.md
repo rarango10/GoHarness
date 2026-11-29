@@ -49,7 +49,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L66](#l66--a-closing-with-nothing-to-commit-leaves-no-trace--resolved) | A closing with nothing to commit leaves no trace | `resolved` | phase 6 fixes · confirmed: the Spanish run's second brainstorming saw the first feature closed |
 | [L67](#l67--harness-init-installs-a-dependency-nobody-was-asked-about--resolved) | `harness-init` installs a dependency nobody was asked about | `resolved` | phase 6 fixes · confirmed: six dependencies installed, six in the Stack |
 | [L68](#l68--the-workflow-discovers-the-agent-prefix-by-failing-every-run--resolved) | The workflow discovers the agent prefix by failing, every run | `resolved` | phase 6 fixes · confirmed: the run got the prefix, no agent failed |
-| [L69](#l69--a-feature-that-needs-to-change-the-contract-has-no-route--open) | A feature that needs to change the contract has no route | `open` | 1 of 2 runs · the Spanish run took the right route without it; candidate: a ninth class of change |
+| [L69](#l69--a-feature-that-needs-to-change-the-contract-has-no-route--resolved) | A feature that needs to change the contract has no route | `resolved` | 0.6.1 · a ninth class, caught at step 5; exercised by the 0.7 gate, where `specify` joins if the design should catch it |
 | [L70](#l70--the-plan-creates-guard-tasks--open) | The plan creates guard tasks | `open` | 3 of 4 features; in the third, `dod-checker` itself pointed it out · merge them, or accept it |
 | [L71](#l71--the-person-is-offered-the-look-after-saying-close--resolved) | The person is offered the look after saying "close" | `resolved` | phase 6 fixes · `verify-e2e` offers the look; checked on the next navigable feature |
 | [L72](#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open) | Approvals are asked in prose; AI-DLC asks them as a choice | `open` | seen trying AI-DLC 2.10.0 · without hooks; the bench runner is adapted first |
@@ -715,7 +715,7 @@ and 11 agents — 1 scout, 1 initial plan, 8 reviewers, 1 writer — with no fai
 
 ---
 
-## L69 · A feature that needs to change the contract has no route · `open`
+## L69 · A feature that needs to change the contract has no route · `resolved`
 
 **What happened.** The first feature's T9 added a build, so the contract's hygiene and e2e commands
 had to change. The design said the change was "applied with its own yes, in the task that introduces
@@ -737,6 +737,23 @@ the one config a task changed (`playwright.config.ts`, to start Vite) was decide
 design. And when the second feature made the contract's description false, the closing caught it and
 sent it to `harness-init` in review mode — the right route, but found at step 8, as this entry
 predicted.
+
+**Applied (0.6.1), without touching `specify`.** The router gains the ninth class, "the contract has
+to change": a command, a slot, the Stack or a rule of `CLAUDE.md` that the feature makes stop being
+true. Its path is `harness-init` in review mode, with the yes, before the next step that runs or
+reads what changes. The rule `change-enters-at-top` of both contract templates names `harness-init`
+as the producer of that file, because the contract is what every project's agent has in context.
+`implement-task` never edits `CLAUDE.md`, not even with a yes or a plan that says so, and has the
+class in its list of paths. `harness-init`, called from a feature, puts that change first, writes
+what only a later task will make true as a conditional, commits it alone and names the step that
+was waiting.
+
+**What was left out, on purpose.** A sentence in `specify` would catch the case at design time,
+before a plan hands the edit to a task. It wasn't added: without it the case is caught at step 5, at
+the cost of one stop; nothing that matters fails; and touching `specify` would have cost 0.6.1 its
+evals. The 0.7 gate —a feature that brings the first database— changes the contract by design: if
+it shows that catching it in the design matters, the sentence goes into 0.7, whose `specify` evals
+are already planned.
 
 ---
 

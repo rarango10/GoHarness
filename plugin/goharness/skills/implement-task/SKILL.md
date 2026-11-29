@@ -225,6 +225,11 @@ implementation deviated from what was designed, it is recorded in the `Log` and 
 **amendment** for `specify`, not an edit on the way: an unrecorded deviation silently breaks
 traceability, and one edited by hand from the task skips the yes of whoever approved the document.
 
+**Nor `CLAUDE.md` — not even with the person's yes, not even when the plan says so.** Its producer is
+`harness-init`, in review mode. If the task needs a command, a slot, the Stack or a rule of the
+contract to change, that is a class of its own (below): edited from here, the contract skips the
+only step that checks it against the repo, and every later verdict runs on what it says.
+
 ## When something changes midway
 
 If what you found isn't a bug of this task, **stop the task before continuing to implement** and
@@ -242,6 +247,9 @@ classify it with the router's table (`goharness`, "When something changes midway
 - **It belongs to another feature** → `[backlog]` in `Follow-ups`, and you continue with yours if it
   doesn't block you.
 - **The feature itself changes** → say so and name `brainstorming`.
+- **The contract has to change** (a command, a slot, the Stack, a rule of `CLAUDE.md`) →
+  `harness-init` in review mode, before the next verification that depends on it. This task stays
+  `in progress` until it comes back.
 
 Don't start the path you named in the same message: it is another step, with its own gate.
 
