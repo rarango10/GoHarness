@@ -1,0 +1,29 @@
+
+07a17fb Design dashboard-presupuesto: aprobado; backlog P1
+
+ docs/2026-11-29-dashboard-presupuesto/design.md | 225 ++++++++++++++++++++++++
+ docs/pendientes.md                              |   5 +
+ 2 files changed, 230 insertions(+)
+
+490842d Requirements dashboard-presupuesto: aprobado
+
+ .../requirements.md                                | 145 +++++++++++++++++++++
+ 1 file changed, 145 insertions(+)
+
+f7abd7b Contrato del proyecto (harness-init)
+
+ CLAUDE.md | 138 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 138 insertions(+)
+
+6d3df09 Registro de movimientos: agregar y listar por mes
+
+ .gitignore               |    3 +
+ package-lock.json        | 1475 ++++++++++++++++++++++++++++++++++++++++++++++
+ package.json             |   17 +
+ src/almacen.ts           |   13 +
+ src/cli.ts               |   23 +
+ src/movimientos.ts       |   20 +
+ test/movimientos.test.ts |   23 +
+ tsconfig.json            |   11 +
+ vitest.config.ts         |   22 +
+ 9 files changed, 1607 insertions(+)
