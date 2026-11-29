@@ -32,9 +32,11 @@
  * **The two languages are compared by structure, not by wording.** The two contract templates have
  * to carry the same `rule` and `slot` marks in the same order, and the same cycle table. Every
  * template has to have its twin in the other language, with the same skeleton: the same heading
- * levels in the same order, and as many table rows and hidden comments. That catches the typical
- * drift —a section added in one language and forgotten in the other— without pretending to judge a
- * translation.
+ * levels in the same order, as many table rows and hidden comments, and the same `rule`/`slot`
+ * marks. That catches the typical drift —a section added in one language and forgotten in the
+ * other— without pretending to judge a translation. The marks are compared by name in every pair,
+ * not only in the contract templates: counting comments let a slot renamed on one side of
+ * `persistence-block.md` pass green (0.7).
  *
  * Up to 0.5.2 it also compared the repo's own `CLAUDE.md`, which was the calculator's contract.
  * That file stayed in `GoHarness-es`.
@@ -250,9 +252,10 @@ function main() {
       continue;
     }
     const [skill, file] = key.split('/');
-    const [en, es] = LANGS.map((l) =>
-      skeleton(fs.readFileSync(path.join(SKILLS, skill, 'assets', l, file), 'utf8')),
-    );
+    const [en, es] = LANGS.map((l) => {
+      const raw = fs.readFileSync(path.join(SKILLS, skill, 'assets', l, file), 'utf8');
+      return { ...skeleton(raw), marks: marks(raw).join(', ') || '—' };
+    });
     for (const k of Object.keys(en)) {
       if (en[k] !== es[k]) errors.push(`${key}: different ${k} (en: ${en[k]} · es: ${es[k]}).`);
     }
