@@ -52,6 +52,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L69](#l69--a-feature-that-needs-to-change-the-contract-has-no-route--open) | A feature that needs to change the contract has no route | `open` | 1 of 2 runs · the Spanish run took the right route without it; candidate: a ninth class of change |
 | [L70](#l70--the-plan-creates-guard-tasks--open) | The plan creates guard tasks | `open` | 3 of 4 features; in the third, `dod-checker` itself pointed it out · merge them, or accept it |
 | [L71](#l71--the-person-is-offered-the-look-after-saying-close--resolved) | The person is offered the look after saying "close" | `resolved` | phase 6 fixes · `verify-e2e` offers the look; checked on the next navigable feature |
+| [L72](#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open) | Approvals are asked in prose; AI-DLC asks them as a choice | `open` | seen trying AI-DLC 2.10.0 · without hooks; the bench runner is adapted first |
 
 ### Applied, not yet exercised by a real run
 
@@ -749,6 +750,37 @@ look already given in the session counts — as both Spanish closings already di
 
 **Applied** as written: one sentence in `verify-e2e` (the green handoff) and one in step 2 of
 `close-feature`. It shows on the next feature with a screen.
+
+---
+
+## L72 · Approvals between steps are asked in prose; AI-DLC asks them as a choice · `open`
+
+**What happened.** Trying AWS's AI-DLC (2.10.0) on a small app (2026-10-03), the maintainer saw each
+stage end with a structured question (`AskUserQuestion`): "Build and Test complete. How would you
+like to proceed?", with *Approve* —its description names the next stage, "Continue to Deployment
+Pipeline"—, *Request Changes* and *Other*. GoHarness asks for the same yes in prose, and waits for it
+in the chat.
+
+**Why it matters.** A click on *Approve* carries no verb to start, so the ambiguity of
+[L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--watching) ("dale, arranca
+con eso") has nowhere to happen. And the option's description is where the next step gets named, at
+the moment of asking ([L18]). It doesn't contradict [L38]: that was a yes with a single path
+—launching the workflow—, and the tool needs two options; a gate has two: approve, or ask for
+changes.
+
+**What should be done.** To be decided, **without hooks**: this is about how a gate is asked, not
+about enforcing it, and [L8](#l8--gates-are-instructions-not-mechanisms--accepted-limit) stays an
+accepted limit. (AI-DLC does both: a `PostToolUse` hook on `AskUserQuestion` records the answer, and
+another blocks code generation without it. That second half is out.) Candidate: the gates of
+`brainstorming`, `specify` (each phase) and the approval of `tasks.md` ask with `AskUserQuestion`
+—*Approve*, whose description names the next skill, and *Request changes*—, leaving *Other* for an
+approval with conditions. Two things come first:
+
+- **The bench can't measure it yet.** `run_evals.py` runs `claude -p`, and the simulated user answers
+  in text; a structured question there has nobody to click it. The runner is adapted before
+  `brainstorming` or `specify` are touched, because those two are checked with the bench.
+- **An approval with conditions** ("yes, but without X") must not be squeezed into a bare
+  *Approve*: check that *Other* gets used, and that the skill reads what was written there.
 
 ---
 
