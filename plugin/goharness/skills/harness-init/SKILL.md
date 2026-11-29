@@ -77,6 +77,10 @@ Look at five things:
    `higiene` = `hygiene`. They are the same mark: a slot marked the old way is not missing, and
    renaming it isn't proposed — nothing reads the difference.
 
+   **If the contract carries the services block** (its `slot: environment`), the marks of
+   `assets/<lang>/persistence-block.md` are looked for the same way. If it doesn't carry it,
+   nothing of the block is proposed: it only goes in with a yes to services or secrets.
+
 A change to the `CLAUDE.md` of a project that is already working is a change of contract: it is
 proposed and the yes is awaited. Don't apply it in one go.
 
@@ -85,6 +89,11 @@ names goes first: a command, a slot, the Stack or a rule that the feature makes 
 Check it against the repo like any other sentence, and if it will only be true once a task lands —a
 build that doesn't exist yet—, write it as a conditional rather than as a present fact. Commit it on
 its own, and then name the step that was waiting, not step 1: the feature resumes where it stopped.
+
+The most common case is a feature whose design brings the first database or the first secret. The
+change is the block: pasted, its slot filled, the hygiene leg for migrations and `.env` in
+`.gitignore`, as with a yes in the interview, and `docker info` at the end. The rest of the contract
+isn't reread for it.
 
 ## The interview
 
@@ -107,6 +116,13 @@ question that spends the person's patience without buying anything.
   own; so does a CLI or library project. This answer decides whether in "What to seed" you install
   Playwright now or install nothing yet — it doesn't decide whether *this* particular feature will
   have one: each `design.md` declares that, separately.
+- **Will the tests need a running service, or will there be secrets?** A database almost always; a
+  queue or a cache too; a key the code reads. Look at the repo and **propose the answer**: a
+  `docker-compose.yml`, a database driver in `package.json`, a `migrations/` folder or a `.env`
+  suggest it; an empty folder or a calculator doesn't. A yes brings the block of
+  `assets/<lang>/persistence-block.md` into the contract, and its slot is asked in the second round.
+  "Not yet" counts as a no, like the interface: the first feature that brings a database comes back
+  here in review mode.
 
 **Second round — what depends on the stack:**
 
@@ -120,6 +136,14 @@ question that spends the person's patience without buying anything.
 - **The hygiene command**: lint, format, build, e2e — whatever exists. If the project doesn't have
   any yet, the slot is filled by repeating the correctness ones **and saying it is provisional**. The
   empty slot is not deleted: it exists because step 8 will look for it.
+- **If the block goes in, its environment slot**: which services, who brings them up, whether they
+  are ephemeral. The block's first rule is that the correctness command brings them up by itself,
+  so propose how (Testcontainers, or the runner's global setup) — but the library is installed by
+  the first feature that tests against the service, not here: with no code yet there is nothing to
+  run it on. Write it as a conditional. And **if there will be migrations, hygiene gains a leg: they
+  apply from scratch** on an empty database, which is what catches a committed migration edited
+  later, or one that only worked on top of an old state. Propose the command of the migration tool;
+  if there is none yet, the leg is written as a conditional too.
 - **The dependency auditor**: the ecosystem's (`npm audit`, `pip-audit`, `govulncheck`…) or
   "none", said explicitly. `close-feature` runs it to see which vulnerabilities each feature
   **brought**; without the slot, it would have to guess the ecosystem. It doesn't go inside hygiene:
@@ -149,6 +173,12 @@ are the method's memory, not the project's decisions, and they are not reopened 
 **The `<!-- slot: … -->` and `<!-- rule: … -->` marks stay**: they are invisible when reading, and
 they are what lets a future review know which slots the template added later.
 
+**If the interview said yes to services or secrets**, paste `assets/<lang>/persistence-block.md`
+right after "Verification commands", marks and closing comment included, and fill its slot. One of
+its rules says `.env` is in `.gitignore`: if it isn't, propose adding it with the same yes, or the
+contract says something false from the day it is written. `.env.example` isn't seeded empty — it is
+born with the first variable the code reads.
+
 **The check before calling the step finished**, and it is mechanical on purpose:
 
 ```bash
@@ -159,6 +189,10 @@ If it returns something, there is an unfilled slot. That can be fine —sometime
 missing that the person doesn't have right now— but then **say it plainly** instead of letting it
 pass: the file stays with an open question inside, which is exactly what the template came to
 achieve. Never cover it up by filling it in on your own.
+
+**If the environment slot says Docker brings the services up, run `docker info` too.** Its exit is
+the proof. If it fails, say so plainly: the contract is right and the machine isn't ready, and the
+first test against the database will fail for that reason, not for the code.
 
 ## What to seed besides `CLAUDE.md`
 
@@ -233,7 +267,8 @@ Without this, the contract stays floating until the first task's commit, mixed w
 work.
 
 Say in three lines what was left: the agreed stack, the two commands, and which configs you seeded
-(and whether Playwright stayed out because there is no interface yet). Then name **step 1**, the
+(and whether Playwright stayed out because there is no interface yet, or the services block because
+there are no services). Then name **step 1**, the
 `brainstorming` skill: it is where the first feature comes in — or, if a feature sent you here, the
 step it was waiting at. Don't start it yourself.
 
@@ -242,4 +277,6 @@ step it was waiting at. Don't start it yourself.
 The templates come twice, in `assets/en/` and `assets/es/`: `<lang>` is the project's language.
 
 - `assets/<lang>/CLAUDE.template.md` — the contract template, with its slots.
+- `assets/<lang>/persistence-block.md` — the services block: the environment slot and the
+  persistence rules, pasted only when the tests need a running service or there are secrets.
 - `assets/stacks/typescript-node/` — the configs that encode the harness's memory for that stack.
