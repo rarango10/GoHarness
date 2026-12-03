@@ -8,8 +8,8 @@ después de cada corrida. De esto depende el comando de corrección, y con él c
   solo por los secretos: preguntá antes de completar>
 - **Los levanta:** <el propio comando de corrección —Testcontainers, o el setup global del runner de
   tests—, y sobre qué (Docker, Podman): preguntá antes de completar>
-- **Descartables:** <sí, cada corrida arranca de un servicio vacío | no, y por qué: preguntá antes
-  de completar>
+- **Descartables:** <sí, cada corrida arranca de un servicio vacío | no, y por qué:
+  preguntá antes de completar>
 
 <!-- rule: self-sufficient-correctness -->
 - **El comando de corrección levanta lo que necesita, y lo baja.** Con Docker corriendo y el repo

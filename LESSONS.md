@@ -56,6 +56,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--resolved) | A suspicion written in step 7 has no recipient | `resolved` | 0.7 gate · step 8 caught it, in the same session that suspected it; `verify-e2e` writes it and `close-feature` reads `[step 8]` · not yet seen in a real run |
 | [L74](#l74--the-services-question-of-step-0-doesnt-always-propose-an-answer--watching) | The services question of step 0 doesn't always propose an answer | `watching` | 0.7 gate · 2 of 3 on an empty folder; nothing failed |
 | [L75](#l75--dod-checker-counts-as-missing-a-commit-the-cycle-makes-later--resolved) | `dod-checker` counts as missing a commit the cycle makes later | `resolved` | 0.7 gate · noted in most of 55 verdicts, decided one; `dod-checker` says it verifies the working tree · not yet seen in a real run |
+| [L76](#l76--an-unfilled-slot-whose-phrase-wraps-isnt-seen--resolved) | An unfilled slot whose phrase wraps isn't seen | `resolved` | 0.8 · the phrase on one line, and the parity guard goes red if one splits; went red on the repo as it was |
 
 ### Applied, not yet exercised by a real run
 
@@ -990,6 +991,26 @@ verdict. It fits next to "Look at the task's diff", which names only the commits
 files in `git status`, plus the commits from a second round on, and an unfilled `Log` or an
 `in progress` status isn't a gap either, since the same remark came with the one about the commit.
 It shows on the next feature: that note should be gone.
+
+---
+
+## L76 · An unfilled slot whose phrase wraps isn't seen · `resolved`
+
+**What happened.** Found by reading, while writing the forge block of 0.8 (2026-12-03). An unfilled
+slot carries the phrase "ask before filling in" / «preguntá antes de completar», and `harness-init`
+looks for it at the end with a grep, line by line. In the Spanish `persistence-block.md` of 0.7, the
+slot for whether the service is ephemeral had the phrase split by the line wrap: three slots, and the
+grep saw two. The English twin and the contract templates had none split.
+
+**Why it matters.** That slot could stay empty with the check saying everything was filled, which is
+what the check exists to catch. No contract had it: in `socios`, `notas` and `nexo-mockup` nothing
+is left unfilled.
+
+**What should be done.** The phrase on one line, and a guard: it can't be seen by reading, and every
+new block can repeat it.
+
+**Applied.** `check-rules-parity.cjs` goes red when a template has the phrase split, naming the file.
+On the repo as it was it went red on that file only, and the previous guard passed it.
 
 ---
 

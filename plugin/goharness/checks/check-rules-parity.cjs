@@ -46,6 +46,9 @@
  * forms there. But the plugin only writes the new one: an old mark in the router or in a contract
  * template is a red, because the comparison below would skip it without a word.
  *
+ * **The phrase of an unfilled slot has to fit on one line** (L76): `harness-init` looks for it with a
+ * grep, and one split by the line wrap is a slot left empty that nobody sees.
+ *
  * Usage: node plugin/goharness/checks/check-rules-parity.cjs
  * Exits 0 if there is parity, 1 if not.
  */
@@ -73,6 +76,12 @@ for (const lang of LANGS) {
 
 const TAG = /^<!--\s*rule:\s*([\w-]+)\s*-->$/;
 const OLD_MARK = /<!--\s*(?:regla|ranura):\s*[\w-]+\s*-->/g;
+// The phrase of an unfilled slot. `harness-init` looks for it with a grep, line by line (L76).
+const UNFILLED = ['ask before filling in', 'preguntá antes de completar'];
+const UNFILLED_SPLIT = new RegExp(
+  UNFILLED.map((p) => p.replaceAll(' ', '\\s+')).join('|'),
+  'g',
+);
 
 function read(source) {
   if (!fs.existsSync(source.file)) {
@@ -254,6 +263,10 @@ function main() {
     const [skill, file] = key.split('/');
     const [en, es] = LANGS.map((l) => {
       const raw = fs.readFileSync(path.join(SKILLS, skill, 'assets', l, file), 'utf8');
+      const split = (raw.match(UNFILLED_SPLIT) || []).filter((m) => m.includes('\n'));
+      if (split.length) {
+        errors.push(`${skill}/${l}/${file}: ${split.length} unfilled-slot phrase split across lines; the grep of harness-init doesn't see it.`);
+      }
       return { ...skeleton(raw), marks: marks(raw).join(', ') || '—' };
     });
     for (const k of Object.keys(en)) {
