@@ -238,9 +238,18 @@ the CI says it on a clean machine, and the feature isn't closed until both agree
 **If the slot names no CI job**, there is nothing to wait for: that line carries both marks,
 `· in review (…) · closed (…)`, and the feature is closed.
 
-**Second time**, when the person comes back. If there is any commit after the mark's, or anything
-uncommitted, the state isn't the one the CI saw: it is the first time again, on the same review, with
-the date updated. If not, read the CI of the jobs the slot names, **on the branch's last commit**:
+**Second time**, when the person comes back. Look at the review first:
+
+- **Merged before `closed`** → the CI is read the same, and the mark goes in a commit on `main`, with
+  the yes to push it; if `main` doesn't accept it, the next feature's branch carries it.
+- **Closed without merging** → say so: what to do with the feature is the person's decision.
+- **Open, with commits after the last mark's (`in review` or `closed`) or anything uncommitted** → the
+  state isn't the one the CI saw: it is the first time again, on the same review, with the date
+  updated and without `closed`.
+- **Open, and the last commit is a mark's** → read the CI of the jobs the slot names, **on that
+  commit**.
+
+What the CI says:
 
 - **Green** → the header gains `· closed (YYYY-MM-DD)`, commit, push. The merge is the person's,
   without squash, when that last line is green too.
@@ -250,10 +259,6 @@ the date updated. If not, read the CI of the jobs the slot names, **on the branc
   one machine is what the CI exists to find. If it failed before getting to it —the install, the
   browser, a service that didn't start—, the cause is the CI file, not a task: name `harness-init` in
   review mode and stop. A red on the commit that carries `closed` takes that mark back out.
-
-**If the review was merged before `closed`**, the CI is read the same and the mark goes in a commit on
-`main`, with the yes to push it; if `main` doesn't accept it, the next feature's branch carries it. If
-it was closed without merging, say so: what to do with the feature is the person's decision.
 
 ## What this step doesn't do
 
