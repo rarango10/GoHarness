@@ -1,6 +1,6 @@
 ---
 name: close-feature
-description: "Closes a finished feature: if it has a screen, it asks the person to look at it —against its visual reference, if the design declares one— before anything else; it runs the full hygiene command on the repo's final state, checks that all of dod-checker's verdicts are still true together, and makes the closing commit. A red moves the affected task down to in progress and hands it back to TDD. It is step 8 of the cycle. Use it when the person says, in English or Spanish, 'let's close the feature / cerremos la feature', 'let's commit / commiteemos', 'ready to commit / listo para commitear', 'we're done with X / ya terminamos X', or when every task is done and the e2e cycle has closed. It doesn't repair code, doesn't touch the task plan and doesn't approve anything: if something comes out red, it names the task that goes back to in progress and hands the fix back to the implement-task skill."
+description: "Closes a finished feature: if it has a screen, it asks the person to look at it —against its visual reference, if the design declares one— before anything else; it runs the full hygiene command on the repo's final state, checks that all of dod-checker's verdicts are still true together, and makes the closing commit. A red moves the affected task down to in progress and hands it back to TDD. With a forge, it opens the review and reads its CI. It is step 8 of the cycle. Use it when the person says, in English or Spanish, 'let's close the feature / cerremos la feature', 'let's commit / commiteemos', 'ready to commit / listo para commitear', 'we're done with X / ya terminamos X', 'did the CI pass? / ¿pasó el CI?', or when every task is done and the e2e cycle has closed. It doesn't repair code, doesn't touch the task plan and doesn't approve anything: if something comes out red, it names the task that goes back to in progress and hands the fix back to the implement-task skill."
 ---
 
 # Close Feature
@@ -50,7 +50,8 @@ lost — each task already has its commit with its id, so the work done is saved
 ## The procedure
 
 1. **Look at the state before running anything.** The `tasks.md` table, and `e2e-test-report.md` if
-   it exists. Say in one line what you are going to close and how many tasks it brings.
+   it exists. Say in one line what you are going to close and how many tasks it brings. **If the
+   header says `in review`**, this is the second time of a closing with a forge: go to that section.
 
    **And check whether any `done` went stale because of an amendment.** If `requirements.md` or
    `design.md` say `amended (…): <ids>`, cross those ids with the `Covers` of each `done` task and
@@ -114,7 +115,8 @@ lost — each task already has its commit with its id, so the work done is saved
    dependency not installed— say so explicitly instead of letting it run and counting the failure as
    a finding. A red from missing scaffolding doesn't reopen any task.
 
-4. **Green → contract, dependencies, backlog and closing commit.** Sections below, in that order.
+4. **Green → contract, dependencies, backlog and closing commit.** Sections below, in that order;
+   with a forge, the closing has one more.
 
 5. **Red → routing.** Section below. **Present the red and what you plan to do with it before
    touching `tasks.md`**: moving a task down from `done` mutates the only durable record of what is
@@ -214,7 +216,44 @@ record. This one's message names the feature, not a task.
 `· closed (YYYY-MM-DD)` —`> Status: approved (2026-10-02) · closed (2026-10-02)`—, the same way an
 amendment adds `· amended (…)`. So the commit is never empty even when nothing else was left: the
 mark is its content. The next step reads the repo, not this chat; a closing that only lives in the
-chat looks, to whoever comes after, like a feature still open.
+chat looks, to whoever comes after, like a feature still open. **With a forge the mark isn't written
+here**, and then a commit that would be empty isn't made.
+
+## With a forge, the closing has two times
+
+Only if `CLAUDE.md` has the forge block (`slot: forge`). Hygiene says the repo is healthy **here**;
+the CI says it on a clean machine, and the feature isn't closed until both agree. The commands are in
+`references/forge-github.md`.
+
+**First time**, after the closing commit:
+
+1. **Ask for the yes to push the branch and open the review**, showing its title and its text: what
+   the feature does and its folder in `docs/`. It is published, so it goes without personal data. If
+   the branch already has an open review, it is used; another isn't opened.
+2. With the yes, push, open it, and write its link in the header of `tasks.md`:
+   `> Status: approved (…) · in review (YYYY-MM-DD, <link>)`. Commit and push that line.
+3. **Stop. The CI isn't awaited.** Say what is left: come back here when it finishes, and don't merge
+   yet, because `closed` goes in before the merge.
+
+**If the slot names no CI job**, there is nothing to wait for: that line carries both marks,
+`· in review (…) · closed (…)`, and the feature is closed.
+
+**Second time**, when the person comes back. If there is any commit after the mark's, or anything
+uncommitted, the state isn't the one the CI saw: it is the first time again, on the same review, with
+the date updated. If not, read the CI of the jobs the slot names, **on the branch's last commit**:
+
+- **Green** → the header gains `· closed (YYYY-MM-DD)`, commit, push. The merge is the person's,
+  without squash, when that last line is green too.
+- **Not answered yet** → say so and stop.
+- **Red** → read why before routing. If what failed is the hygiene command, it is a red like any
+  other, with "What to do with a red", **even if it is green here**: something that only passes on
+  one machine is what the CI exists to find. If it failed before getting to it —the install, the
+  browser, a service that didn't start—, the cause is the CI file, not a task: name `harness-init` in
+  review mode and stop. A red on the commit that carries `closed` takes that mark back out.
+
+**If the review was merged before `closed`**, the CI is read the same and the mark goes in a commit on
+`main`, with the yes to push it; if `main` doesn't accept it, the next feature's branch carries it. If
+it was closed without merging, say so: what to do with the feature is the person's decision.
 
 ## What this step doesn't do
 
@@ -227,6 +266,7 @@ chat looks, to whoever comes after, like a feature still open.
 - **It doesn't decide the feature is good.** It decides the repo is healthy with it inside. Whether
   it looks the way it had to look is decided by the person, looking at it in step 2: this skill gives
   them what to open and what to compare it against, not the verdict.
+- **It doesn't merge.** With a forge, it opens the review and reads its CI; merging is the person's.
 - **It doesn't create tasks.** A finding from the look that no criterion covers goes to `specify` and
   `planning-tasks`, not to a task invented here.
 - **It doesn't fix what's in the backlog.** It records it and acknowledges it; the feature that
@@ -236,8 +276,8 @@ chat looks, to whoever comes after, like a feature still open.
 
 ## When finished
 
-With the closing commit made, the feature is closed. Say so, name
-what was left in the `Follow-ups` of `tasks.md` and the `P<n>` entries added to the backlog, if
+With the closing commit made —with a forge, the one that writes `closed`—, the feature is closed. Say
+so, name what was left in the `Follow-ups` of `tasks.md` and the `P<n>` entries added to the backlog, if
 anything, and stop. The next feature starts at step 1, with `brainstorming`.
 
 ## This skill's files
@@ -246,7 +286,8 @@ The templates come twice, in `assets/en/` and `assets/es/`: `<lang>` is the proj
 
 - `assets/<lang>/pendientes-template.md` — structure of the project backlog, with its owner and reader
   rules. It is copied to `docs/pendientes.md` the first time a feature leaves something for another.
+- `references/forge-github.md` — the commands of the closing with a forge, for GitHub.
 
 Keywords go in the project's language (see the glossary in `task-format`): in a Spanish project,
 `hecho`, `en curso`, `cumple`, `**Verificación previa (superada):**`, `## Pendientes`, the
-header's `cerrado` and the backlog's `resuelto`.
+header's `en revisión` and `cerrado`, and the backlog's `resuelto`.
