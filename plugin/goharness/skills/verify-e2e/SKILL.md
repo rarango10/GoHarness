@@ -153,6 +153,10 @@ The verdict's `ruteo` field has three destinations, and each one is a different 
 A case in `indeterminado` isn't routed anywhere: it is counted and taken to the person. Guessing the
 destination of an ambiguous failure costs more than asking.
 
+**A suspicion that a criterion isn't met, and that no run reproduced, isn't a failure and has no
+route.** Besides the report, write it in `## Follow-ups` of `tasks.md` with recipient `[step 8]`
+—you write it, not the triager—: the closing reads it there.
+
 If everything came out green, say so and name **step 8**, the `close-feature` skill: it runs the
 full hygiene on the final state and makes the closing commit. Don't start it yourself. **If the
 surface is navigable, first offer to bring the app up so the person looks at it** —it is the look

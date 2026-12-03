@@ -59,6 +59,10 @@ lost — each task already has its commit with its id, so the work done is saved
    routing as "What to do with a red". `implement-task` checks it when starting; this is the net for
    when the amendment arrived after the last task.
 
+   **And read the `[step 8]` lines of `## Follow-ups`.** Check each one against the final state and
+   say what came out; nobody else reads them. If it contradicts a criterion a task covers, it is a
+   red like any other; if not, the person decides it before the closing commit.
+
 2. **If the feature is navigable, the person looks at it before the hygiene.** Read `## Surface` and
    `## Visual reference` of `design.md` (`## Superficie` and `## Referencia visual` in a Spanish
    project). If the surface is navigable, this step isn't optional: **it is the only point of the

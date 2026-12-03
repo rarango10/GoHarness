@@ -88,10 +88,14 @@ claims of results, not about your own configuration.
      someone breaks the wiring, the tests stay green. "The e2e confirms it" doesn't count either:
      step 7 starts with every task `done`, so it can't be the evidence for a step 6 `meets`.
 
-     **Look at the task's diff**, not only the final state:
+     **Look at the task's diff**, not only the final state: `git diff` and the new files in
+     `git status`, plus, from a second round on,
      `git log --oneline --grep='^<id>:' -- <spec path>/tasks.md` and `git show` of those commits.
-     Ids restart at T1 in every feature: the path is what keeps another feature's T3 out. A test
-     that didn't change in the task's commit, or an assertion that doesn't touch the code the task
+     Ids restart at T1 in every feature: the path is what keeps another feature's T3 out.
+     **You verify the working tree.** The commit, the `Log` and the `Status` are written after your
+     verdict, so uncommitted work, an unfilled `Log` or a task still `in progress` isn't a gap: it
+     doesn't lower a criterion and doesn't go in a note. A test
+     that didn't change in the task's diff, or an assertion that doesn't touch the code the task
      added, is a signal to look at closely. It doesn't prove the test was written first —nothing in
      the repo proves that—, but it does show what it really protects.
    - **Does the implementation satisfy it — the letter and the intent?** This is where the work is.

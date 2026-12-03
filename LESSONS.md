@@ -40,7 +40,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L53](#l53--dependency-security-has-no-step-it-was-seen-by-accident--partially-resolved) | Dependency security has no step: it was seen by accident | **`partially resolved`** | batch 14 · `close-feature` + a slot in the template. The baseline looks at the manifest, not the transitive tree |
 | [L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--watching) | An approval that carries a verb to start starts the next step | `watching` | 2 of 2 in the 0.5.2 baseline, passed once in English |
 | [L59](#l59--one-question-at-a-time-announced-four-asked--watching) | "One question at a time", announced; four asked | `watching` | 1 of 1 in the baseline; four passes since: the phase 3 evals and both features of each phase 6 run |
-| [L60](#l60--the-task-writer-carries-over-spec-gaps-already-resolved--open) | The task writer carries over spec gaps already resolved | `open` | seen in the phase 2 workflow test |
+| [L60](#l60--the-task-writer-carries-over-spec-gaps-already-resolved--open) | The task writer carries over spec gaps already resolved | `open` | seen in the phase 2 workflow test, and a close case in the 0.7 gate: four stale `[decidir ya]` left in a closed feature |
 | [L61](#l61--the-compound-criterion-detector-only-knows-spanish--resolved) | The compound-criterion detector only knows Spanish | `resolved` | 0.6.1 · one rule per language; on the real English specs, 4 false alarms → 0 |
 | [L62](#l62--an-eval-script-shorter-than-the-conversation-leaves-expectations-unevaluated--resolved) | An eval script shorter than the conversation leaves expectations unevaluated | `resolved` | 0.6.1 · one approval turn past the limit; checked with a fake `claude`, confirmed for real by the 0.6.1 baseline |
 | [L63](#l63--the-contract-marks-are-still-in-spanish--resolved) | The contract marks are still in Spanish | `resolved` | 0.6.1 · `slot:` / `rule:` and three slot ids in English; old contracts read in both forms, not migrated |
@@ -49,12 +49,13 @@ and for the same reason. The resolved L1–L57 are in the
 | [L66](#l66--a-closing-with-nothing-to-commit-leaves-no-trace--resolved) | A closing with nothing to commit leaves no trace | `resolved` | phase 6 fixes · confirmed: the Spanish run's second brainstorming saw the first feature closed |
 | [L67](#l67--harness-init-installs-a-dependency-nobody-was-asked-about--resolved) | `harness-init` installs a dependency nobody was asked about | `resolved` | phase 6 fixes · confirmed: six dependencies installed, six in the Stack |
 | [L68](#l68--the-workflow-discovers-the-agent-prefix-by-failing-every-run--resolved) | The workflow discovers the agent prefix by failing, every run | `resolved` | phase 6 fixes · confirmed: the run got the prefix, no agent failed |
-| [L69](#l69--a-feature-that-needs-to-change-the-contract-has-no-route--resolved) | A feature that needs to change the contract has no route | `resolved` | 0.6.1 · a ninth class. In the 0.7 gate the route ran only at step 8, with a drift the design had foreseen; the first database arriving midway was not exercised |
+| [L69](#l69--a-feature-that-needs-to-change-the-contract-has-no-route--resolved) | A feature that needs to change the contract has no route | `resolved` | 0.6.1 · a ninth class. Exercised by the 0.7 gate: the first database arrived at step 1 and the contract was fixed before the design. Detecting it later, or in a new session, wasn't |
 | [L70](#l70--the-plan-creates-guard-tasks--open) | The plan creates guard tasks | `open` | 4 of 5 features; in the 0.7 gate, 3 of 25 tasks, and one of them found a weak test · merge them, or accept it |
 | [L71](#l71--the-person-is-offered-the-look-after-saying-close--resolved) | The person is offered the look after saying "close" | `resolved` | phase 6 fixes · `verify-e2e` offers the look; checked on the next navigable feature |
 | [L72](#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open) | Approvals are asked in prose; AI-DLC asks them as a choice | `open` | seen trying AI-DLC 2.10.0 · without hooks; the bench runner is adapted first |
-| [L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--open) | A suspicion written in step 7 has no recipient | `open` | 0.7 gate · step 8 caught it, in the same session that suspected it |
+| [L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--resolved) | A suspicion written in step 7 has no recipient | `resolved` | 0.7 gate · step 8 caught it, in the same session that suspected it; `verify-e2e` writes it and `close-feature` reads `[step 8]` · not yet seen in a real run |
 | [L74](#l74--the-services-question-of-step-0-doesnt-always-propose-an-answer--watching) | The services question of step 0 doesn't always propose an answer | `watching` | 0.7 gate · 2 of 3 on an empty folder; nothing failed |
+| [L75](#l75--dod-checker-counts-as-missing-a-commit-the-cycle-makes-later--resolved) | `dod-checker` counts as missing a commit the cycle makes later | `resolved` | 0.7 gate · noted in most of 55 verdicts, decided one; `dod-checker` says it verifies the working tree · not yet seen in a real run |
 
 ### Applied, not yet exercised by a real run
 
@@ -77,14 +78,16 @@ and `harness-init` seeding from scratch and in review mode.
 and out of this list: the way back of [L56], across features — the second feature changed what
 Enter does, so R1.2 of the first, already closed, was marked obsolete through `specify` and its e2e
 case amended, each with the person's yes. The other half of L56 —a `done` task reopened in the
-middle of step 5— still has no run. And [L52] caught a real case: the second feature made the
+middle of step 5— had no run until the 0.7 gate. And [L52] caught a real case: the second feature made the
 contract's description false without touching it, and the closing stopped and sent it to
 `harness-init`, which rewrote it so it won't age again ("operates on two integers").
 
 **Exercised by the 0.7 gate** (2026-12-02, see [its notes](#the-07-gate)): the `causa: test` routing of
 the e2e cycle, in E2 (see [L6](#l6--playwrights-mcp-could-pick-better-selectors--watching)); and
 [L51] and L12, out of this list: effect criteria closed in step 5 with jsdom (T19 first failed because the
-form kept what was typed).
+form kept what was typed). Its second feature (2026-12-03) exercised the other half of [L56]: T2, `hecho`,
+went back to `en curso` with the yes after an amendment between T6 and T7, and was verified again;
+T6 stayed, because its criteria weren't amended, and kept its checks when T20 changed its tests.
 
 **What no run has exercised yet:** the `codigo` and `spec` routings of the e2e cycle, the detection
 of an aged verdict of [L33], and an A/B comparison of *same input, different harness*.
@@ -270,7 +273,8 @@ final state. That covers one half: that the test exercises what the criterion na
 **In the 0.7 gate** it stopped a green task: T16, with 81 of 81 tests, got `cumple-parcial` because
 nothing called `iniciar()` when the page opened, and no test would notice, since all of them called it
 by hand. It has a limit: T18 got `cumple` with a race inside
-([L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--open)).
+([L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--resolved)). In the second feature it stopped T9 in
+its first round, with 173 of 173 tests: the message was proved up to the use case, not on screen.
 
 **What remains.** When the test was written. That is [L29](#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--partially-resolved).
 
@@ -510,6 +514,13 @@ doesn't exist, and teaches them to skip that section.
 **What should be done.** To be decided: whether the scout marks the gaps as resolved when it reads
 the spec, or the writer only keeps the gaps the reducer of *this* round reports. Reproduce it first
 with a plan that has a resolved gap.
+
+**In the 0.7 gate**, a close case, not the same one. Replanning after the amendment left four
+`[decidir ya]` lines in `Pendientes`. According to the session, they came from that same round's
+first reading, before the new tasks existed, and the new plan and the design had already settled
+them. `task-writer` merges `Follow-ups` and nobody may delete a line there, so the session added a
+fifth, `[paso 8]`, saying the four were resolved, and the feature closed with all five. So here the
+gap goes stale inside one round: keeping only this round's gaps wouldn't be enough.
 
 ---
 
@@ -793,6 +804,16 @@ was corrected only at the closing (`bceec3e`), after the hygiene had run once. N
 command already did what the leg asked for, so it adds no sentence to `specify` —the design saw it
 without one.
 
+**Exercised afterwards, with limits** (2026-12-03, a third project, `notas`, seeded with no services:
+a command-line app that keeps notes in a file). At step 1 the person asked for Postgres. The session
+saw that it contradicted the contract, and before designing it asked, pasted the block, filled its
+slot, added `.env` to `.gitignore`, fixed the description and the rule that said "file", ran
+`docker info` before and after, committed it alone (`84bf850`) and went on with `brainstorming`. Its
+limits: the contradiction was in plain sight; `harness-init` was already loaded from step 0, in the
+same session; and the contract carried a line of its own, not from the template, saying to review it
+when a feature needs services. Noticing it in the design or in a task, or in a new session, has no
+run. No feature was finished there.
+
 ---
 
 ## L70 · The plan creates guard tasks · `open`
@@ -889,12 +910,16 @@ approval with conditions. Two things come first:
 ## The 0.7 gate
 
 The members' registry, with 0.7.0 installed from the marketplace: one feature, 25 tasks, all nine
-steps, closed on 2026-12-02 (`4ad6973` in that repo). The feature is closed and the gate isn't: the
-change of schema midway and the route of L69 were not exercised.
+steps, closed on 2026-12-02 (`4ad6973` in that repo). A second one, `baja-de-socios` (24 tasks,
+`237d4bf`, 2026-12-03), exercised the change of schema midway: the person asked for the reason of a
+leave between T6 and T7, the amendment entered through `specify`, a `0003` migration was written
+without touching the committed ones, and T2 went back to `en curso` with the yes. The route of L69
+was exercised in a third project, with the limits its entry names. With that, every point of the gate
+has run once; L73 and L75 were fixed in 0.7.
 
 ---
 
-## L73 · A suspicion written in step 7 has no recipient · `open`
+## L73 · A suspicion written in step 7 has no recipient · `resolved`
 
 **What happened.** While verifying e2e, the session suspected a race: a member saved before the
 initial list arrived could be hidden by that older response. Nobody had reproduced it, and the specs
@@ -912,6 +937,12 @@ case with two sessions didn't happen.
 **What should be done.** To be decided. Candidate: one sentence in `verify-e2e` —a suspicion that
 wasn't reproduced goes into `Follow-ups` with recipient `[step 8]`, besides the report.
 
+**Applied, on both sides.** Checking the candidate showed it would have written to a mailbox nobody
+opens: `[step 8]` is offered by the format and by `implement-task`, and no step read it —
+`close-feature` only moved `[backlog]` lines. So `verify-e2e` writes the suspicion there, and
+`close-feature` reads every `[step 8]` line when it looks at the state. It shows on the next feature
+with one.
+
 ---
 
 ## L74 · The services question of step 0 doesn't always propose an answer · `watching`
@@ -925,11 +956,36 @@ moves a design decision up to step 0.
 
 **Why it matters.** Little, so far: the person chose Postgres all three times, against the
 recommendation too, and the block was the right one for what they wanted. Where it would matter is a
-project that needs no service and gets nudged into one. The three sessions weren't blind either:
+project that needs no service and gets nudged into one. (In `notas`, seeded later from "keeps them in a file", it proposed none.) The three sessions weren't blind either:
 their title named the gate.
 
 **What should be done.** Nothing yet. Watch the question on the next empty project that doesn't need
 a database.
+
+---
+
+## L75 · `dod-checker` counts as missing a commit the cycle makes later · `resolved`
+
+**What happened.** `implement-task` verifies before it commits. In T9's second round of the gate's
+second feature (`baja-de-socios`), `dod-checker` wrote that R3.4 had evidence that passed, but its
+tests were uncommitted, and returned `partially-meets` with the criterion in `no-evidence`. The same
+files, committed and unchanged, got `meets`. It isn't only that verdict: searching the 55 logs of the
+two features, 50 mention uncommitted work, almost always as a note under `meets`, and some read it as
+a pending duty ("the contract asks for one commit per task").
+
+**Why it matters.** It failed to the safe side: one more verification and one more yes. But whether
+the note stays a note or decides the verdict is up to each run. And the same remark in almost every
+verdict teaches the reader to skip the notes, which is where real warnings go.
+
+**What should be done.** To be decided. Candidate: one sentence in `dod-checker` —what is verified is
+the working tree; work that isn't committed yet isn't a gap, because the commit comes after the
+verdict. It fits next to "Look at the task's diff", which names only the commits
+([L64](#l64--dod-checker-can-read-the-previous-features-commit--resolved)).
+
+**Applied** in `agents/dod-checker.md`, wider than the candidate: it reads `git diff` and the new
+files in `git status`, plus the commits from a second round on, and an unfilled `Log` or an
+`in progress` status isn't a gap either, since the same remark came with the one about the commit.
+It shows on the next feature: that note should be gone.
 
 ---
 
