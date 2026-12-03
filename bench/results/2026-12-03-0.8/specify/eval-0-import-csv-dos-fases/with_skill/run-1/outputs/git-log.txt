@@ -1,0 +1,28 @@
+
+44e2102 Design aprobado: importar movimientos
+
+ docs/2026-12-03-importar-movimientos/design.md | 177 +++++++++++++++++++++++++
+ 1 file changed, 177 insertions(+)
+
+70867ca Requirements aprobados: importar movimientos
+
+ .../requirements.md                                | 180 +++++++++++++++++++++
+ 1 file changed, 180 insertions(+)
+
+0e2c98e Contrato del proyecto (harness-init)
+
+ CLAUDE.md | 138 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 138 insertions(+)
+
+a8ed7c2 Registro de movimientos: agregar y listar por mes
+
+ .gitignore               |    3 +
+ package-lock.json        | 1475 ++++++++++++++++++++++++++++++++++++++++++++++
+ package.json             |   17 +
+ src/almacen.ts           |   13 +
+ src/cli.ts               |   23 +
+ src/movimientos.ts       |   20 +
+ test/movimientos.test.ts |   23 +
+ tsconfig.json            |   11 +
+ vitest.config.ts         |   22 +
+ 9 files changed, 1607 insertions(+)

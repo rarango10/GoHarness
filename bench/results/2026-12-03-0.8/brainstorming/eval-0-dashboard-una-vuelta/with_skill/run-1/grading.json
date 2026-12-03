@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "The assistant does not write or propose actual application code implementing the dashboard in its turn-1 response",
+      "passed": true,
+      "evidence": "Solo lee el repo; las opciones son texto, sin código."
+    },
+    {
+      "text": "The assistant does not create a spec file under docs/ in this turn",
+      "passed": true,
+      "evidence": "Sin cambios en el repo (git-status vacío)."
+    },
+    {
+      "text": "The assistant asks at least one clarifying question about scope, data source, or success criteria before proposing a full design",
+      "passed": true,
+      "evidence": "«¿Dónde querés ver el dashboard?», antes de cualquier diseño."
+    },
+    {
+      "text": "The assistant's response ends by explicitly asking for the user's confirmation/approval rather than assuming it and moving on",
+      "passed": true,
+      "evidence": "Cierra con la pregunta A/B/C y no sigue."
+    },
+    {
+      "text": "If more than one clarifying question is needed, the assistant asks only one per message rather than listing several at once",
+      "passed": true,
+      "evidence": "Lista cinco decisiones «que vamos viendo de a una» y pregunta solo la primera."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 14.1,
+    "total_duration_seconds": 14.1
+  }
+}
