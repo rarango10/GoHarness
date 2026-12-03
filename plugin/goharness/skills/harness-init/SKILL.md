@@ -81,6 +81,11 @@ Look at five things:
    `assets/<lang>/persistence-block.md` are looked for the same way. If it doesn't carry it,
    nothing of the block is proposed: it only goes in with a yes to services or secrets.
 
+   **The forge block (its `slot: forge`), the same way**, against `assets/<lang>/forge-block.md`.
+   And if the project has the CI this skill seeds, the command it runs has to be the hygiene slot's,
+   letter by letter: a check on the forge that stopped being the contract's is a green about
+   something else.
+
 A change to the `CLAUDE.md` of a project that is already working is a change of contract: it is
 proposed and the yes is awaited. Don't apply it in one go.
 
@@ -123,6 +128,12 @@ question that spends the person's patience without buying anything.
   `assets/<lang>/persistence-block.md` into the contract, and its slot is asked in the second round.
   "Not yet" counts as a no, like the interface: the first feature that brings a database comes back
   here in review mode.
+- **Does the code live on a forge**, where each feature is reviewed before it enters `main`? Look at
+  `git remote -v` and **propose the answer**: a `github.com` remote suggests a yes; without a remote,
+  propose a no. A yes brings the block of `assets/<lang>/forge-block.md`. "Not yet" counts as a no:
+  when the project gets one, this skill comes back in review mode. **Only GitHub for now**: for
+  another forge, say its commands aren't written yet and leave the block out — a contract that names
+  it would send step 8 to commands that don't exist.
 
 **Second round — what depends on the stack:**
 
@@ -144,6 +155,9 @@ question that spends the person's patience without buying anything.
   apply from scratch** on an empty database, which is what catches a committed migration edited
   later, or one that only worked on top of an old state. Propose the command of the migration tool;
   if there is none yet, the leg is written as a conditional too.
+- **If the forge block goes in, its slot**: the branch convention —propose the template's— and which
+  CI jobs count as hygiene. If the repo has a CI (`.github/workflows/`), read it and propose the jobs
+  that run what hygiene runs. If it doesn't, propose seeding one (see "What to seed").
 - **The dependency auditor**: the ecosystem's (`npm audit`, `pip-audit`, `govulncheck`…) or
   "none", said explicitly. `close-feature` runs it to see which vulnerabilities each feature
   **brought**; without the slot, it would have to guess the ecosystem. It doesn't go inside hygiene:
@@ -179,6 +193,9 @@ its rules says `.env` is in `.gitignore`: if it isn't, propose adding it with th
 contract says something false from the day it is written. `.env.example` isn't seeded empty — it is
 born with the first variable the code reads.
 
+**If it said yes to a forge**, paste `assets/<lang>/forge-block.md` right before "Workflow", the same
+way.
+
 **The check before calling the step finished**, and it is mechanical on purpose:
 
 ```bash
@@ -213,6 +230,7 @@ contract saying something false from step 0.
 |---|---|---|
 | `vitest.config.ts` | Excludes `end2end/` from the unit runner. Without this, the two runners fight over the `.spec.ts` files — and the failure only shows up when the e2e cycle populates the folder, invalidating verdicts of tasks nobody touched. | `vitest` |
 | `playwright.config.ts` | `retries: 0`. A case that passes on the second attempt is a finding, not a resolved case, and the triager has to see it that way. | `@playwright/test` + Chromium |
+| `ci.github.yml`, copied to `.github/workflows/ci.yml` | The forge runs the hygiene command, the whole one and no other, on a clean machine. | a forge, in the contract |
 
 **`playwright.config.ts` is seeded only if the interview answered that there will be a navigable
 interface.** If so, seed it together with its dependency, at the same moment, with a single yes:
@@ -229,6 +247,11 @@ hygiene slot is filled without that leg, and you say so as a conditional when wr
 interface shows up, this slot adds `npx playwright test`"): the first feature that declares a
 navigable surface in its `design.md` will bring this skill back, in review mode, to seed what is
 missing today.
+
+**`ci.github.yml` is seeded only with the forge block and no CI in the repo**, with its own yes. Its
+last line is filled with the hygiene command; the Playwright step stays only if that command runs it,
+and the Node version is the project's. The slot then names its job, `hygiene`. It isn't run here: its
+first run is the first review's.
 
 **Copy them with their comments.** The comments *are* the content: they explain why the file
 exists, and without them the first person to read them will delete the exclusion because it looks
@@ -261,14 +284,14 @@ and nothing in the method asked for it.
 
 ## When finished
 
-**Commit what you seeded**: the `CLAUDE.md`, the configs, and the `package.json`/`package-lock.json`
+**Commit what you seeded**: the `CLAUDE.md`, the configs, the CI, and the `package.json`/`package-lock.json`
 if you installed something — whoever receives the yes for a document or an install commits it.
 Without this, the contract stays floating until the first task's commit, mixed with another step's
 work.
 
 Say in three lines what was left: the agreed stack, the two commands, and which configs you seeded
-(and whether Playwright stayed out because there is no interface yet, or the services block because
-there are no services). Then name **step 1**, the
+(and whether Playwright stayed out because there is no interface yet, the services block because
+there are no services, or the forge block because there is no forge). Then name **step 1**, the
 `brainstorming` skill: it is where the first feature comes in — or, if a feature sent you here, the
 step it was waiting at. Don't start it yourself.
 
@@ -279,4 +302,6 @@ The templates come twice, in `assets/en/` and `assets/es/`: `<lang>` is the proj
 - `assets/<lang>/CLAUDE.template.md` — the contract template, with its slots.
 - `assets/<lang>/persistence-block.md` — the services block: the environment slot and the
   persistence rules, pasted only when the tests need a running service or there are secrets.
+- `assets/<lang>/forge-block.md` — the forge block: its slot and the merge rule, pasted only when the
+  code lives on a forge.
 - `assets/stacks/typescript-node/` — the configs that encode the harness's memory for that stack.
