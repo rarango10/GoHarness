@@ -32,7 +32,7 @@ and for the same reason. The resolved L1–L57 are in the
 
 | # | What | Status | Where it stands |
 |---|------|--------|-----------------|
-| [L6](#l6--playwrights-mcp-could-pick-better-selectors--watching) | Playwright's MCP would pick better selectors | `watching` | outside the plugin: waits for a real `causa: test` failure |
+| [L6](#l6--playwrights-mcp-could-pick-better-selectors--watching) | Playwright's MCP would pick better selectors | `watching` | outside the plugin: the 0.7 gate had a real `causa: test` failure, which this probably wouldn't have avoided |
 | [L8](#l8--gates-are-instructions-not-mechanisms--accepted-limit) | Gates are instructions, not mechanisms | **`accepted limit`** | analysis closed |
 | [L12](#l12--dod-checker-trusts-that-a-passing-test-proves-what-it-claims--partially-resolved) | A passing test doesn't prove what it claims to prove | **`partially resolved`** | batch 13 · `dod-checker` (sabotage + diff). The red→green order stays in L29 |
 | [L29](#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--partially-resolved) | The evidence of TDD is self-reported prose | **`partially resolved`** | batch 5 · one commit per task. **The order is still unverified** |
@@ -49,10 +49,12 @@ and for the same reason. The resolved L1–L57 are in the
 | [L66](#l66--a-closing-with-nothing-to-commit-leaves-no-trace--resolved) | A closing with nothing to commit leaves no trace | `resolved` | phase 6 fixes · confirmed: the Spanish run's second brainstorming saw the first feature closed |
 | [L67](#l67--harness-init-installs-a-dependency-nobody-was-asked-about--resolved) | `harness-init` installs a dependency nobody was asked about | `resolved` | phase 6 fixes · confirmed: six dependencies installed, six in the Stack |
 | [L68](#l68--the-workflow-discovers-the-agent-prefix-by-failing-every-run--resolved) | The workflow discovers the agent prefix by failing, every run | `resolved` | phase 6 fixes · confirmed: the run got the prefix, no agent failed |
-| [L69](#l69--a-feature-that-needs-to-change-the-contract-has-no-route--resolved) | A feature that needs to change the contract has no route | `resolved` | 0.6.1 · a ninth class, caught at step 5; exercised by the 0.7 gate, where `specify` joins if the design should catch it |
-| [L70](#l70--the-plan-creates-guard-tasks--open) | The plan creates guard tasks | `open` | 3 of 4 features; in the third, `dod-checker` itself pointed it out · merge them, or accept it |
+| [L69](#l69--a-feature-that-needs-to-change-the-contract-has-no-route--resolved) | A feature that needs to change the contract has no route | `resolved` | 0.6.1 · a ninth class. In the 0.7 gate the route ran only at step 8, with a drift the design had foreseen; the first database arriving midway was not exercised |
+| [L70](#l70--the-plan-creates-guard-tasks--open) | The plan creates guard tasks | `open` | 4 of 5 features; in the 0.7 gate, 3 of 25 tasks, and one of them found a weak test · merge them, or accept it |
 | [L71](#l71--the-person-is-offered-the-look-after-saying-close--resolved) | The person is offered the look after saying "close" | `resolved` | phase 6 fixes · `verify-e2e` offers the look; checked on the next navigable feature |
 | [L72](#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open) | Approvals are asked in prose; AI-DLC asks them as a choice | `open` | seen trying AI-DLC 2.10.0 · without hooks; the bench runner is adapted first |
+| [L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--open) | A suspicion written in step 7 has no recipient | `open` | 0.7 gate · step 8 caught it, in the same session that suspected it |
+| [L74](#l74--the-services-question-of-step-0-doesnt-always-propose-an-answer--watching) | The services question of step 0 doesn't always propose an answer | `watching` | 0.7 gate · 2 of 3 on an empty folder; nothing failed |
 
 ### Applied, not yet exercised by a real run
 
@@ -60,9 +62,10 @@ Carried over from the Spanish repo. Each one is in the plugin; none has run on a
 
 - **[L49]** (batch 11), the visual reference — its natural test is a redesign with a binding
   mockup.
-- **[L51]** and **L12** (batch 13) — the next feature with client-side JavaScript.
 - **[L55]** (batch 15) — in a new session, invoke each agent with a minimal prompt: its first
-  message must not mention a skill that isn't its own.
+  message must not mention a skill that isn't its own. The 0.7 gate is partial evidence: in its 61
+  agent logs the only preloaded skill found was `task-format`, in the four agents that declare it.
+  The prompts weren't minimal, so the test is still to be done.
 
 **Exercised by the English run of phase 6** (2026-10-02, see
 [L64–L70](#the-english-run-of-phase-6)), and out of this list: the backlog of [L54] (`dod-checker`
@@ -78,9 +81,13 @@ middle of step 5— still has no run. And [L52] caught a real case: the second f
 contract's description false without touching it, and the closing stopped and sent it to
 `harness-init`, which rewrote it so it won't age again ("operates on two integers").
 
-**What no run has exercised yet:** the routing of the e2e cycle (`causa: test` / `codigo` /
-`spec`) — every e2e run so far was green —, the detection of an aged verdict of [L33], and an A/B
-comparison of *same input, different harness*.
+**Exercised by the 0.7 gate** (2026-12-02, see [its notes](#the-07-gate)): the `causa: test` routing of
+the e2e cycle, in E2 (see [L6](#l6--playwrights-mcp-could-pick-better-selectors--watching)); and
+[L51] and L12, out of this list: effect criteria closed in step 5 with jsdom (T19 first failed because the
+form kept what was typed).
+
+**What no run has exercised yet:** the `codigo` and `spec` routings of the e2e cycle, the detection
+of an aged verdict of [L33], and an A/B comparison of *same input, different harness*.
 
 ---
 
@@ -216,6 +223,14 @@ for everyone who installs it, even if they never use the e2e cycle. The MCP goes
 
 **Nothing to touch until the e2e cycle has a real `causa: test` failure.**
 
+**In the 0.7 gate that failure came**, in E2: a helper waited for "empty-list message or first cell",
+and with rows on screen it matched two elements, the cell and a `<p hidden>`. One round, no task
+reopened. The snapshot proposed here probably wouldn't have avoided it: the accessibility tree leaves
+out what is hidden, and the hidden element was the problem (an inference, not tried). So the condition
+is met and this case doesn't justify the change. The triager got the cause right; its suggested fix
+(`.first()`) wouldn't have worked, and it didn't see the same defect latent in E1 and E3 — the session
+corrected both before asking for the yes.
+
 *Original: [L6 in GoHarness-es][L6-es].*
 
 ---
@@ -251,6 +266,11 @@ the verifier takes the green as good.
 **What was applied (batch 13).** `dod-checker` gained the sabotage question —*if I break what
 produces this, does the test fail?*— and looks at the diff of the task's commit, not only at the
 final state. That covers one half: that the test exercises what the criterion names.
+
+**In the 0.7 gate** it stopped a green task: T16, with 81 of 81 tests, got `cumple-parcial` because
+nothing called `iniciar()` when the page opened, and no test would notice, since all of them called it
+by hand. It has a limit: T18 got `cumple` with a race inside
+([L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--open)).
 
 **What remains.** When the test was written. That is [L29](#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--partially-resolved).
 
@@ -420,6 +440,14 @@ arrives through a sub-dependency of an unchanged package isn't attributed to the
 warnings in a typical project are in development dependencies and in code that never reaches the
 product, as here. A check that always blocks is learned to be ignored. What is needed is to **see
 the difference** each feature brings and **decide** about the inherited, not a traffic light.
+
+**In the 0.7 gate**, the mechanism blocked a closing. T5 added `@testcontainers/postgresql`, and
+step 8 found 7 moderate vulnerabilities in its chain, development only (`npm audit --omit=dev` gave
+0). It attributed them to the feature and reopened T5, which was fixed with an `override` of a
+sub-dependency; `tsc` and the 116 tests passed after it, and `dod-checker` noted that the override
+forces a newer major than the one declared. The warning came 20 tasks after the install. No audit
+per task is added for that: the closing caught it, and the fix was small. What remains, above, was
+not exercised: here the direct dependency was new.
 
 *Original: [L53 in GoHarness-es][L53-es].*
 
@@ -755,6 +783,16 @@ evals. The 0.7 gate —a feature that brings the first database— changes the c
 it shows that catching it in the design matters, the sentence goes into 0.7, whose `specify` evals
 are already planned.
 
+**In the 0.7 gate**, the case this entry waited for didn't happen: the three times step 0 was run,
+the person chose Postgres there, so the block was pasted from the start. A smaller one did. The
+contract asked the hygiene for a leg of "migrations from scratch" once there was a migration tool.
+The design said that would go stale, because the tests' global setup already applies them, and left
+it for `harness-init` in review mode once the runner existed. The runner came in T5, and the contract
+was corrected only at the closing (`bceec3e`), after the hygiene had run once. No task edited
+`CLAUDE.md` and its producer fixed it: right owner, late. Nothing failed, since the correctness
+command already did what the leg asked for, so it adds no sentence to `specify` —the design saw it
+without one.
+
 ---
 
 ## L70 · The plan creates guard tasks · `open`
@@ -774,6 +812,12 @@ already pass into the task that completes its criterion. Or accept it, and say s
 **In the Spanish run**, a third feature with one: T2 of `suma` only added tests, because T1 had
 already implemented the validation (it was in its goal). This time `dod-checker` pointed it out on
 its own: "T2 could have been merged with T1". The verifier sees it; the plan's reviewers still don't.
+
+**In the 0.7 gate**, 3 of 25 tasks (T8, T10, T11) passed on their first run with no production code.
+The evidence cuts both ways. T10 and T11 were green because T9 had already written their code, and
+its `Registro` said so. But in T11, breaking the code on purpose showed that the plan's first test
+still passed against a use case that did try to save, and a stronger one was added (a spy
+repository). Merging guard tasks must not lose that check.
 
 ---
 
@@ -839,6 +883,53 @@ approval with conditions. Two things come first:
   `brainstorming` or `specify` are touched, because those two are checked with the bench.
 - **An approval with conditions** ("yes, but without X") must not be squeezed into a bare
   *Approve*: check that *Other* gets used, and that the skill reads what was written there.
+
+---
+
+## The 0.7 gate
+
+The members' registry, with 0.7.0 installed from the marketplace: one feature, 25 tasks, all nine
+steps, closed on 2026-12-02 (`4ad6973` in that repo). The feature is closed and the gate isn't: the
+change of schema midway and the route of L69 were not exercised.
+
+---
+
+## L73 · A suspicion written in step 7 has no recipient · `open`
+
+**What happened.** While verifying e2e, the session suspected a race: a member saved before the
+initial list arrived could be hidden by that older response. Nobody had reproduced it, and the specs
+avoid it by waiting for the first load. It went into `e2e-test-report.md` and not into the
+`Pendientes` of `tasks.md`; the session said so itself, when naming the closing. In step 8 it
+reproduced it with a throwaway script: the member disappeared until a reload. It contradicted R1.2,
+with every task `hecho`, the hygiene green and e2e 3 of 3. T18 was reopened and fixed (`7671abe`).
+
+**Why it matters.** Step 8 ran in the same session as step 7, so the suspicion was in its context.
+`close-feature` names the report among what it looks at first, but says nothing about a suspicion in
+it that nobody confirmed, and `verify-e2e` doesn't say where one goes. In a new session, whether
+the race was looked into would have depended on how the report was read. This is an inference: the
+case with two sessions didn't happen.
+
+**What should be done.** To be decided. Candidate: one sentence in `verify-e2e` —a suspicion that
+wasn't reproduced goes into `Follow-ups` with recipient `[step 8]`, besides the report.
+
+---
+
+## L74 · The services question of step 0 doesn't always propose an answer · `watching`
+
+**What happened.** `harness-init` says to look at the repo and propose the answer, and that an empty
+folder doesn't suggest a service. Step 0 ran three times on an empty folder, with the same opening
+message. The first asked whether the tests would need a service and recommended "not for now". The
+second asked where the members are stored, and the third whether a service or secrets would be
+needed; neither recommended an answer, and both listed Postgres in Docker first. The second also
+moves a design decision up to step 0.
+
+**Why it matters.** Little, so far: the person chose Postgres all three times, against the
+recommendation too, and the block was the right one for what they wanted. Where it would matter is a
+project that needs no service and gets nudged into one. The three sessions weren't blind either:
+their title named the gate.
+
+**What should be done.** Nothing yet. Watch the question on the next empty project that doesn't need
+a database.
 
 ---
 
