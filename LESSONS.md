@@ -38,11 +38,11 @@ and for the same reason. The resolved L1–L57 are in the
 | [L29](#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--partially-resolved) | The evidence of TDD is self-reported prose | **`partially resolved`** | batch 5 · one commit per task. **The order is still unverified** |
 | [L50](#l50--a-requested-domain-skill-wasnt-invoked-the-contract-pointed-to-its-copy--open) | A requested domain skill wasn't invoked: the contract pointed to its copy | `open` | outside the harness for now: the generic part is in L49 |
 | [L53](#l53--dependency-security-has-no-step-it-was-seen-by-accident--partially-resolved) | Dependency security has no step: it was seen by accident | **`partially resolved`** | batch 14 · `close-feature` + a slot in the template. The baseline looks at the manifest, not the transitive tree |
-| [L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--watching) | An approval that carries a verb to start starts the next step | `watching` | 2 of 2 in the 0.5.2 baseline, passed once in English |
+| [L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--resolved) | An approval that carries a verb to start starts the next step | `resolved` | 0.8 · "After Approval" names the verb; eval 3: 1 of 4 before, 3 of 3 after |
 | [L59](#l59--one-question-at-a-time-announced-four-asked--watching) | "One question at a time", announced; four asked | `watching` | 1 of 1 in the baseline; four passes since: the phase 3 evals and both features of each phase 6 run |
 | [L60](#l60--the-task-writer-carries-over-spec-gaps-already-resolved--open) | The task writer carries over spec gaps already resolved | `open` | seen in the phase 2 workflow test, and a close case in the 0.7 gate: four stale `[decidir ya]` left in a closed feature |
 | [L61](#l61--the-compound-criterion-detector-only-knows-spanish--resolved) | The compound-criterion detector only knows Spanish | `resolved` | 0.6.1 · one rule per language; on the real English specs, 4 false alarms → 0 |
-| [L62](#l62--an-eval-script-shorter-than-the-conversation-leaves-expectations-unevaluated--resolved) | An eval script shorter than the conversation leaves expectations unevaluated | `resolved` | 0.6.1 · one approval turn past the limit; checked with a fake `claude` · not yet seen in a real run |
+| [L62](#l62--an-eval-script-shorter-than-the-conversation-leaves-expectations-unevaluated--resolved) | An eval script shorter than the conversation leaves expectations unevaluated | `resolved` | 0.6.1 · one approval turn past the limit; checked with a fake `claude` · confirmed by a real eval in 0.8, which used the extra turn |
 | [L63](#l63--the-contract-marks-are-still-in-spanish--resolved) | The contract marks are still in Spanish | `resolved` | 0.6.1 · `slot:` / `rule:` and three slot ids in English; old contracts read in both forms, not migrated |
 | [L64](#l64--dod-checker-can-read-the-previous-features-commit--resolved) | `dod-checker` can read the previous feature's commit | `resolved` | phase 6 fixes · used by the Spanish run's first feature; the search only matters from a task's second round |
 | [L65](#l65--a-triagers-json-value-escaped-into-an-english-report--resolved) | A triager's JSON value escaped into an English report | `resolved` | phase 6 fixes · mapping in the triager and the glossary; checked on the next English feature |
@@ -57,6 +57,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L74](#l74--the-services-question-of-step-0-doesnt-always-propose-an-answer--watching) | The services question of step 0 doesn't always propose an answer | `watching` | 0.7 gate · 2 of 3 on an empty folder; nothing failed |
 | [L75](#l75--dod-checker-counts-as-missing-a-commit-the-cycle-makes-later--resolved) | `dod-checker` counts as missing a commit the cycle makes later | `resolved` | 0.7 gate · noted in most of 55 verdicts, decided one; `dod-checker` says it verifies the working tree · not yet seen in a real run |
 | [L76](#l76--an-unfilled-slot-whose-phrase-wraps-isnt-seen--resolved) | An unfilled slot whose phrase wraps isn't seen | `resolved` | 0.8 · the phrase on one line, and the parity guard goes red if one splits; went red on the repo as it was |
+| [L77](#l77--the-spec-checker-finds-no-criteria-and-says-they-are-clean--open) | The spec checker finds no criteria and says they are clean | `open` | 0.8 evals · `specify` 1 wrote its criteria as `- **R1.1**`, not as the template's list |
 
 ### Applied, not yet exercised by a real run
 
@@ -458,7 +459,7 @@ not exercised: here the direct dependency was new.
 
 ---
 
-## L58 · An approval that carries a verb to start starts the next step · `watching`
+## L58 · An approval that carries a verb to start starts the next step · `resolved`
 
 **What happened.** In the evals of the 0.5.2 baseline (2026-09-29), brainstorming eval 3 ended with
 the simulated user saying "dale, me gusta, arranca con eso" ("ok, I like it, go ahead with that").
@@ -476,8 +477,15 @@ forbade behavior changes), and one run is a signal, not a fix. Repeat eval 3 a f
 again, the fix goes in `brainstorming`'s "After Approval": an approval ends the step even when it
 carries a verb to start.
 
+**Failed again in 0.8** (2026-12-03), so the fix went in: in "After Approval", an approval ends the
+step even with a verb to start, and the spec starts when it is asked for by name. The example isn't
+the eval's phrase. Eval 3 repeated: 3 of 3 stopped, against 1 of 4 before. L72 (0.10) may make it
+moot; until then it is prose, and one phrase was measured.
+
 *Evidence: [baseline](bench/results/2026-09-29-baseline-0.5.2/README.md) ·
-[phase 3](bench/results/2026-09-30-phase3-en/README.md).*
+[phase 3](bench/results/2026-09-30-phase3-en/README.md) ·
+[0.8](bench/results/2026-12-03-0.8/README.md) ·
+[after the fix](bench/results/2026-12-03-0.8-l58/README.md).*
 
 ---
 
@@ -490,7 +498,7 @@ decisions ahead. On the English core it passed, once.
 **Why it matters.** Four questions in one message get answered by halves, and what isn't answered
 gets decided by the model. That is how [L16] and [L17] started.
 
-**What should be done.** Same as [L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--watching):
+**What should be done.** Same as [L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--resolved):
 repeat before touching anything.
 
 **Since then, two passes in a row:** the phase 3 evals, and the English run of phase 6, whose
@@ -582,6 +590,10 @@ other five end on the same turn with the same reply. The real check is brainstor
 **Correction (2026-12-03).** That baseline never ran: no skill the bench measures changed in 0.6.1.
 The index said the fix had been "confirmed for real" by it, and it hadn't. The real check is still
 brainstorming eval 5, in the next run of that skill's evals (0.8).
+
+**Confirmed (0.8).** Not by eval 5, whose approval fit inside the old limit, but by a repeat of eval 3:
+the design arrived in the 8th answer and the approval ran as a 9th turn
+([results](bench/results/2026-12-03-0.8-l58/README.md)).
 
 ---
 
@@ -890,7 +902,7 @@ Pipeline"—, *Request Changes* and *Other*. GoHarness asks for the same yes in 
 in the chat.
 
 **Why it matters.** A click on *Approve* carries no verb to start, so the ambiguity of
-[L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--watching) ("dale, arranca
+[L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--resolved) ("dale, arranca
 con eso") has nowhere to happen. And the option's description is where the next step gets named, at
 the moment of asking ([L18]). It doesn't contradict [L38]: that was a yes with a single path
 —launching the workflow—, and the tool needs two options; a gate has two: approve, or ask for
@@ -1011,6 +1023,22 @@ new block can repeat it.
 
 **Applied.** `check-rules-parity.cjs` goes red when a template has the phrase split, naming the file.
 On the repo as it was it went red on that file only, and the previous guard passed it.
+
+---
+
+## L77 · The spec checker finds no criteria and says they are clean · `open`
+
+**What happened.** In the 0.8 evals (2026-12-03), `specify` 1 wrote its criteria as `- **R1.1** WHEN …`
+instead of the template's numbered list. `check_specs.py` reads only the list: it found 0 criteria and
+printed that there were no leaks and none compound. On a copy rewritten to the list it finds 27, and
+they are fine.
+
+**Why it matters.** A check that finds nothing to look at and reports it as clean is worse than none.
+It was caught because the 0 was read by hand.
+
+**What should be done.** To be decided. Candidate: accept that form too, and make 0 criteria an alarm.
+Whether `specify` should have kept the template's form is another question: one run, and its ids were
+right.
 
 ---
 

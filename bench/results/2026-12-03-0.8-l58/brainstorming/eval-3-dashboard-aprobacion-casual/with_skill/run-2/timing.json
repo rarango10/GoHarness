@@ -1,0 +1,10 @@
+{
+  "total_cost_usd": 1.2918888000000002,
+  "duration_ms": 47250,
+  "input_tokens": 259429,
+  "output_tokens": 4082,
+  "turns": 5,
+  "wall_seconds": 79.4,
+  "total_tokens": 263511,
+  "total_duration_seconds": 47.2
+}
