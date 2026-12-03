@@ -67,6 +67,19 @@ tests — which is exactly what a project working with TDD needs.
 1. **Pick the folder**: `docs/YYYY-MM-DD-<feature-in-kebab-case>/`, with today's date and a short,
    descriptive name (`docs/2026-09-04-import-csv/`). One focused spec per feature, not a monolithic
    document.
+
+   **If `CLAUDE.md` has the forge block** (`slot: forge`), the folder is born on its own branch, named
+   as the slot says, from the `main` of the forge:
+
+   ```bash
+   git fetch origin
+   git switch --no-track -c feature/YYYY-MM-DD-<feature> origin/main
+   ```
+
+   Without `--no-track` the branch follows `main`, and a push can land there. Look at two things
+   first, and **ask if there is either**: uncommitted changes, which would go along into the feature;
+   and commits of `main` that aren't on the forge (`git log origin/main..main`), which would stay
+   out — a contract just approved, for example. Without the block, this doesn't apply.
 2. **Write `requirements.md`** following `assets/<lang>/requirements-template.md`.
 3. **Write the criteria in EARS**: prose in the project's language, keywords in English (`WHEN`,
    `IF`/`THEN`, `WHILE`, `WHERE`, `THE SYSTEM SHALL`). They work as formal vocabulary, like SQL's
