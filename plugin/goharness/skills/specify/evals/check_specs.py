@@ -62,10 +62,11 @@ def criterios_de(texto: str):
             continue
         if not en_bloque:
             continue
-        m_item = re.match(r"^\s*(\d+)\.\s+(.*)$", linea)
+        # Dos formas: la lista numerada de la plantilla y la viñeta con el id, `- **R1.1** …` (L77).
+        m_item = re.match(r"^\s*(?:(\d+)\.|[-*]\s+\*\*R\d+\.(\d+)\*\*:?)\s+(.*)$", linea)
         if m_item:
             cerrar()
-            num, buffer = int(m_item.group(1)), [m_item.group(2)]
+            num, buffer = int(m_item.group(1) or m_item.group(2)), [m_item.group(3)]
         elif buffer and linea.strip():
             buffer.append(linea.strip())
         elif buffer and not linea.strip():
@@ -165,6 +166,8 @@ def revisar(run_dir: Path, root: Path):
         print(f"\n[requirements.md]  requisitos: {reqs}")
         print(f"  user stories: {len(stories)}")
         print(f"  criterios detectados: {len(crit)}  |  que abren con keyword EARS: {len(con_kw)}")
+        if not crit:
+            print("  ⚠ NO SE RECONOCIÓ NINGÚN CRITERIO: lo que sigue no dice nada sobre ellos. Leelos a mano.")
         print(f"  keywords traducidas (DEBERÁ/CUANDO): {len(re.findall(r'DEBERÁ|CUANDO ', t))}")
         print(f"  secciones Alcance/Supuestos: {'Alcance' in t or 'Scope' in t}"
               f"/{'Supuesto' in t or 'Assumption' in t}")
@@ -174,7 +177,7 @@ def revisar(run_dir: Path, root: Path):
             print(f"  ⚠ FRONTERA QUÉ/CÓMO: {len(fugas)} filtración(es) de implementación en criterios")
             for cid, clase, token in fugas:
                 print(f"      {cid}: {clase} → {token}")
-        else:
+        elif crit:
             print("  frontera qué/cómo: sin filtraciones de implementación en los criterios")
 
         dobles = compuestos(crit)
@@ -184,7 +187,7 @@ def revisar(run_dir: Path, root: Path):
                 print(f"      {cid}: {clase} → …{frag}…")
             print("      (heurístico: revisá si conviene partirlos. Un criterio compuesto se cubre")
             print("       a medias y el verificador no tiene cómo reportar 'medio cumplido'.)")
-        else:
+        elif crit:
             print("  atomicidad: ningún criterio parece describir dos comportamientos")
 
     if des:

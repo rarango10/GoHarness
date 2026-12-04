@@ -57,7 +57,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L74](#l74--the-services-question-of-step-0-doesnt-always-propose-an-answer--watching) | The services question of step 0 doesn't always propose an answer | `watching` | 0.7 gate · 2 of 3 on an empty folder; nothing failed |
 | [L75](#l75--dod-checker-counts-as-missing-a-commit-the-cycle-makes-later--resolved) | `dod-checker` counts as missing a commit the cycle makes later | `resolved` | 0.7 gate · noted in most of 55 verdicts, decided one; `dod-checker` says it verifies the working tree · not yet seen in a real run |
 | [L76](#l76--an-unfilled-slot-whose-phrase-wraps-isnt-seen--resolved) | An unfilled slot whose phrase wraps isn't seen | `resolved` | 0.8 · the phrase on one line, and the parity guard goes red if one splits; went red on the repo as it was |
-| [L77](#l77--the-spec-checker-finds-no-criteria-and-says-they-are-clean--open) | The spec checker finds no criteria and says they are clean | `open` | 0.8 evals · `specify` 1 wrote its criteria as `- **R1.1**`, not as the template's list |
+| [L77](#l77--the-spec-checker-finds-no-criteria-and-says-they-are-clean--resolved) | The spec checker finds no criteria and says they are clean | `resolved` | 0.8 · `check_specs.py` also reads `- **R1.1**`, and zero criteria is an alarm; compared against the four saved results |
 
 ### Applied, not yet exercised by a real run
 
@@ -1026,7 +1026,7 @@ On the repo as it was it went red on that file only, and the previous guard pass
 
 ---
 
-## L77 · The spec checker finds no criteria and says they are clean · `open`
+## L77 · The spec checker finds no criteria and says they are clean · `resolved`
 
 **What happened.** In the 0.8 evals (2026-12-03), `specify` 1 wrote its criteria as `- **R1.1** WHEN …`
 instead of the template's numbered list. `check_specs.py` reads only the list: it found 0 criteria and
@@ -1039,6 +1039,15 @@ It was caught because the 0 was read by hand.
 **What should be done.** To be decided. Candidate: accept that form too, and make 0 criteria an alarm.
 Whether `specify` should have kept the template's form is another question: one run, and its ids were
 right.
+
+**What was done (2026-12-03).** The candidate. Against the saved results, the three earlier runs print
+exactly the same and 0.8 changes only in `specify` 1: 27 criteria. On a copy rewritten to a form it
+doesn't know, it prints the alarm and neither of the two "clean" lines.
+
+**What it doesn't cover.** Now that it reads them, it flags four things in that spec, and all four are
+false alarms: R1.4 and R4.2 as compound (the conjunction is in the condition), and R3.2 and R3.3 as
+not referenced in the design (they are, inside the range `R3.1–R3.4`). Left as they are: a false alarm
+gets read, a false "clean" doesn't.
 
 ---
 
