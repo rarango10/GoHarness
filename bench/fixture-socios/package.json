@@ -1,0 +1,28 @@
+{
+  "name": "socios",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Registro de socios de un club: anotar socios y verlos en una lista.",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@testcontainers/postgresql": "^12.2.2",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "pg": "^8.23.1"
+  },
+  "overrides": {
+    "archiver-utils": {
+      "glob": "^14.0.7"
+    }
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/servidor/main.ts"
+  }
+}

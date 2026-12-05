@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registro de socios</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+      form { display: grid; gap: 0.75rem; max-width: 24rem; }
+      label { display: grid; gap: 0.25rem; }
+      .error { color: #b00020; margin: 0; font-size: 0.9rem; }
+      .error:empty { display: none; }
+      #falla-general, #falla-baja, #falta-motivo, #lista-desactualizada { color: #b00020; font-weight: bold; }
+      table { border-collapse: collapse; width: 100%; margin-top: 2rem; }
+      th, td { text-align: left; padding: 0.25rem 0.5rem; border-bottom: 1px solid #ccc; }
+    </style>
+  </head>
+  <body>
+    <h1>Registro de socios</h1>
+
+    <p id="falla-general" role="alert" hidden></p>
+
+    <form id="alta" novalidate>
+      <label>Nombre <input id="nombre" name="nombre" autocomplete="given-name" aria-describedby="error-nombre" /></label>
+      <p id="error-nombre" class="error"></p>
+      <label>Apellido <input id="apellido" name="apellido" autocomplete="family-name" aria-describedby="error-apellido" /></label>
+      <p id="error-apellido" class="error"></p>
+      <label>Documento <input id="documento" name="documento" inputmode="numeric" aria-describedby="error-documento" /></label>
+      <p id="error-documento" class="error"></p>
+      <label>Email <input id="email" name="email" type="email" autocomplete="email" /></label>
+      <label>Teléfono <input id="telefono" name="telefono" type="tel" autocomplete="tel" /></label>
+      <label>Ciudad <input id="ciudad" name="ciudad" autocomplete="address-level2" /></label>
+      <button type="submit">Guardar</button>
+    </form>
+
+    <h2 id="titulo-socios" tabindex="-1">Socios</h2>
+    <a id="descargar-csv" href="/api/socios.csv" download>Descargar CSV</a>
+    <label>Buscar <input id="buscar" type="search" autocomplete="off" /></label>
+    <p id="falla-baja" role="alert" hidden></p>
+    <p id="falta-motivo" role="alert" hidden></p>
+    <p id="lista-desactualizada" role="alert" hidden></p>
+    <p id="lista-vacia" hidden>Todavía no hay socios anotados.</p>
+    <p id="sin-coincidencias" hidden></p>
+    <table id="socios">
+      <thead>
+        <tr><th>Número</th><th>Socio</th><th>Documento</th><th>Ciudad</th><th>Fecha de alta</th><th>Acciones</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

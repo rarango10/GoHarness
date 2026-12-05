@@ -1,0 +1,13 @@
+node_modules/
+dist/
+
+# Secretos: nunca al repo. .env.example sí se versiona.
+.env
+
+# Salidas de Playwright
+end2end/.results/
+test-results/
+playwright-report/
+
+# Configuración local de Claude Code (demo, permisos de esta máquina)
+.claude/

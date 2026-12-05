@@ -1,0 +1,30 @@
+# The hygiene command of CLAUDE.md, on a clean machine. Step 8 runs it where the feature was built;
+# this one shows it doesn't pass only because of something installed there.
+#
+# The last line is that command, letter by letter. It lives in two places, so whoever changes the
+# hygiene slot changes it here too.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # The major version the project is built with.
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Only if hygiene runs Playwright. Without it the browser is missing, and that red isn't the
+      # feature's.
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsc --noEmit && npx vitest run && npx playwright test

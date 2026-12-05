@@ -1,0 +1,16 @@
+# Postgres 16 para uso a mano (npm start). Los tests no lo usan: levantan el suyo con Testcontainers.
+# El volumen hace que los socios sobrevivan a `docker compose down` y a reiniciar la app (R5.1).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: socios
+      POSTGRES_PASSWORD: socios
+      POSTGRES_DB: socios
+    ports:
+      - "5432:5432"
+    volumes:
+      - datos-socios:/var/lib/postgresql/data
+
+volumes:
+  datos-socios:
