@@ -6,14 +6,16 @@ description: "Explains this harness's assisted development cycle and routes to t
 # Harness — the cycle and its routing
 
 This plugin brings a nine-step development cycle, counting step 0, which prepares the project. Each
-step produces an artifact, stops and waits for human approval. **No step starts the one after it:
-it names it.**
+step produces an artifact, stops and waits for human approval. **No step starts the one after it
+unless the person picks that when approving.** The approvals of `brainstorming`, `specify` and
+`planning-tasks` are asked as a choice, and one of its options continues with the next step; any
+other approval names the next step and stops there.
 
 | # | Product | Produced by | Asked for by saying |
 |---|---------|-------------|---------------------|
 | 0 | the project's `CLAUDE.md` | skill `harness-init` | "let's set up the project / preparemos el proyecto", "there's no CLAUDE.md / no hay CLAUDE.md" |
 | 1 | agreed design (in the chat) | skill `brainstorming` | "I want to add X / quiero agregar X", "how do we build Y / cómo construimos Y" |
-| 2 | `requirements.md` | skill `specify`, phase 1 | "let's write the spec / escribamos el spec" |
+| 2 | `requirements.md` | skill `specify`, phase 1 | "let's write the spec / escribamos el spec", "short change: X / cambio corto: X" |
 | 3 | `design.md` | skill `specify`, phase 2 | "on to the design / pasemos al diseño" |
 | 4 | `tasks.md` | skill `planning-tasks` → workflow `tasks-fanout` | "let's plan the tasks / planeemos las tareas" |
 | 5 | code + tests | skill `implement-task` (TDD) | "let's implement T3 / implementemos T3", "next one / seguimos con la que sigue" |
@@ -25,6 +27,16 @@ it names it.**
 navigable surface — something Playwright can open. A feature without an interface (a CLI, a
 library, a job) finishes its tasks in `done` and jumps straight to step 8: that is not an exception,
 it is the path for that kind of feature.
+
+**The short path.** A change that alters no structure of `docs/system/` —no new unit, interface,
+table, migration or contract change: only behavior inside what already exists— skips steps 1 and 3.
+The person asks for it ("short change: X / cambio corto: X"); `specify` checks it against
+`docs/system/` and either writes only its `requirements.md`, in a folder of its own, marked
+`short change` and citing the criteria it amends, or says why it isn't short and offers the feature
+path. Then steps 4, 5, 6 and 8 as always, with a single task; step 7 only if an amended criterion
+has an e2e case. An idea that comes in without the phrase goes through `brainstorming`, which may
+offer the short path. If a design change shows up midway, the folder gains its `design.md` through
+`specify`, and the change goes on as a feature.
 
 All of a feature's paperwork lives in `docs/YYYY-MM-DD-<feature>/`. What the system **is today**
 lives in `docs/system/`, one file per area, and `docs/INDEX.md` has one line per closed feature:

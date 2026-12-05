@@ -58,7 +58,7 @@ task changing a line.
 |---|---------|-------------|---------------------|
 | 0 | this file | skill `harness-init` | "let's set up the contract", "let's set up the project" |
 | 1 | agreed design (in the chat, no file) | skill `brainstorming` | "I want to add X", "how do we build Y" |
-| 2 | `requirements.md` | skill `specify`, phase 1 | "let's write the spec" |
+| 2 | `requirements.md` | skill `specify`, phase 1 | "let's write the spec", "short change: X" |
 | 3 | `design.md` | skill `specify`, phase 2 | "on to the design" |
 | 4 | `tasks.md` | skill `planning-tasks` → workflow `tasks-fanout` | "let's plan the tasks" |
 | 5 | code + tests | skill `implement-task` (TDD) | "let's implement T3" |
@@ -70,6 +70,13 @@ task changing a line.
 navigable surface — something Playwright can open. A feature without an interface (a CLI, a
 library, a job) finishes its tasks in `done` and jumps straight to step 8: that is not an exception,
 it is the path for that kind of feature.
+
+**A short change skips steps 1 and 3.** It is one that alters no structure of `docs/system/`: no
+new unit, interface, table, migration or change to this file, only behavior inside what already
+exists. It is asked for by saying "short change: X"; `specify` checks it and writes only its
+`requirements.md`, in a folder of its own, citing the criteria it amends. The plan is a single task,
+and step 7 runs only if an amended criterion has an e2e case. If a design change shows up midway, it
+goes on as a feature.
 
 All of a feature's paperwork lives in `docs/YYYY-MM-DD-<feature>/`, except the Playwright specs,
 which go in `end2end/` at the root because they are code and `playwright.config.ts` has to see them.
@@ -88,7 +95,8 @@ works; `close-feature` asks whether *all the verdicts are still true together*, 
 
 Each document has **a single producer**: if a phrase leaves you torn between two skills, this table
 wins. Each step waits for human approval before the next one, and no skill starts the one after
-it — it only names it.
+it unless the person picks that when approving: where the approval is a choice, one option
+continues with the next step; anywhere else the skill only names it.
 
 ## Rules
 

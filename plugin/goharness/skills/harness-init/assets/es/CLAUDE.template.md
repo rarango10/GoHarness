@@ -58,7 +58,7 @@ volverse mentira sin que la tarea cambie una línea.
 |---|----------|------------|------------------|
 | 0 | este archivo | skill `harness-init` | «armemos el contrato», «preparemos el proyecto» |
 | 1 | diseño acordado (en el chat, sin archivo) | skill `brainstorming` | «quiero agregar X», «cómo construimos Y» |
-| 2 | `requirements.md` | skill `specify`, fase 1 | «escribamos el spec» |
+| 2 | `requirements.md` | skill `specify`, fase 1 | «escribamos el spec», «cambio corto: X» |
 | 3 | `design.md` | skill `specify`, fase 2 | «pasemos al diseño» |
 | 4 | `tasks.md` | skill `planning-tasks` → workflow `tasks-fanout` | «planeemos las tareas» |
 | 5 | código + tests | skill `implement-task` (TDD) | «implementemos T3» |
@@ -70,6 +70,13 @@ volverse mentira sin que la tarea cambie una línea.
 superficie navegable — algo que Playwright pueda abrir. Una feature sin interfaz (una CLI, una
 librería, un job) termina sus tareas en `hecho` y salta directo al paso 8: no es una excepción, es
 el camino para ese tipo de feature.
+
+**Un cambio corto saltea los pasos 1 y 3.** Es el que no cambia la estructura de `docs/system/`:
+ninguna unidad, interfaz, tabla, migración ni cambio a este archivo, solo comportamiento dentro de
+lo que ya existe. Se pide diciendo «cambio corto: X»; `specify` lo controla y escribe solo su
+`requirements.md`, en una carpeta propia, citando los criterios que enmienda. El plan es una sola
+tarea, y el paso 7 corre solo si un criterio enmendado tiene caso e2e. Si a mitad de camino aparece
+un cambio de diseño, sigue como feature.
 
 Todo el papeleo de una feature vive en `docs/AAAA-MM-DD-<feature>/`, salvo los specs de Playwright,
 que van en `end2end/` en la raíz porque son código y los tiene que ver `playwright.config.ts`.
@@ -89,7 +96,8 @@ estado final.
 
 Cada documento tiene **un solo productor**: si una frase te deja dudando entre dos skills, gana esta
 tabla. Cada paso espera aprobación humana antes del siguiente, y ningún skill arranca al que le
-sigue — solo lo nombra.
+sigue salvo que la persona lo elija al aprobar: donde la aprobación es una elección, una opción
+sigue con el paso siguiente; en el resto, el skill solo lo nombra.
 
 ## Reglas
 
