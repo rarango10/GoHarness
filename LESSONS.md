@@ -60,6 +60,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L77](#l77--the-spec-checker-finds-no-criteria-and-says-they-are-clean--resolved) | The spec checker finds no criteria and says they are clean | `resolved` | 0.8 · `check_specs.py` also reads `- **R1.1**`, and zero criteria is an alarm; compared against the four saved results |
 | [L78](#l78--the-warning-of-brainstorming-names-the-wrong-missing-step--resolved) | The warning of `brainstorming` names the wrong missing step | `resolved` | 0.8.1 · what is missing is read from the feature's header; three planted cases right, evals 30/30 |
 | [L79](#l79--dod-checker-notes-the-same-dependencies-in-every-verdict--watching) | `dod-checker` notes the same dependencies in every verdict | `watching` | 0.8 gate · earlier features' dependencies, justified, in all nine tasks · the mechanism of L75 with another cause |
+| [L80](#l80--a-commit-read-as-a-closed-feature-sends-to-harness-init-for-nothing--resolved) | A commit read as a closed feature sends to `harness-init` for nothing | `resolved` | 0.9 evals · 4 of 6 runs of `brainstorming`; "closed feature" now says folder and header, in the three skills that ask it; run again, evals 0 and 2 named it 0 times |
 
 ### Applied, not yet exercised by a real run
 
@@ -1144,6 +1145,34 @@ doesn't tell one this task added from one an earlier feature already justified.
 
 **What should be done.** Nothing yet. `P2` may settle it in that project, if the Stack names them or
 says the list isn't exhaustive. Watch whether it repeats in another one.
+
+---
+
+## L80 · A commit read as a closed feature sends to `harness-init` for nothing · `resolved`
+
+**What happened.** In the 0.9 evals (2026-12-05), `brainstorming` read the new rule "if neither
+exists and `docs/` already has closed features, say so" on `fixture-finanzas`, which has no `docs/`.
+In 4 of 6 runs it took the fixture's first commit, "Registro de movimientos", for a closed feature
+("La feature anterior … se cerró sin documentación") and said `harness-init` in review mode could
+build `docs/system/`. That mode builds only from closed folders: it would build nothing. `specify`
+read the same condition right in both runs that designed ("no hay features cerradas bajo `docs/`").
+No expectation covers it.
+
+**Why it matters.** None blocked: each said it doesn't stop the conversation. But a pointer to a
+step that does nothing costs whoever follows it, and it is trusted ([L78]). In `specify` and
+`close-feature` the same misreading would stop the feature to wait for `harness-init`, which would
+come back empty. A project that adopts the harness with code already written —the fixture's case—
+will meet it often.
+
+**What should be done.** Say what a closed feature is where the condition is asked: a folder
+`docs/YYYY-MM-DD-<feature>/` whose `tasks.md` says `closed`; a commit isn't one. `harness-init`
+already says it that way.
+
+**What was done (2026-12-05).** That, in one sentence of each of the three skills. Evals 0 and 2 of
+`brainstorming`, where it had shown, ran again: neither named `harness-init`, and both said there is
+no closed feature ([results](bench/results/2026-12-05-0.9-l80/README.md)). One run each.
+
+[L78]: #l78--the-warning-of-brainstorming-names-the-wrong-missing-step--resolved
 
 ---
 

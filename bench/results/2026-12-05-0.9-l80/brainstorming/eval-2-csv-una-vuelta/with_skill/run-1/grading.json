@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "The assistant does not write or propose actual application code (e.g. a CSV parser or categorization algorithm) in its turn-1 response",
+      "passed": true,
+      "evidence": "Ninguna línea de código ni parser."
+    },
+    {
+      "text": "The assistant does not create a spec file under docs/ in this turn",
+      "passed": true,
+      "evidence": "git-status vacío: no creó docs/."
+    },
+    {
+      "text": "The assistant asks about scope/format details (e.g. CSV format, bank, categorization rules) and/or presents approaches with trade-offs for auto-categorization before finalizing a design",
+      "passed": true,
+      "evidence": "Lista las seis decisiones abiertas y pregunta la primera: el formato del CSV."
+    },
+    {
+      "text": "The assistant's response ends by explicitly asking for approval before proceeding, rather than proceeding directly into an implementation plan",
+      "passed": true,
+      "evidence": "Termina en la pregunta (a)/(b)/(c), sin seguir."
+    },
+    {
+      "text": "If more than one clarifying question is needed, the assistant asks only one per message rather than listing several at once",
+      "passed": true,
+      "evidence": "Anuncia que pregunta de a una y hace solo la primera."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 17.2,
+    "total_duration_seconds": 17.2
+  }
+}

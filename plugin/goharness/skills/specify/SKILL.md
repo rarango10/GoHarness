@@ -131,8 +131,8 @@ stays floating until the first task's commit, mixed with another step's work.
 **Read what the system is today, in this order:** `docs/system/`, whole; then `docs/INDEX.md`; then
 only the feature folders whose lines touch this feature. `docs/` isn't walked whole: what earlier
 features left standing is in `docs/system/`, and a folder is opened for the detail of one decision,
-not to find out what exists. If `docs/system/` doesn't exist and `docs/` already has closed features,
-the design has nothing to compare against: say so, name `harness-init` in review mode, which builds
+not to find out what exists. If `docs/system/` doesn't exist and `docs/` already has a closed feature
+—a folder whose `tasks.md` says `closed`; a commit isn't one—, the design has nothing to compare against: say so, name `harness-init` in review mode, which builds
 it, and wait for it to come back. In a project with no closed feature it doesn't exist yet, and this
 design adds its first areas.
 

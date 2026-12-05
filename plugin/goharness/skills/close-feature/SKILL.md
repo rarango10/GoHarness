@@ -172,7 +172,8 @@ comes back. If they are all still true, say so in one line and continue.
 feature. They are what the next `brainstorming` and `specify` read before any folder, so a closing
 that leaves them behind sends the next design to compare against a system that no longer exists.
 
-**If they don't exist yet:** in a project whose `docs/` has earlier closed features, don't build them
+**If they don't exist yet:** in a project whose `docs/` has earlier closed features —folders whose
+`tasks.md` says `closed`; a commit isn't one—, don't build them
 here —that is a whole history, not this feature's closing—: name `harness-init` in review mode and
 stop until it comes back. In a project with no closed feature before this one, create them from
 `assets/<lang>/system-area-template.md` and `assets/<lang>/index-template.md`.
