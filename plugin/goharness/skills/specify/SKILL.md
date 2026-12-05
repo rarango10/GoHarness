@@ -128,6 +128,14 @@ stays floating until the first task's commit, mixed with another step's work.
 
 ## Phase 2 — Design
 
+**Read what the system is today, in this order:** `docs/system/`, whole; then `docs/INDEX.md`; then
+only the feature folders whose lines touch this feature. `docs/` isn't walked whole: what earlier
+features left standing is in `docs/system/`, and a folder is opened for the detail of one decision,
+not to find out what exists. If `docs/system/` doesn't exist and `docs/` already has closed features,
+the design has nothing to compare against: say so, name `harness-init` in review mode, which builds
+it, and wait for it to come back. In a project with no closed feature it doesn't exist yet, and this
+design adds its first areas.
+
 Before writing anything, **reread the approved requirements looking for problems**: ambiguities,
 criteria that contradict each other, gaps between what is asked and what would be needed for it to
 work. If you find something, say it and resolve it with the person instead of covering it with a
@@ -161,7 +169,11 @@ Then:
    necessary, justify why the requirement can't be satisfied without it.
 4. **Keep a record of what was ruled out**: which alternatives you considered and why not. That
    avoids discussing the same thing again in three weeks.
-5. **Present and wait for approval**, same as in phase 1: when asking for the yes, also say what it
+5. **Write "Changes to the current architecture"**: per file of `docs/system/`, what this design
+   adds, replaces or removes, against what you read — the difference, not the whole document.
+   `close-feature` applies it when closing; a change it can't place in what exists is a change
+   nobody applies. If the design changes nothing there, one line says so and why.
+6. **Present and wait for approval**, same as in phase 1: when asking for the yes, also say what it
    unlocks —the task plan, which `planning-tasks` builds by launching a workflow with one agent per
    task— so whoever approves knows what they are authorizing and at what cost. And when the yes
    arrives, **record `> Status: approved (YYYY-MM-DD)` in the header of `design.md` right away, and
@@ -221,7 +233,9 @@ that is affected, even what it doesn't touch.
 
 1. **Start with the highest document it touches.** If a criterion changes, it is
    `requirements.md`, and then you ask whether it drags the design along. If only the how changed
-   —the criteria stay the same—, it is `design.md` and nothing else.
+   —the criteria stay the same—, it is `design.md` and nothing else. If the how changes units,
+   interfaces or data, "Changes to the current architecture" changes with it: `close-feature`
+   applies that section, not the rest of the design.
 2. **Same numbering rules as in phase 2:** new criteria go at the end and nothing is renumbered. A
    criterion that **changes meaning** is not rewritten in place: it is marked
    `(obsolete — see R3.5)` and is born with a new id. Correcting the wording without changing the
@@ -261,4 +275,5 @@ The templates come twice, in `assets/en/` and `assets/es/`: `<lang>` is the proj
 
 Keywords, section titles and the header's states go in the project's language: in a Spanish
 project, `Estado`, `aprobado`, `enmendado`, `## Alcance`, `## Supuestos`, `## Enmiendas`,
+`## Cambios a la arquitectura actual`,
 `(obsoleto — ver R3.5)`, and the backlog's `en <carpeta>` and `resuelto`.
