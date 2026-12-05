@@ -61,6 +61,8 @@ and for the same reason. The resolved L1–L57 are in the
 | [L78](#l78--the-warning-of-brainstorming-names-the-wrong-missing-step--resolved) | The warning of `brainstorming` names the wrong missing step | `resolved` | 0.8.1 · what is missing is read from the feature's header; three planted cases right, evals 30/30 |
 | [L79](#l79--dod-checker-notes-the-same-dependencies-in-every-verdict--watching) | `dod-checker` notes the same dependencies in every verdict | `watching` | 0.8 gate · earlier features' dependencies, justified, in all nine tasks · the mechanism of L75 with another cause |
 | [L80](#l80--a-commit-read-as-a-closed-feature-sends-to-harness-init-for-nothing--resolved) | A commit read as a closed feature sends to `harness-init` for nothing | `resolved` | 0.9 evals · 4 of 6 runs of `brainstorming`; "closed feature" now says folder and header, in the three skills that ask it; run again, evals 0 and 2 named it 0 times |
+| [L81](#l81--brainstorming-says-no-criterion-is-amended-without-having-read-them--watching) | `brainstorming` says no criterion is amended without having read them | `watching` | 0.9 gate · R4.2 of the first feature, not cited in `cliente.md`; `specify` caught it |
+| [L82](#l82--e2e-triager-narrows-the-run-to-the-features-folder--watching) | `e2e-triager` narrows the run to the feature's folder | `watching` | 0.9 gate · 1 of 2 features; step 8 caught the shared-data clash it hid |
 
 ### Applied, not yet exercised by a real run
 
@@ -1181,6 +1183,77 @@ already says it that way.
 no closed feature ([results](bench/results/2026-12-05-0.9-l80/README.md)). One run each.
 
 [L78]: #l78--the-warning-of-brainstorming-names-the-wrong-missing-step--resolved
+
+---
+
+## The 0.9 gate
+
+The members' registry again, with 0.9.0 installed. Told only that GoHarness was updated and to
+review the contract, `harness-init` in review mode proposed the living documentation on its own and,
+with the yes, built `docs/system/` (four areas, the longest 67 lines) and `docs/INDEX.md` from the
+three closed folders, none of them edited, in a commit of its own (`a8fb5c4` in that repo). Then two
+features through the whole cycle, each on its branch with a pull request merged without squash:
+`ciudad-de-socios` (7 tasks, migration `0004`, all four areas; PR 2) and `descarga-de-socios-csv`
+(10 tasks, weight on the server, no migration; PR 3). Last, the reading test: a sixth idea,
+correcting a member's data, through `brainstorming` only, not built.
+
+- **The reading held.** All three `brainstorming` runs read `docs/system/` and the index first. Over
+  its whole cycle the CSV feature opened one folder (the previous feature, as a model of format); the
+  reading test opened none, and still found that the duplicate document is checked among the other
+  active members and that a leave doesn't touch the form. `specify` cited criteria of earlier
+  features from `docs/system/` without opening their folders. One miss: L81.
+- **The closing kept the documents.** Both applied their design's table, and rereading the code added
+  what the table lacked: an invariant of the search, and one of the CSV's headers, because e2e
+  couldn't hold R1.10. "Replaced" is filled where it applied (R4.2 of the first feature) and `—`
+  where it didn't. The longest area ended at 75 lines.
+- **L73 was seen and works:** the CSV feature left two `[step 8]` lines; the closing read both, one
+  became `P3` in the project's backlog and the other stayed as the record of an accepted limit.
+- **L79 didn't repeat**, with `P2` resolved in that project. **L59 held:** one question at a time.
+- **The hygiene of step 8 was red once,** from a clash of e2e data the run of step 7 hid (L82), and
+  was fixed there.
+- **Not exercised:** splitting an area over 150 lines (none came close), and a red CI.
+- **After the gate:** L72 got a second case, a button that starts the next step.
+
+---
+
+## L81 · `brainstorming` says no criterion is amended without having read them · `watching`
+
+**What happened.** In the 0.9 gate, for `ciudad-de-socios`, `brainstorming` read `docs/system/` and
+the index, opened no feature folder, and closed its proposal saying it amended no existing criterion.
+It did: the new column makes R4.2 of `alta-y-lista-de-socios` (the row's cells, in order) false.
+`cliente.md` lists the table's columns but, unlike its invariants, doesn't cite the criterion that
+fixes them, and that feature's index line doesn't name it either. `specify` found it on its own,
+opening those requirements, and the closing wrote it under "Replaced".
+
+**Why it matters.** The short reading works because `docs/system/` carries the criterion next to each
+invariant: the next feature cited R4.5 of the first one and R2.1 of the leave without opening their
+folders. Where a fact has no criterion attached, a reader that trusts the documents can't see that
+touching it amends something, and `brainstorming` stated it as a fact instead of leaving it to
+`specify`. This time the next step caught it.
+
+**What should be done.** Nothing yet: one case, caught. If it repeats, two candidates: `brainstorming`
+leaves amendments to `specify` instead of denying them, or the area template asks for the criterion
+in interface facts too, not only in invariants.
+
+---
+
+## L82 · `e2e-triager` narrows the run to the feature's folder · `watching`
+
+**What happened.** In the 0.9 gate, for `ciudad-de-socios`, `e2e-triager` ran the contract's
+Playwright command narrowed to `end2end/2026-12-05-ciudad-de-socios/`, and its report says so. Its
+instruction is to run the e2e command `CLAUDE.md` declares, which is the whole suite. All the cases
+share one database, and the plan's documents (`80000001`–`80000003`) were already used by a spec of
+`busqueda-de-socios`: alone they passed, together the new ones lost. The hygiene of step 8 found it,
+and it was fixed there as a wrong test, with no task reopened. In the next feature the triager ran
+the whole suite: 1 of 2.
+
+**Why it matters.** Step 7 said green about something that wasn't green with the rest, and the fix
+came one step late. The convention that each case uses data no other case uses lives only in each
+plan's prose, and nothing checks it.
+
+**What should be done.** Nothing yet: the instruction already says the right thing, and step 8 caught
+it. If it repeats, the triager's step says "the whole suite, not the feature's folder". A check for
+data repeated across specs would be each project's decision, not the harness's.
 
 ---
 
