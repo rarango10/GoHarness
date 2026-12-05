@@ -3,7 +3,8 @@
 > Status: pending approval | approved (YYYY-MM-DD)
 <Once approved, if the document is amended: `approved (YYYY-MM-DD) · amended (YYYY-MM-DD): R3.2, R3.5`.
 The amended ids accumulate; it is what `implement-task` reads to know which `done` tasks to reopen.
-A short change carries it in the status: `pending approval · short change`.>
+A short change carries it in the status: `pending approval · short change`, and after the yes
+`approved (YYYY-MM-DD) · short change`.>
 
 ## Introduction
 

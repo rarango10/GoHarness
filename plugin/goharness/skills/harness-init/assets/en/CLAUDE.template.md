@@ -113,8 +113,9 @@ continues with the next step; anywhere else the skill only names it.
   outside reintroduces the second writer that this eliminates.
 <!-- rule: progress-by-implementer -->
 - **Progress is written by whoever implements**, and only in the regions of the task they are
-  doing: its `Status` cell and its `Log` block — plus the approval header of `tasks.md`, once, when
-  the person confirms the plan. They are different regions with different owners. The only thing
+  doing: its `Status` cell and its `Log` block. The approval header of `tasks.md` is written once,
+  by whoever receives the yes: `planning-tasks`, which asks it. They are different regions with
+  different owners. The only thing
   forbidden is implementing while a `tasks-fanout` run is in flight: between the scout reading and
   the writer saving, your `done` gets lost.
 <!-- rule: done-means-verified -->

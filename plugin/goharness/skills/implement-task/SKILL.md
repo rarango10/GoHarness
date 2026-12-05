@@ -57,9 +57,9 @@ come from there, and they are those of the project you're in, not a fixed list.
 
 Five checks, before the first task:
 
-1. **The header of `tasks.md` says `approved`.** If it says `pending approval`, the plan may be
-   approved anyway and not recorded: `task-writer` is forbidden from touching that header, so the yes
-   happened in the chat and didn't land in the file. **Ask in one line whether the plan is approved,
+1. **The header of `tasks.md` says `approved`.** `planning-tasks` writes it when it gets the yes.
+   If it says `pending approval`, the plan may be approved anyway and not recorded —a plan approved
+   before that, or a yes given in the chat—. **Ask in one line whether the plan is approved,
    and with the yes write `> Status: approved (YYYY-MM-DD)` right away — and commit that change right
    there.** Whoever receives the yes for a document commits it: without that, the `approved` stays
    floating next to the rest of this task's work, exposed to anything that touches the working tree
@@ -209,7 +209,7 @@ depending on how it's installed.
 ## What you write, and what you don't
 
 You write **the code and the tests**, and four things of `tasks.md`: the **`Status` cell** and the
-**`Log` block** of the task you're doing, the **approval header** when you receive the yes, and
+**`Log` block** of the task you're doing, the **approval header** if the yes reaches you (check 1), and
 **`## Follow-ups`** — only to add a new line about an out-of-scope finding, never to edit or delete a
 line another task left: that one is still yours to read, not territory to clean up. Nothing else of
 that file.

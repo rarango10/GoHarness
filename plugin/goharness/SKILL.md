@@ -94,10 +94,10 @@ is exactly what made taking the harness to another repo manual work.
 
 <!-- rule: progress-by-implementer -->
 2. **Progress is written by whoever implements**, and only in the regions of the task they are
-   doing: its `Status` cell and its `Log` block — plus the approval header of `tasks.md`, once,
-   when the person confirms the plan. This is not an exception to the previous rule — they are
-   different regions with different owners. The only thing forbidden is implementing while a
-   `tasks-fanout` run is in flight.
+   doing: its `Status` cell and its `Log` block. The approval header of `tasks.md` is written by
+   whoever receives the yes —`planning-tasks`, which asks it—, once. This is not an exception to
+   the previous rule — they are different regions with different owners. The only thing forbidden
+   is implementing while a `tasks-fanout` run is in flight.
 
 <!-- rule: task-is-the-unit -->
 3. **The unit of step 5 is the task, not the phase.** Eleven tasks are eleven cycles, each closed

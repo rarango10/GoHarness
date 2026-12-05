@@ -114,8 +114,9 @@ sigue con el paso siguiente; en el resto, el skill solo lo nombra.
   segundo escritor que eso elimina.
 <!-- rule: progress-by-implementer -->
 - **El avance lo escribe quien implementa**, y solo en las regiones de la tarea que está haciendo:
-  su celda de `Estado` y su bloque de `Registro` — más el encabezado de aprobación de `tasks.md`,
-  una vez, cuando la persona confirma el plan. Son regiones distintas con dueños distintos. Lo único
+  su celda de `Estado` y su bloque de `Registro`. El encabezado de aprobación de `tasks.md` lo
+  escribe una vez quien recibe el sí: `planning-tasks`, que lo pregunta. Son regiones distintas con
+  dueños distintos. Lo único
   prohibido es implementar mientras hay una corrida de `tasks-fanout` en vuelo: entre que el scout
   lee y el escritor guarda, tu `hecho` se pierde.
 <!-- rule: done-means-verified -->

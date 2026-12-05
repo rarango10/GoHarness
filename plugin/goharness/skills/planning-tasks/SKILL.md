@@ -1,6 +1,6 @@
 ---
 name: planning-tasks
-description: Checks that a feature's spec is complete and approved and, if it is, launches the "tasks-fanout" workflow that creates or iterates its tasks.md. It asks before launching. It doesn't plan or write tasks.md on its own. It is the only path to the task plan; use it when the person says, in English or Spanish, "let's plan the tasks / planeemos las tareas", "let's break down the tasks / desglosemos las tareas", "let's build the implementation plan / armemos el plan de implementación", "generate the implementation plan / generá el plan de implementación", "let's iterate tasks.md / iteremos tasks.md", "let's review the spec's tasks / revisemos las tareas del spec", or asks what the next step is after approving the design. If requirements.md or design.md don't exist or aren't approved yet, this skill doesn't apply — send them to "specify" first.
+description: Checks that a feature's spec is complete and approved and, if it is, launches the "tasks-fanout" workflow that creates or iterates its tasks.md, then asks for the plan's approval. It asks before launching. It doesn't plan or write tasks.md on its own. It is the only path to the task plan; use it when the person says, in English or Spanish, "let's plan the tasks / planeemos las tareas", "let's break down the tasks / desglosemos las tareas", "let's build the implementation plan / armemos el plan de implementación", "generate the implementation plan / generá el plan de implementación", "let's iterate tasks.md / iteremos tasks.md", "let's review the spec's tasks / revisemos las tareas del spec", or asks what the next step is after approving the design. If requirements.md or design.md don't exist or aren't approved yet (a short change has no design.md), this skill doesn't apply — send them to "specify" first.
 ---
 
 # Planning Tasks
@@ -14,7 +14,9 @@ The spec folder is `docs/YYYY-MM-DD-<feature>/`. If there are several and it isn
 one, ask. Inside it:
 
 - `requirements.md` exists and its status header says `approved` (`aprobado`).
-- `design.md` exists and its status header says `approved` (`aprobado`).
+- `design.md` exists and its status header says `approved` (`aprobado`) — unless the header of
+  `requirements.md` says `short change` (`cambio corto`): a short change has no `design.md`, and
+  the workflow plans its single task without reviewers.
 
 If either one is missing, or they are in `pending approval` (`pendiente de aprobación`), **stop
 here**: tell the person and send them to the `specify` skill. Don't launch anyway or fill in what's
@@ -22,15 +24,15 @@ missing yourself.
 
 ## 2. Ask
 
-One line with the folder and, if `tasks.md` already exists, how many tasks it has today — the
-workflow launches one agent per task, so that number is what makes the question mean something.
+**If you arrive from `specify`'s gate**, because the person picked the option that continues with
+the task plan, that pick is the yes to launch: its description named the workflow and its cost.
+Launch.
 
-Wait for the yes. A short confirmation ("go", "ok" / "dale", "va") is enough.
-
-**The confirmation goes in prose, not as a structured question.** Asking for a yes is not offering
-a choice: here there is a single path —launching— and `AskUserQuestion` requires two different
-options, so it rejects the call and the person never sees the question. Write the line and wait
-for the answer.
+Otherwise ask with `AskUserQuestion`, its labels in the person's language: **Launch** —its
+description says the folder and, if `tasks.md` already exists, how many tasks it has today: the
+workflow launches one agent per task, so that number is what makes the question mean something— and
+**Not yet**. If the tool isn't available, ask the same in one line and wait; a short confirmation
+("go", "ok" / "dale", "va") is enough.
 
 ## 3. Launch
 
@@ -54,7 +56,8 @@ Workflow(tasks-fanout, args: "docs/YYYY-MM-DD-<feature>")
   live progress.`): don't drop it when summarizing.
 - The shape of the fan-out: 1 scout + 1 initial plan + 1 reviewer per task + 1 reducer per round
   with changes + 1 writer. **The exact number can't be anticipated on the first run** —the
-  workflow itself draws the plan— but the shape can, and it's enough to size the wait.
+  workflow itself draws the plan— but the shape can, and it's enough to size the wait. A short
+  change is three agents: the scout, the one that drafts its single task, and the writer.
 
 **When the end notification arrives**, before summarizing, read
 `~/.claude/projects/<project>/<session>/workflows/wf_<runId>.json` and report `agentCount`, the
@@ -117,3 +120,28 @@ packaged. If you don't know which, look for it with `Glob` instead of guessing.
 What you never do, whatever happens, is build the plan from outside: the workflow exists so the task
 table has a single writer. (Each task's `Status` and `Log` are another region, and whoever
 implements writes them — that isn't planning.)
+
+## 4. Ask for the plan's approval
+
+With the run's result in hand, say in the chat what the plan is (how many tasks, what changed if
+it existed) and where it is, and then **the spec gaps the run reported** (`specGaps`), one per line.
+They aren't written into `tasks.md`: they are questions about the spec, and this is the moment the
+person can answer them, with the design just read. A stale one is dismissed here; a real one is an
+amendment, through `specify`.
+
+Then ask with `AskUserQuestion`, its labels in the person's language:
+
+- **Approve and continue with T1** — its description names `implement-task` and the task's title.
+- **Approve, I'll continue later.**
+- **Request changes** — to the spec (a gap that is real: name `specify`) or to the plan (relaunch
+  the workflow with the request in `args`: `{"specDir": "…", "request": "<what the person asked>"}`).
+
+What comes in *Other* is read first: a yes with a condition isn't a yes to this plan. With either
+approval, **write `> Status: approved (YYYY-MM-DD)` in the header of `tasks.md`** (in Spanish,
+`> Estado: aprobado (AAAA-MM-DD)`) —that line and nothing else of the file— **and commit it right
+there**: whoever receives the yes records it, and the chat gets lost. Then start `implement-task`
+with T1 if that was the pick; otherwise name it and stop. If the tool isn't available, ask the same
+in prose.
+
+If the workflow kept the header as it was because the plan didn't change, it is already approved:
+say so, and don't ask again.

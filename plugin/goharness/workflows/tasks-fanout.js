@@ -33,6 +33,10 @@ export const meta = {
 //                                                     writer (1 agent, the only
 //                                                     one that writes tasks.md)
 //
+// A SHORT CHANGE (the header of requirements.md says "short change" / "cambio corto") has no
+// design.md and a plan of one task: scout -> initial plan of ONE task -> writer, no review
+// rounds. The scout reads the mark, so the header stays the only place that says it.
+//
 // The fan-out is possible because judgment is separated from writing. A planner that
 // writes tasks.md can't be parallelized: several agents editing the same file are a race
 // condition and the last one to save wins. Here the reviewers return typed verdicts and
@@ -107,6 +111,8 @@ const input =
 const SPEC_DIR_HINT = input.specDir || input.spec || input.folder || null
 const MAX_ROUNDS = Number(input.maxRounds) > 0 ? Number(input.maxRounds) : 3
 const FORCE = input.force === true // continue even if the spec isn't approved
+// What the person asked to change in the plan, when planning-tasks relaunches after "Request changes"
+const REQUEST = typeof input.request === 'string' && input.request.trim() ? input.request.trim() : null
 
 // ---------------------------------------------------------------------------
 // Schemas
@@ -151,6 +157,10 @@ const SCOUT_SCHEMA = {
     featureName: { type: 'string' },
     requirementsStatus: { type: 'string', enum: ['approved', 'pending approval', 'absent'] },
     designStatus: { type: 'string', enum: ['approved', 'pending approval', 'absent'] },
+    shortChange: {
+      type: 'boolean',
+      description: 'true if the status header of requirements.md says "short change" (or "cambio corto")',
+    },
     criteria: {
       type: 'array',
       description: 'ALL the acceptance criteria of requirements.md, without exception',
@@ -317,7 +327,9 @@ Everything else is transcribed as it is.
 1. Read requirements.md and design.md. Report the status of each one's header
    (approved / pending approval), or absent if the file doesn't exist. A header
    "approved (date) · amended (date): <ids>" (in Spanish, "aprobado (fecha) · enmendado (fecha)")
-   is approved: the amendment already had its yes. Transcribe in amendments the LITERAL content of
+   is approved: the amendment already had its yes. If the header of requirements.md also says
+   "short change" ("cambio corto"), shortChange = true: that folder has no design.md on purpose.
+   Transcribe in amendments the LITERAL content of
    each document's "## Amendments" section ("## Enmiendas" in Spanish), with its title; empty string
    if neither has one.
 2. Extract ALL the acceptance criteria of requirements.md with their id (R<n>.<m>) and a one-line
@@ -361,10 +373,13 @@ if (!scout) {
 
 const specDir = scout.specDir
 const existingPendientes = scout.existingPendientes || ''
+const SHORT = scout.shortChange === true
 
-if (!FORCE && (scout.requirementsStatus !== 'approved' || scout.designStatus !== 'approved')) {
+if (!FORCE && (scout.requirementsStatus !== 'approved' || (!SHORT && scout.designStatus !== 'approved'))) {
   return {
-    error: 'Precondition not met: requirements.md and design.md have to be approved.',
+    error: SHORT
+      ? 'Precondition not met: the requirements.md of a short change has to be approved.'
+      : 'Precondition not met: requirements.md and design.md have to be approved.',
     specDir,
     requirementsStatus: scout.requirementsStatus,
     designStatus: scout.designStatus,
@@ -372,11 +387,16 @@ if (!FORCE && (scout.requirementsStatus !== 'approved' || scout.designStatus !==
   }
 }
 
-log(`Spec: ${specDir} — ${scout.criteria.length} criteria, ${scout.tasks.length} existing tasks`)
+log(`Spec: ${specDir} — ${scout.criteria.length} criteria, ${scout.tasks.length} existing tasks${SHORT ? ' — a short change: one task, no review rounds' : ''}`)
 
 // Shared context: every agent receives it identical, so they don't diverge.
-const SHARED = `Spec folder: ${specDir} (requirements.md, design.md, tasks.md).
-
+const SHARED = `Spec folder: ${specDir} (${SHORT
+  ? 'requirements.md and tasks.md; a short change: there is no design.md, and the change stays inside the existing code, as docs/system/ describes it'
+  : 'requirements.md, design.md, tasks.md'}).
+${REQUEST ? `
+The person asked for this change to the plan, after reading the previous one:
+${REQUEST}
+` : ''}
 Acceptance criteria of requirements.md:
 ${scout.criteria.map((c) => `- ${c.id}: ${c.summary}${c.obsolete ? ' (OBSOLETE: no task has to cover it; one that covers it is out of date)' : ''}`).join('\n')}
 ${scout.amendments ? `
@@ -399,7 +419,9 @@ let agentsSpent = 1
 
 if (!scout.tasksExist || plan.length === 0) {
   phase('Initial plan from scratch')
-  log('There is no tasks.md: the initial plan is drawn and then it enters the same iterative loop.')
+  log(SHORT
+    ? 'There is no tasks.md: the single task of the short change is drawn, with no review rounds.'
+    : 'There is no tasks.md: the initial plan is drawn and then it enters the same iterative loop.')
 
   const draft = await agentP(
     `${SHARED}
@@ -417,7 +439,10 @@ Rules:
 - Every criterion in the list above has to be covered by some task, or appear in
   unassignedCriteria with its reason.
 - Don't propose ids: the order of the array is the order of the plan.
-- Respect design.md: don't invent modules or dependencies the design didn't define.
+${SHORT
+  ? `- This is a short change: draw EXACTLY ONE task that covers every criterion above. There is no
+  design.md: the task changes behavior inside the existing code, with no new module or dependency.`
+  : `- Respect design.md: don't invent modules or dependencies the design didn't define.`}
 - Write titles, goals and first tests in the language the spec is written in.
 
 Don't write any file. Return only the JSON.`,
@@ -440,7 +465,7 @@ Don't write any file. Return only the JSON.`,
   }))
   unassigned = draft.unassignedCriteria || []
   for (const t of plan) changelog.push({ taskId: t.id, action: 'add', detail: 'initial plan' })
-  log(`Initial plan: ${plan.length} tasks. None reviewed yet — they all enter the fan-out.`)
+  log(`Initial plan: ${plan.length} tasks.${SHORT ? '' : ' None reviewed yet — they all enter the fan-out.'}`)
 }
 
 // ---------------------------------------------------------------------------
@@ -454,7 +479,7 @@ let maxId = Math.max(
   Number(scout.maxIdIssued) || 0,
   plan.reduce((m, t) => Math.max(m, idNum(t.id)), 0),
 )
-let queue = plan.map((t) => t.id) // round 1: all of them
+let queue = SHORT ? [] : plan.map((t) => t.id) // round 1: all of them; a short change has no rounds
 let round = 0
 
 while (queue.length > 0 && round < MAX_ROUNDS) {
@@ -717,6 +742,7 @@ const count = (a) => changelog.filter((e) => e.action === a).length
 return {
   specDir,
   file: `${specDir}/tasks.md`,
+  mode: SHORT ? 'short change' : 'feature',
   status: 'pending approval — a person approves it, not this workflow',
   finalTasks: plan.length,
   rounds: round,
