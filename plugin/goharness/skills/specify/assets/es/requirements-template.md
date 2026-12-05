@@ -2,7 +2,8 @@
 
 > Estado: pendiente de aprobación | aprobado (AAAA-MM-DD)
 <Después de aprobado, si el documento se enmienda: `aprobado (AAAA-MM-DD) · enmendado (AAAA-MM-DD): R3.2, R3.5`.
-Los ids enmendados se acumulan; es lo que `implement-task` lee para saber qué tareas `hecho` reabrir.>
+Los ids enmendados se acumulan; es lo que `implement-task` lee para saber qué tareas `hecho` reabrir.
+Un cambio corto lo lleva en el estado: `pendiente de aprobación · cambio corto`.>
 
 ## Introducción
 
@@ -18,6 +19,9 @@ cuando está funcionando. Escribí el problema, no la solución — el "cómo" v
 **No incluye (por ahora)**
 - <lo que deliberadamente queda afuera, y en una frase por qué>
 - <...>
+
+**Reemplaza** <solo en un cambio corto>
+- <un criterio de una feature anterior que este cambio enmienda, por carpeta e id; y su caso e2e, si lo tiene>
 
 ## Requirements
 

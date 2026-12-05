@@ -1,6 +1,6 @@
 ---
 name: specify
-description: "Writes a feature's spec in two phases, each with its approval gate: requirements.md with acceptance criteria in EARS notation, and design.md with architecture, interfaces, data models, errors and testing strategy. The task plan (tasks.md) is NOT this skill's job: it is the next step and the planning-tasks skill does it. Use this skill as soon as there is an approved design from brainstorming, or when the person says, in English or Spanish, 'let's write the spec / escribamos el spec', 'let's document the requirements / documentemos los requisitos', 'let's spec X / hagamos el spec de X', 'let's define the acceptance criteria / definamos los criterios de aceptación', 'on to the design / pasemos al diseño', or asks to put in writing what a feature has to do before coding it. It is the step after brainstorming and before the task plan — it documents what has to be built and how, but it doesn't write code or plan the tasks."
+description: "Writes a feature's spec in two phases, each with its approval gate: requirements.md with acceptance criteria in EARS notation, and design.md with architecture, interfaces, data models, errors and testing strategy. The task plan (tasks.md) is NOT this skill's job: it is the next step and the planning-tasks skill does it. Use this skill as soon as there is an approved design from brainstorming, or when the person says, in English or Spanish, 'let's write the spec / escribamos el spec', 'let's document the requirements / documentemos los requisitos', 'let's spec X / hagamos el spec de X', 'let's define the acceptance criteria / definamos los criterios de aceptación', 'on to the design / pasemos al diseño', 'short change: X / cambio corto: X' (a change with no design: only requirements.md, checked against docs/system/), or asks to put in writing what a feature has to do before coding it. It is the step after brainstorming and before the task plan — it documents what has to be built and how, but it doesn't write code or plan the tasks."
 ---
 
 # Specify
@@ -20,7 +20,8 @@ This skill starts from an idea that was already discussed and agreed. If you arr
 —the person dropped a loose idea, the scope is still ambiguous, or no approach has been agreed
 yet— don't invent the requirements: propose going through brainstorming first. A spec built on
 your own assumptions looks tidy and still documents the wrong feature, and the cost of finding out
-only shows up during implementation.
+only shows up during implementation. A **short change** is the exception: it arrives already
+defined, and it has its own section below.
 
 If the design already comes approved from a brainstorm, don't ask again what was already decided:
 read it from the conversation and use it. Making people repeat decisions already made is the
@@ -61,6 +62,25 @@ Separating the "what" from the "how" keeps the design honest: if you start with 
 requirements end up written to justify what you already decided to build. Written first, and in the
 form condition → observable behavior, the acceptance criteria turn directly into the next phase's
 tests — which is exactly what a project working with TDD needs.
+
+## How a gate is asked
+
+Each phase ends the same way. First, in the chat, what you are presenting: where the file is, what
+it holds, the assumptions and open questions. Then the approval, **as a choice** with
+`AskUserQuestion`, its labels in the person's language:
+
+- **Approve and continue with `<next step>`** — its description says what that step does and what
+  it costs. Chosen, record the approval and commit it (below), then start that step yourself.
+- **Approve, I'll continue later** — record and commit the approval, name the next step and stop.
+- **Request changes** — adjust the file and ask again.
+
+What comes in *Other* is read before anything else. A yes with a condition ("yes, but without X")
+isn't the yes to what was presented: apply the condition, show what changed and ask again. If the
+tool isn't available, ask the same three options in prose and wait.
+
+A yes typed in the chat instead of clicked —"ok", "go", "sure" / "dale", "va", "listo"— approves the
+document you presented, nothing more, even when it carries a verb to start: it is the second option.
+The next step starts only when it is picked, or asked for by name.
 
 ## Phase 1 — Requirements
 
@@ -105,10 +125,10 @@ tests — which is exactly what a project working with TDD needs.
    clause with a test and the other without— and the verifier has no way to say so, because its
    vocabulary has one verdict per criterion and not per clause. You end up with a `meets` on
    something that is only half tested.
-7. **Present and wait for approval**: say in the chat which requirements were left (the titles are
-   enough, don't repeat the whole file), where the file is, and what assumptions or open questions
-   you wrote down. **Also say what that yes unlocks**: if it's approved, phase 2 follows, which turns
-   these criteria into `design.md`. Then stop.
+7. **Present and ask for approval** as in [How a gate is asked](#how-a-gate-is-asked): which
+   requirements were left (the titles are enough, don't repeat the whole file), where the file is,
+   and what assumptions or open questions you wrote down. The option that continues names phase 2,
+   which turns these criteria into `design.md`.
 
    Naming the next step **when asking** for approval and not afterwards is not a courtesy detail:
    whoever approves has to know what they are approving toward. If the step's name only arrives
@@ -173,11 +193,11 @@ Then:
    adds, replaces or removes, against what you read — the difference, not the whole document.
    `close-feature` applies it when closing; a change it can't place in what exists is a change
    nobody applies. If the design changes nothing there, one line says so and why.
-6. **Present and wait for approval**, same as in phase 1: when asking for the yes, also say what it
-   unlocks —the task plan, which `planning-tasks` builds by launching a workflow with one agent per
-   task— so whoever approves knows what they are authorizing and at what cost. And when the yes
-   arrives, **record `> Status: approved (YYYY-MM-DD)` in the header of `design.md` right away, and
-   commit the change**, for the same reason as in phase 1.
+6. **Present and ask for approval**, same as in phase 1: the option that continues names the task
+   plan, which `planning-tasks` builds by launching a workflow with one agent per task, so whoever
+   approves knows what they are authorizing and at what cost. And when the yes arrives, **record
+   `> Status: approved (YYYY-MM-DD)` in the header of `design.md` right away, and commit the
+   change**, for the same reason as in phase 1.
 
 **If the just-approved design declares a navigable surface**, before naming the next step run the
 Playwright doctor (`node <verify-e2e-path>/scripts/e2e-doctor.cjs`, with the project's path). It
@@ -187,13 +207,39 @@ for the yes to install the dependency and adds the `e2e` leg to the hygiene comm
 to come back before continuing with `planning-tasks`. Detecting it here, with the design just
 approved, costs a short review; detecting it in step 7 costs the whole feature already implemented.
 
-Once the design is approved (and, if it applies, with the doctor green), say that the next step is
-the **`planning-tasks`** skill, which checks the spec and launches the dynamic workflow
-`tasks-fanout`: one reviewer per task in parallel, a reducer that synthesizes the verdicts and a
-single writer at the end. Name it, don't start it: just as `brainstorming` itself names `specify`
-without invoking it, chaining it here would skip the design approval gate it just passed. That
-`planning-tasks` now knows how to trigger the workflow on its own doesn't change that — it makes
-over-chaining easier, not more acceptable.
+Once the design is approved (and, if it applies, with the doctor green), the next step is the
+**`planning-tasks`** skill, which checks the spec and launches the dynamic workflow `tasks-fanout`:
+one reviewer per task in parallel, a reducer that synthesizes the verdicts and a single writer at
+the end. Start it only if the person picked the option that continues: that pick is also the yes to
+launch, because its description named the workflow and its cost. Otherwise name it and stop.
+
+## A short change
+
+You arrive here when the person asks for one ("short change: X" / "cambio corto: X"), or picked it
+among `brainstorming`'s options. It is a change to behavior an earlier feature left, small enough to
+need no design: it has `requirements.md`, a plan of one task, and no `design.md`.
+
+1. **Check that it is short.** Read as in phase 2: `docs/system/` whole, then `docs/INDEX.md`, then
+   only the folders whose lines touch the change. It is short if it alters no structure of
+   `docs/system/`: no new unit, interface, table or migration, and nothing in `CLAUDE.md` stops being
+   true — only behavior inside what already exists. A sentence of `docs/system/` the change makes
+   false doesn't count: `close-feature` fixes it against the code. Without `docs/system/` there is
+   nothing to check against: with a closed feature, name `harness-init` in review mode, as in
+   phase 2; without one, there is nothing to amend, and the first feature is never short.
+2. **If it isn't,** say which piece it needs that doesn't exist, and ask: go on as a feature —through
+   `brainstorming`, since this skill starts from an agreed idea— or change the request.
+3. **If it is,** it gets a folder of its own (`docs/YYYY-MM-DD-<change>/`, on its own branch if there
+   is a forge, as in phase 1): closed folders aren't edited. Its `requirements.md` follows the same
+   template and the same rules as phase 1 —EARS, numbering, one behavior per criterion—, with
+   `short change` in the header, and under **Replaces** the criteria of earlier features it amends, by
+   folder and id. If one of them has an e2e case in `end2end/`, say so there: step 7 runs for it.
+4. **Ask for approval** as in any phase: the option that continues names `planning-tasks`, which
+   plans the single task without reviewers.
+
+**If a design change shows up later** —in the plan, in a task, in a verdict—, the change is no
+longer short: the header drops `short change`, `design.md` is written by phase 2 in the same folder
+with its own approval, and `planning-tasks` redoes the plan. The person approves the
+reclassification first.
 
 ## The format of `tasks.md` is not this skill's
 
@@ -213,10 +259,8 @@ Stop there. Say that the spec is complete —`requirements.md`, `design.md` and 
 the next step is the TDD implementation, starting with T1's first red test. Don't start it: it is
 another step of the workflow, not part of this skill.
 
-A short or informal approval ("ok", "go", "sure" / "dale", "va", "listo") approves the document you
-presented, nothing more. Don't read it as permission to chain the next phase in the same message:
-approving the requirements is not approving the design, approving the design is not approving the
-tasks, and approving the tasks is not asking for code.
+Each approval approves one document: the requirements are not the design, the design is not the
+tasks, and the tasks are not code. Only the option picked in a gate moves on to the next one.
 
 ## Amendments: when the spec changes after being approved
 
@@ -276,4 +320,5 @@ The templates come twice, in `assets/en/` and `assets/es/`: `<lang>` is the proj
 Keywords, section titles and the header's states go in the project's language: in a Spanish
 project, `Estado`, `aprobado`, `enmendado`, `## Alcance`, `## Supuestos`, `## Enmiendas`,
 `## Cambios a la arquitectura actual`,
-`(obsoleto — ver R3.5)`, and the backlog's `en <carpeta>` and `resuelto`.
+`(obsoleto — ver R3.5)`, `cambio corto`, `**Reemplaza**`, and the backlog's `en <carpeta>` and
+`resuelto`.

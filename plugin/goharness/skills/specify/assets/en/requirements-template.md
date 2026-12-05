@@ -2,7 +2,8 @@
 
 > Status: pending approval | approved (YYYY-MM-DD)
 <Once approved, if the document is amended: `approved (YYYY-MM-DD) · amended (YYYY-MM-DD): R3.2, R3.5`.
-The amended ids accumulate; it is what `implement-task` reads to know which `done` tasks to reopen.>
+The amended ids accumulate; it is what `implement-task` reads to know which `done` tasks to reopen.
+A short change carries it in the status: `pending approval · short change`.>
 
 ## Introduction
 
@@ -18,6 +19,9 @@ when it is working. Write the problem, not the solution — the "how" goes in de
 **Does not include (for now)**
 - <what is deliberately left out, and in one sentence why>
 - <...>
+
+**Replaces** <only in a short change>
+- <a criterion of an earlier feature this change amends, by folder and id; and its e2e case, if it has one>
 
 ## Requirements
 

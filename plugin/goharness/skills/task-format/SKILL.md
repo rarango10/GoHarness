@@ -92,6 +92,7 @@ project, the alias in a Spanish one. When reading, accept both.
 | `no-evidence` | `sin-evidencia` | `dod-checker`'s verdict on a criterion |
 | `pending approval` · `approved` · `amended` | `pendiente de aprobación` · `aprobado` · `enmendado` | header of `requirements.md`, `design.md` and `tasks.md` |
 | `short change` | `cambio corto` | header of `requirements.md`, written by `specify`: the folder has no `design.md`, and its plan is a single task |
+| `Replaces` | `Reemplaza` | `## Scope` of a short change's `requirements.md`: the earlier criteria it amends, by folder and id |
 | `Changes to the current architecture` | `Cambios a la arquitectura actual` | section title of `design.md`, written by `specify` and applied by `close-feature` |
 | `in review` · `closed` | `en revisión` · `cerrado` | header of `tasks.md`, written by `close-feature` |
 | `Status` · `Covers` · `Goal` · `First test (red)` · `Note` | `Estado` · `Cubre` · `Objetivo` · `Primer test (rojo)` · `Nota` | fields of a task |
