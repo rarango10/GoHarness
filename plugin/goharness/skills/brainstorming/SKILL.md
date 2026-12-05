@@ -7,7 +7,7 @@ description: "Use this before any creative or design work in this project - addi
 
 Turn an idea into a clarified, approved design through conversation — before writing a spec or touching code.
 
-This project's workflow is: brainstorm (this skill) → spec (`docs/`) → implementation (TDD) → verification → commit. This skill covers only the first step. Writing the spec file and planning implementation are out of scope here — they happen after this skill's approval gate.
+This project's workflow is: brainstorm (this skill) → spec (`docs/`) → implementation (TDD) → verification → commit. This skill covers only the first step. Writing the spec file and planning implementation are out of scope here — they happen after this skill's approval gate, in `specify`, which starts right away only if the person picks that when approving.
 
 <HARD-GATE>
 Do NOT invoke any implementation skill, write any code, write a spec file, or take any implementation action until you have told your human partner what you intend and they have explicitly approved it.
@@ -22,7 +22,7 @@ Every brainstorm ends with the human partner approving the design before anythin
 | "This is too simple to need a design" | Simple means a short design, not no design. |
 | "The design is obvious — I'll start while they read it" | Present, then stop. Don't act until you hear yes. |
 | "They approved something similar before" | Each idea gets its own approval. |
-| "They said 'go ahead' / 'sure, do it' — I can also draft the spec while I'm at it" | Approving the design isn't approval to skip the next checkpoint. Announce the next step and stop — don't bundle it into the same message. |
+| "They said 'go ahead' / 'sure, do it' — I can also draft the spec while I'm at it" | A typed yes approves the design, nothing more. The spec starts only when they pick the option that continues, or ask for it by name. |
 
 ## The Process
 
@@ -37,7 +37,9 @@ Every brainstorm ends with the human partner approving the design before anythin
 3. **Know when to stop asking.** "One at a time" sets the *rate*; this sets the *exit condition*, and without it the rate is all you have. Before you move on, **list the behavioural decisions the request leaves open** — what happens on empty or malformed input, whether something recalculates automatically or only on demand, what a "clear" action clears, which fields are editable. Move on only when that list is empty, or when what remains is written down explicitly as an assumption. A stated assumption is honest; a silent one turns into a numbered acceptance criterion two steps later, and from then on nobody questions it.
 4. **Propose approaches** — once the shape of the idea is clear, offer 1-3 approaches with trade-offs. Lead with the one you'd recommend and say why. Cut anything not needed for the actual request (YAGNI) — a smaller design is easier to approve and easier to build.
 5. **Present the design in chat** — a few sentences for something small, up to a couple of short paragraphs for something with more moving parts. Cover whatever is non-obvious: approach, what it touches, edge cases, how it'll be tested. For anything with multiple parts, check in after each part rather than dropping the whole design at once.
-6. **Get explicit approval** — stop and wait for a clear yes. Presenting the design and moving on in the same breath skips the gate. **Say what the yes unlocks**: if they approve, the next step is the `specify` skill, which turns this design into `requirements.md` with numbered acceptance criteria. Naming it when you ask — not after they answer — is what lets them weigh what they are approving toward. A chain you only learn about in hindsight is one you authorised before you could see it.
+6. **Get explicit approval, as a choice** — after the design, ask with `AskUserQuestion`, its labels in the person's language: **Approve and continue with `specify`** (its description: it turns this design into `requirements.md` with numbered acceptance criteria), **Approve, I'll continue later**, and **Request changes**. Naming the next step when you ask — not after they answer — is what lets them weigh what they are approving toward. A chain you only learn about in hindsight is one you authorised before you could see it. What comes in *Other* is read first: a yes with a condition isn't the yes to what you presented — fold the condition in, show what changed and ask again. If the tool isn't available, ask the same options in prose and wait.
+
+   **If the idea is a short change** —by what you read in step 1, it alters no structure of `docs/system/`: no new unit, interface, table or migration, nothing in `CLAUDE.md` stops being true—, add a fourth option: **Approve as a short change**, whose description says it skips `design.md` and plans a single task. `specify` checks it again before writing anything. A project with no closed feature has nothing to amend: there, no change is short.
 
 If new complexity turns up mid-conversation that changes the scope significantly, say so and re-confirm the design rather than quietly expanding it.
 
@@ -87,6 +89,12 @@ Smaller, well-bounded units are also easier to reason about and edit reliably �
 
 ## After Approval
 
-Once the human approves the design, stop. Confirm the design is approved and restate that the next step is the **`specify` skill**, which turns the approved design into `requirements.md` and then `design.md`, under `docs/YYYY-MM-DD-<feature>/`. You already named it when you asked for the yes, so this is a confirmation rather than the first they hear of it. The task plan (`tasks.md`) comes after that and is a separate step — the `planning-tasks` skill — so don't promise it as part of `specify`. Name the next skill, don't start it: which skill comes next is information they need, deciding when to run it is theirs.
+What happens next depends on the option they picked:
 
-A short or casual approval ("go ahead", "sure", "do it") still counts as approving the design — it does not extend to drafting the spec in the same message. **Not even when it carries a verb to start** ("ok, let's get going / dale, empecemos"): what they have in front of them is the design, so that is what they are approving. The spec starts when they ask for it by name. Name the next step and stop there, even if the user's tone suggests they're in a hurry.
+- **Approve and continue** — invoke `specify` with the approved design; it writes `requirements.md` under `docs/YYYY-MM-DD-<feature>/` and asks its own approval before `design.md`.
+- **Approve as a short change** — invoke `specify` for a short change, with the approved design.
+- **Approve, I'll continue later** — confirm the design is approved, name `specify` as the next step, and stop. Deciding when to run it is theirs.
+
+Either way the task plan (`tasks.md`) comes after the spec and is a separate step — the `planning-tasks` skill — so don't promise it as part of `specify`.
+
+A yes typed instead of picked ("go ahead", "sure", "do it") approves the design, and that is all: it is *Approve, I'll continue later*. **Even when it carries a verb to start** ("ok, let's get going / dale, empecemos"): what they have in front of them is the design, so that is what they are approving. The spec starts when they pick it or ask for it by name. Name the next step and stop there, even if the user's tone suggests they're in a hurry.
