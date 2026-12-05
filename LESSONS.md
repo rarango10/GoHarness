@@ -35,7 +35,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L6](#l6--playwrights-mcp-could-pick-better-selectors--watching) | Playwright's MCP would pick better selectors | `watching` | outside the plugin: the 0.7 gate had a real `causa: test` failure, which this probably wouldn't have avoided |
 | [L8](#l8--gates-are-instructions-not-mechanisms--accepted-limit) | Gates are instructions, not mechanisms | **`accepted limit`** | analysis closed |
 | [L12](#l12--dod-checker-trusts-that-a-passing-test-proves-what-it-claims--partially-resolved) | A passing test doesn't prove what it claims to prove | **`partially resolved`** | batch 13 · `dod-checker` (sabotage + diff). The red→green order stays in L29 |
-| [L29](#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--partially-resolved) | The evidence of TDD is self-reported prose | **`partially resolved`** | batch 5 · one commit per task. **The order is still unverified** |
+| [L29](#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--accepted-limit) | The evidence of TDD is self-reported prose | **`accepted limit`** | decided after the 0.8 gate · one commit per task and the red line; two commits per task cost more than the risk |
 | [L50](#l50--a-requested-domain-skill-wasnt-invoked-the-contract-pointed-to-its-copy--open) | A requested domain skill wasn't invoked: the contract pointed to its copy | `open` | outside the harness for now: the generic part is in L49 |
 | [L53](#l53--dependency-security-has-no-step-it-was-seen-by-accident--partially-resolved) | Dependency security has no step: it was seen by accident | **`partially resolved`** | batch 14 · `close-feature` + a slot in the template. The baseline looks at the manifest, not the transitive tree |
 | [L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--resolved) | An approval that carries a verb to start starts the next step | `resolved` | 0.8 · "After Approval" names the verb; eval 3: 1 of 4 before, 3 of 3 after |
@@ -280,13 +280,13 @@ by hand. It has a limit: T18 got `cumple` with a race inside
 ([L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--resolved)). In the second feature it stopped T9 in
 its first round, with 173 of 173 tests: the message was proved up to the use case, not on screen.
 
-**What remains.** When the test was written. That is [L29](#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--partially-resolved).
+**What remains.** When the test was written. That is [L29](#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--accepted-limit).
 
 *Original: [L12 in GoHarness-es][L12-es].*
 
 ---
 
-## L29 · The evidence that there was TDD is self-reported prose · `partially resolved`
+## L29 · The evidence that there was TDD is self-reported prose · `accepted limit`
 
 **What happened.** T2 to T5 of the demo (2026-09-06) built `calc.ts` in four real increments, each
 with its own scope — checked by reading the Logs. But when trying to **check it independently** the
@@ -346,6 +346,27 @@ finished code never shows. It is diagnosis, not evidence.
 **Scope note.** The finance repo did have commits per stage, so the gap hadn't been noticed. It only
 showed up when the harness was used on a new project, where nobody ran `git init` and nothing in the
 method asked for it. It is exactly the kind of tacit assumption that reuse uncovers.
+
+**Decided after the 0.8 gate (2026-12-05): `accepted limit`.** The evolution plan left it for when
+a branch per feature took away the reason the two commits were ruled out. The evidence was read and
+the strong proof isn't adopted:
+
+- **The red is recorded, with the real error.** In the members' registry, all 58 tasks of its three
+  features left their red line with the literal failure; several forced it with a provisional version
+  to watch the test fail. Nothing suggests a task skipped it.
+- **Some tasks have no red to commit.** T7 of `busqueda-de-socios` tested behaviour T5 had already
+  built: its tests passed on the first run, and it broke the code on purpose to see them catch it, and
+  said so. Tasks that pass on their first run with no production code aren't rare either ([L70](#l70--the-plan-creates-guard-tasks--open): 3 of 25 in the 0.7 gate). Two commits per task
+  would make those invent a red commit or carry an exception.
+- **The forge helps less than expected.** Merged without squash, the red commits reach `main`'s
+  history anyway; the CI only looks at the tip, but the history keeps red steps.
+- **A red commit only proves the order if someone runs it.** `dod-checker` would have to rebuild the
+  project at that commit for each task. A red commit nobody runs only proves the test file was
+  committed first.
+
+The risk it would cover is an implementer who skips the red out of haste, not one who fakes it, and
+the red line `implement-task` demands is already read in each verification. **Reopen** if a log is
+found whose red doesn't match what the code could have produced.
 
 *Original: [L29 in GoHarness-es][L29-es].*
 
