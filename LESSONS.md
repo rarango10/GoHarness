@@ -58,7 +58,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L75](#l75--dod-checker-counts-as-missing-a-commit-the-cycle-makes-later--resolved) | `dod-checker` counts as missing a commit the cycle makes later | `resolved` | 0.7 gate · noted in most of 55 verdicts, decided one; `dod-checker` says it verifies the working tree · seen in the 0.8 gate: none of 9 logs mentions it |
 | [L76](#l76--an-unfilled-slot-whose-phrase-wraps-isnt-seen--resolved) | An unfilled slot whose phrase wraps isn't seen | `resolved` | 0.8 · the phrase on one line, and the parity guard goes red if one splits; went red on the repo as it was |
 | [L77](#l77--the-spec-checker-finds-no-criteria-and-says-they-are-clean--resolved) | The spec checker finds no criteria and says they are clean | `resolved` | 0.8 · `check_specs.py` also reads `- **R1.1**`, and zero criteria is an alarm; compared against the four saved results |
-| [L78](#l78--the-warning-of-brainstorming-names-the-wrong-missing-step--open) | The warning of `brainstorming` names the wrong missing step | `open` | 0.8 gate · said "the merge" when the second time of `close-feature` was missing · the skill offers both and says not when |
+| [L78](#l78--the-warning-of-brainstorming-names-the-wrong-missing-step--resolved) | The warning of `brainstorming` names the wrong missing step | `resolved` | 0.8.1 · what is missing is read from the feature's header; three planted cases right, evals 30/30 |
 | [L79](#l79--dod-checker-notes-the-same-dependencies-in-every-verdict--watching) | `dod-checker` notes the same dependencies in every verdict | `watching` | 0.8 gate · earlier features' dependencies, justified, in all nine tasks · the mechanism of L75 with another cause |
 
 ### Applied, not yet exercised by a real run
@@ -1078,7 +1078,7 @@ runs were green.
 
 ---
 
-## L78 · The warning of `brainstorming` names the wrong missing step · `open`
+## L78 · The warning of `brainstorming` names the wrong missing step · `resolved`
 
 **What happened.** In the 0.8 gate, between the two times of the closing, a new session opened with
 "I want to export the list of members". Before exploring, `brainstorming` said that
@@ -1097,6 +1097,13 @@ missing the merge.
 
 **What should be done.** To be decided. Candidate: those two cases in place of the alternative. The
 plan asks for what the gate finds to be fixed in 0.8. One run; the other case wasn't exercised.
+
+**What was done (2026-12-05).** The candidate, in the same sentence: what is missing is named by the
+header of the feature's `tasks.md`, on its branch or on `origin/main` if it was merged. No `in review`,
+the rest of its cycle up to `close-feature`; `in review` and no `closed`, its second time, with the
+merge after it, never before; `closed`, only the merge. A forge can't be had in the fixture, so a
+[probe](bench/results/2026-12-05-0.8.1-l78/README.md) planted the three headers on an unmerged branch:
+the three named the right step, one run each. The six evals of `brainstorming`, 30 of 30.
 
 ---
 
