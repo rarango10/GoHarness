@@ -1,6 +1,6 @@
 ---
 name: harness-init
-description: "Seeds a project's CLAUDE.md so the harness can work there: it starts from a template and fills its slots by interviewing, never by deciding alone. It is step 0 of the cycle. Use it when the person says 'let's write the contract / armemos el contrato', 'let's set up the project / preparemos el proyecto', 'start the harness here / iniciemos el harness acá', 'there's no CLAUDE.md / no hay CLAUDE.md', or wants to start a feature in a repo that doesn't have one yet. If a CLAUDE.md already exists, it doesn't overwrite it: it reviews it against what the harness needs and proposes the fixes. It also seeds the configs that encode the harness's memory (excluding end2end/ from the unit runner, retries 0 in Playwright), and it does not seed the document templates, which travel in the skills that use them."
+description: "Seeds a project's CLAUDE.md so the harness can work there: it starts from a template and fills its slots by interviewing, never by deciding alone. It is step 0 of the cycle. Use it when the person says 'let's write the contract / armemos el contrato', 'let's set up the project / preparemos el proyecto', 'start the harness here / iniciemos el harness acá', 'there's no CLAUDE.md / no hay CLAUDE.md', or wants to start a feature in a repo that doesn't have one yet. If a CLAUDE.md already exists, it doesn't overwrite it: it reviews it against what the harness needs and proposes the fixes; and in a project that already has closed features, it builds the first docs/system/ and docs/INDEX.md ('let's document the system / documentemos el sistema'). It also seeds the configs that encode the harness's memory (excluding end2end/ from the unit runner, retries 0 in Playwright), and it does not seed the document templates, which travel in the skills that use them."
 ---
 
 # Harness Init
@@ -99,6 +99,33 @@ The most common case is a feature whose design brings the first database or the 
 change is the block: pasted, its slot filled, the hygiene leg for migrations and `.env` in
 `.gitignore`, as with a yes in the interview, and `docker info` at the end. The rest of the contract
 isn't reread for it.
+
+## A project with history: the first `docs/system/` and `docs/INDEX.md`
+
+`docs/system/` says what the system **is today**, one file per area, and `docs/INDEX.md` has one line
+per closed feature. `close-feature` keeps them, one closing at a time. A project that already had
+closed features when they appeared has neither, and **the next design needs them**: `specify` writes
+"Changes to the current architecture" against `docs/system/`, and without it it compares against
+nothing. So in review mode, if `docs/` has feature folders whose `tasks.md` says `closed`
+(`cerrado`) and `docs/INDEX.md` doesn't exist, propose building both, apart from the contract's fixes
+and with their own yes.
+
+1. **Read each closed folder, the oldest first**: `requirements.md` for what it does, `design.md`
+   for its units, interfaces, data and `## Amendments`, and the header of `tasks.md` for the date of
+   its closing. **Only read them**: a closed folder is history, and not one line of it changes.
+2. **Then the code**, which is what the system is: where a design and the code disagree, the code
+   wins, and you say what differed.
+3. **Write them from `close-feature`'s templates** (`<close-feature-path>/assets/<lang>/`):
+   `index-template.md` gives one line per closed folder; `system-area-template.md` one file per
+   area, named after the project's code, at most 150 lines each. `data.md` only with a database: its
+   `## Evolution` takes one line per migration, with the feature that brought it (`git log` on the
+   file says which). An unclosed folder gets no line: its own closing adds it.
+4. **Show them and wait for the yes.** The contract's paragraph about `docs/` and the row of step 8
+   gain what the template says about them, in the same change. Commit them on their own:
+   `Living documentation: docs/system/ and docs/INDEX.md from <n> closed features`.
+
+Once they exist they are `close-feature`'s, and this skill doesn't reread or rewrite them. A project
+with no closed feature gets nothing: its first closing creates them.
 
 ## The interview
 
@@ -280,6 +307,8 @@ and nothing in the method asked for it.
 - **The `docs/` folder.** `specify` creates it when it needs it.
 - **`docs/pendientes.md`.** `close-feature` creates it the first time a feature leaves something for
   another one. An empty backlog seeded in advance is a file without content that everyone reads.
+- **`docs/system/` and `docs/INDEX.md`**, in a new project. The first closing creates them; a project
+  with closed features gets them from review mode, above.
 - **Code, scaffolding or an example app.** This step writes the contract, not the project.
 
 ## When finished

@@ -64,7 +64,7 @@ volverse mentira sin que la tarea cambie una línea.
 | 5 | código + tests | skill `implement-task` (TDD) | «implementemos T3» |
 | 6 | veredicto por tarea (en el chat) | subagente `dod-checker` | «verificá T3» |
 | 7 | `e2e-tests-plan.md` + `e2e-test-report.md` — **condicional** | skill `verify-e2e` | «verifiquemos e2e» |
-| 8 | corrida de higiene + commit de cierre | skill `close-feature` | «cerremos la feature» |
+| 8 | corrida de higiene + `docs/system/` y `docs/INDEX.md` al día + commit de cierre | skill `close-feature` | «cerremos la feature» |
 
 **El paso 7 no es de todas las features.** Aplica solo si el `design.md` de la feature declara
 superficie navegable — algo que Playwright pueda abrir. Una feature sin interfaz (una CLI, una
@@ -73,6 +73,9 @@ el camino para ese tipo de feature.
 
 Todo el papeleo de una feature vive en `docs/AAAA-MM-DD-<feature>/`, salvo los specs de Playwright,
 que van en `end2end/` en la raíz porque son código y los tiene que ver `playwright.config.ts`.
+Lo que el sistema **es hoy** vive en `docs/system/`, un archivo por área, y `docs/INDEX.md` tiene una
+línea por feature cerrada: `close-feature` mantiene los dos al cerrar, y se leen antes que cualquier
+carpeta de feature — `docs/` no se recorre entero.
 
 <!-- slot: backlog -->
 **Backlog del proyecto:** <`docs/pendientes.md` —el default, se crea la primera vez que hace

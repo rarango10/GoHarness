@@ -19,14 +19,18 @@ it names it.**
 | 5 | code + tests | skill `implement-task` (TDD) | "let's implement T3 / implementemos T3", "next one / seguimos con la que sigue" |
 | 6 | verdict per task (in the chat) | subagent `dod-checker` | "verify T3 / verificá T3" |
 | 7 | `e2e-tests-plan.md` + `e2e-test-report.md` — **conditional** | skill `verify-e2e` | "let's verify e2e / verifiquemos e2e" |
-| 8 | hygiene run + closing commit | skill `close-feature` | "let's close the feature / cerremos la feature", "let's commit / commiteemos" |
+| 8 | hygiene run + `docs/system/` and `docs/INDEX.md` up to date + closing commit | skill `close-feature` | "let's close the feature / cerremos la feature", "let's commit / commiteemos" |
 
 **Step 7 is not for every feature.** It applies only if the feature's `design.md` declares a
 navigable surface — something Playwright can open. A feature without an interface (a CLI, a
 library, a job) finishes its tasks in `done` and jumps straight to step 8: that is not an exception,
 it is the path for that kind of feature.
 
-All of a feature's paperwork lives in `docs/YYYY-MM-DD-<feature>/`.
+All of a feature's paperwork lives in `docs/YYYY-MM-DD-<feature>/`. What the system **is today**
+lives in `docs/system/`, one file per area, and `docs/INDEX.md` has one line per closed feature:
+`close-feature` keeps both when closing, and `brainstorming` and `specify` read them before any
+feature folder. In a project that had features before them, `harness-init` builds the first ones in
+review mode.
 
 **Each document has a single producer.** If a phrase leaves you torn between two skills, this table
 wins. And if the project's `CLAUDE.md` brings its own routing table, **the project's wins**: this

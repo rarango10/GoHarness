@@ -64,7 +64,7 @@ task changing a line.
 | 5 | code + tests | skill `implement-task` (TDD) | "let's implement T3" |
 | 6 | verdict per task (in the chat) | subagent `dod-checker` | "verify T3" |
 | 7 | `e2e-tests-plan.md` + `e2e-test-report.md` — **conditional** | skill `verify-e2e` | "let's verify e2e" |
-| 8 | hygiene run + closing commit | skill `close-feature` | "let's close the feature" |
+| 8 | hygiene run + `docs/system/` and `docs/INDEX.md` up to date + closing commit | skill `close-feature` | "let's close the feature" |
 
 **Step 7 is not for every feature.** It applies only if the feature's `design.md` declares a
 navigable surface — something Playwright can open. A feature without an interface (a CLI, a
@@ -73,6 +73,9 @@ it is the path for that kind of feature.
 
 All of a feature's paperwork lives in `docs/YYYY-MM-DD-<feature>/`, except the Playwright specs,
 which go in `end2end/` at the root because they are code and `playwright.config.ts` has to see them.
+What the system **is today** lives in `docs/system/`, one file per area, and `docs/INDEX.md` has one
+line per closed feature: `close-feature` keeps both when closing, and they are read before any
+feature folder — `docs/` isn't walked whole.
 
 <!-- slot: backlog -->
 **Project backlog:** <`docs/pendientes.md` —the default, created the first time it is needed— or
