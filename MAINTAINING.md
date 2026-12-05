@@ -145,7 +145,11 @@ its `CLAUDE.md`. Keeping both working means four things when you edit:
   the contract), `fixture-finanzas` unless the eval names another in `"fixture"`, with the plugin loaded
   by `--plugin-dir` and none of your own settings (`--setting-sources project`,
   `--strict-mcp-config`). Multi-turn evals get a simulated user, a second `claude -p` with no tools
-  that answers from a per-eval script; the runner cuts the conversation.
+  that answers from a per-eval script; the runner cuts the conversation. The run under test talks
+  stream-json with the runner as its host (`--permission-prompt-tool stdio`): without a host,
+  `AskUserQuestion` isn't offered under `-p` and a skill falls back to prose. When a skill asks with
+  buttons, the simulated user picks a label or writes its own answer, which goes as *Other*; each
+  click shows in `conversation.md` as "Usuario (botón)".
 - **`scrub.py`** — removes personal data (home paths, username, connected services) from results.
   The runner applies it to every run, because the results are committed to a public repo.
 - **`results/`** — one folder per run of the bench, each with a `README.md` that summarizes it.

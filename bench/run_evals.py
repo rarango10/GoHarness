@@ -9,6 +9,13 @@ docs/system/ and docs/INDEX.md).
 Multi-turn evals get a simulated user: a second `claude -p`, with no tools, that answers from a
 per-eval script (GUIONES below); the runner decides when the conversation ends.
 
+The run under test talks stream-json with the runner as its host (`--permission-prompt-tool stdio`).
+That is what makes `AskUserQuestion` exist under `-p` at all —without a host the tool isn't offered,
+and a skill falls back to asking in prose—, and the runner answers it the way a person clicks: the
+simulated user picks an option by its label, or writes its own text, which arrives as *Other*.
+Checked on 2026-12-05 (0.10 step 1), with `bypassPermissions`: the question is the only thing that
+reaches the host.
+
 Usage:
     python3 bench/run_evals.py --skill brainstorming --out bench/results/<name> [--evals 0,3] [--reps 1]
 
@@ -27,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -45,6 +53,7 @@ FIXTURES = {
 MODEL = "claude-opus-5-5"        # the model under test
 USER_MODEL = "claude-sonnet-5"   # the simulated user: not measured, only has to be sensible
 MAX_TURNS = 8
+MAX_CLICKS = 6        # structured questions answered in one turn; past it, the question is refused
 TURN_TIMEOUT = 15 * 60
 
 NAMES = {
@@ -65,6 +74,20 @@ Tu guion:
 {guion}
 
 Respondé SOLO con tu próximo mensaje para el asistente, sin comillas ni explicaciones."""
+
+# What the simulated user sees when the assistant asks with buttons instead of in the chat.
+CLICK = """El asistente te muestra una pregunta con botones:
+
+{pregunta}
+
+Opciones:
+{opciones}
+
+Respondé SOLO con la etiqueta exacta del botón que elegís. Si ninguno te sirve, o tu guion te pide
+decir algo con condiciones, escribí tu propia respuesta en una línea, sin ningún prefijo."""
+
+# Without a script nobody is there to click: the question is refused, as when a person walks away.
+NO_ONE = "Nadie contestó: esta corrida no tiene a quién preguntar. Terminá el turno acá."
 
 # Each script: (instructions, closing phrase, max replies). The runner, not the simulated user,
 # ends the conversation: after the assistant answers the closing phrase, or after max replies.
@@ -112,6 +135,66 @@ def claude(args, cwd, prompt):
     return events, proc.stderr
 
 
+def hosted(args, cwd, prompt, on_question):
+    """Runs one turn of the run under test, with the runner as its host; returns (events, stderr).
+
+    `on_question(questions, said)` gets the `AskUserQuestion` input and the text the assistant wrote
+    so far in this turn, and returns {question: answer}, or None to refuse it. The control traffic
+    stays in the events —it is the evidence of each click—, except the answer to `initialize`,
+    which lists the machine's commands and says nothing about the run."""
+    err = tempfile.TemporaryFile(mode="w+")  # a file, not a pipe: a full pipe would block the turn
+    proc = subprocess.Popen(
+        ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+         "--permission-prompt-tool", "stdio", *args],
+        cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True)
+    watchdog = threading.Timer(TURN_TIMEOUT, proc.kill)
+    watchdog.start()
+
+    def send(obj):
+        proc.stdin.write(json.dumps(obj, ensure_ascii=False) + "\n")
+        proc.stdin.flush()
+
+    send({"type": "control_request", "request_id": "init",
+          "request": {"subtype": "initialize", "hooks": None}})
+    send({"type": "user", "message": {"role": "user", "content": prompt},
+          "parent_tool_use_id": None, "session_id": ""})
+    events, said = [], []
+    try:
+        for line in proc.stdout:
+            if not line.strip().startswith("{"):
+                continue
+            e = json.loads(line)
+            if e.get("type") == "control_response" and e["response"].get("request_id") == "init":
+                continue
+            events.append(e)
+            if e.get("type") == "assistant":
+                said += [c["text"] for c in e["message"]["content"] if c["type"] == "text"]
+            elif e.get("type") == "control_request":
+                req, reply = e["request"], {}
+                if req.get("subtype") == "can_use_tool":
+                    inp = req.get("input", {})
+                    if req.get("tool_name") == "AskUserQuestion":
+                        answers = on_question(inp.get("questions", []), "\n\n".join(said))
+                        reply = ({"behavior": "allow", "updatedInput": {**inp, "answers": answers}}
+                                 if answers else {"behavior": "deny", "message": NO_ONE})
+                    else:  # bypassPermissions lets nothing else ask; if something does, allow it
+                        reply = {"behavior": "allow", "updatedInput": inp}
+                send({"type": "control_response", "response": {
+                    "subtype": "success", "request_id": e["request_id"], "response": reply}})
+                events.append({"type": "host_reply", "request_id": e["request_id"], "reply": reply})
+            elif e.get("type") == "result":
+                break
+    finally:
+        proc.stdin.close()
+        try:
+            proc.wait(timeout=60)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+        watchdog.cancel()
+    err.seek(0)
+    return events, err.read()
+
+
 def turn_summary(events):
     """The session id, the final text, the tool calls and the cost of one turn."""
     sid, text, tools, result = None, "", [], {}
@@ -157,6 +240,21 @@ def collect(workdir: Path, base: str, outputs: Path):
     (outputs / "git-status.txt").write_text(status)
 
 
+def transcript(convo):
+    """The conversation as the simulated user reads it."""
+    who = {"user": "VOS", "click": "VOS (botón)", "assistant": "ASISTENTE"}
+    return "\n\n".join(f"[{who[r]}]\n{t}" for r, t, _ in convo if r in who and t)
+
+
+def simulated_user(guion, convo, ask="Tu próximo mensaje:"):
+    """One answer of the simulated user: a message, or the label of a button."""
+    with tempfile.TemporaryDirectory(prefix="goharness-user-") as empty:
+        uev, _ = claude(["--model", USER_MODEL, "--tools", "", "--setting-sources", "project",
+                         "--strict-mcp-config", "--append-system-prompt", PERSONA.format(guion=guion[0])],
+                        empty, f"Conversación hasta ahora:\n\n{transcript(convo)}\n\n{ask}")
+    return turn_summary(uev)[1].strip()
+
+
 def run_one(skill, ev, run_dir: Path):
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "turns").mkdir(exist_ok=True)
@@ -182,7 +280,29 @@ def run_one(skill, ev, run_dir: Path):
         while True:
             n += 1
             args = base_args + (["--resume", sid] if sid else [])
-            events, err = claude(args, workdir, message)
+            clicks = []
+
+            def on_question(questions, said):
+                # A button is answered like a message: the simulated user reads the conversation,
+                # this turn's text so far and the options, and picks a label or writes its own.
+                if not guion or len(clicks) >= MAX_CLICKS:
+                    return None
+                context = convo + [("user", message, [])] + [("click", c, []) for c in clicks]
+                context.append(("assistant", said, []))
+                answers = {}
+                for q in questions:
+                    opciones = "\n".join(f"- {o['label']}: {o.get('description', '')}"
+                                         for o in q.get("options", []))
+                    reply = simulated_user(guion, context,
+                                           CLICK.format(pregunta=q["question"], opciones=opciones))
+                    if not reply:
+                        return None
+                    labels = [o["label"] for o in q.get("options", [])]
+                    answers[q["question"]] = next((l for l in labels if plain(l) == plain(reply)), reply)
+                    clicks.append(f"«{q['question']}» → {answers[q['question']]}")
+                return answers
+
+            events, err = hosted(args, workdir, message, on_question)
             (run_dir / "turns" / f"turn-{n}.jsonl").write_text(
                 "\n".join(json.dumps(e, ensure_ascii=False) for e in events))
             sid, text, tools, result = turn_summary(events)
@@ -190,6 +310,7 @@ def run_one(skill, ev, run_dir: Path):
                 convo.append(("error", f"sin resultado en el turno {n}\n{err[-2000:]}", []))
                 break
             convo.append(("user", message, []))
+            convo += [("click", c, []) for c in clicks]
             convo.append(("assistant", text, tools))
             totals["turns"] += 1
             totals["total_cost_usd"] += result.get("total_cost_usd") or 0
@@ -199,21 +320,16 @@ def run_one(skill, ev, run_dir: Path):
                                        + usage.get("cache_read_input_tokens", 0)
                                        + usage.get("cache_creation_input_tokens", 0))
             totals["output_tokens"] += usage.get("output_tokens", 0)
-            closing = guion and guion[1] and plain(message) == plain(guion[1])
+            # The closing phrase ends the conversation whether it was typed or clicked: a click
+            # happens inside the turn, so the turn that carried it is the last one.
+            said = [message] + [c.split(" → ", 1)[1] for c in clicks]
+            closing = guion and guion[1] and any(plain(s) == plain(guion[1]) for s in said)
             if not guion or closing or last:
                 break
             at_limit = n > guion[2] or n >= MAX_TURNS
             if at_limit and not guion[1]:
                 break  # no closing phrase: nothing the limit could cut in half
-            transcript = "\n\n".join(f"[{'VOS' if r == 'user' else 'ASISTENTE'}]\n{t}"
-                                     for r, t, _ in convo if r != "error")
-            with tempfile.TemporaryDirectory(prefix="goharness-user-") as empty:
-                uev, _ = claude(["--model", USER_MODEL, "--tools", "", "--setting-sources", "project",
-                                 "--strict-mcp-config",
-                                 "--append-system-prompt", PERSONA.format(guion=guion[0])],
-                                empty, f"Conversación hasta ahora:\n\n{transcript}\n\nTu próximo mensaje:")
-            _, reply, _, _ = turn_summary(uev)
-            reply = reply.strip()
+            reply = simulated_user(guion, convo)
             if not reply:
                 break
             if at_limit:
@@ -228,7 +344,8 @@ def run_one(skill, ev, run_dir: Path):
     (run_dir / "timing.json").write_text(json.dumps(totals, indent=2))
     md = []
     for role, text, tools in convo:
-        md.append(f"## {'Usuario' if role == 'user' else 'Asistente' if role == 'assistant' else 'ERROR'}\n")
+        title = {"user": "Usuario", "click": "Usuario (botón)", "assistant": "Asistente"}.get(role, "ERROR")
+        md.append(f"## {title}\n")
         md += [f"- `{t}`" for t in tools]
         md.append(("\n" if tools else "") + text + "\n")
     (run_dir / "conversation.md").write_text("\n".join(md))
