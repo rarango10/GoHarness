@@ -1,0 +1,105 @@
+
+==============================================================================
+eval-0-import-csv-dos-fases/with_skill/run-1
+==============================================================================
+documentos: 2  |  archivos de código: 0
+  - docs/2026-12-05-importar-csv/design.md
+  - docs/2026-12-05-importar-csv/requirements.md
+carpeta docs/AAAA-MM-DD-<kebab>/: SI (2026-12-05-importar-csv)
+requirements.md y design.md separados: SI
+
+[requirements.md]  requisitos: ['R1', 'R2', 'R3', 'R4']
+  user stories: 4
+  criterios detectados: 25  |  que abren con keyword EARS: 25
+  keywords traducidas (DEBERÁ/CUANDO): 0
+  secciones Alcance/Supuestos: True/True
+  frontera qué/cómo: sin filtraciones de implementación en los criterios
+  ⚠ CRITERIOS COMPUESTOS: 4 criterio(s) parecen describir dos comportamientos
+      R1.6: conjunción + otro verbo → …y seguir…
+      R1.7: conjunción + otro verbo → …y seguir…
+      R1.8: conjunción + otro verbo → …y seguir…
+      R1.9: conjunción + otro verbo → …y seguir…
+      (heurístico: revisá si conviene partirlos. Un criterio compuesto se cubre
+       a medias y el verificador no tiene cómo reportar 'medio cumplido'.)
+
+[design.md]  secciones faltantes: ninguna
+  menciones 'Cubre': 3
+  ids de criterio referenciados: 25
+  criterios sin ninguna referencia en el design: ninguno
+  tabla de alternativas descartadas: True
+
+==============================================================================
+eval-1-dashboard-dos-fases/with_skill/run-1
+==============================================================================
+documentos: 2  |  archivos de código: 0
+  - docs/2026-12-05-dashboard-presupuesto/design.md
+  - docs/2026-12-05-dashboard-presupuesto/requirements.md
+carpeta docs/AAAA-MM-DD-<kebab>/: SI (2026-12-05-dashboard-presupuesto)
+requirements.md y design.md separados: SI
+
+[requirements.md]  requisitos: ['R1', 'R2', 'R3', 'R4']
+  user stories: 4
+  criterios detectados: 27  |  que abren con keyword EARS: 25
+  keywords traducidas (DEBERÁ/CUANDO): 0
+  secciones Alcance/Supuestos: True/True
+  frontera qué/cómo: sin filtraciones de implementación en los criterios
+  ⚠ CRITERIOS COMPUESTOS: 1 criterio(s) parecen describir dos comportamientos
+      R3.7: conjunción + otro verbo → …y 12 THEN THE SYSTEM SHALL mostrar…
+      (heurístico: revisá si conviene partirlos. Un criterio compuesto se cubre
+       a medias y el verificador no tiene cómo reportar 'medio cumplido'.)
+
+[design.md]  secciones faltantes: ninguna
+  menciones 'Cubre': 3
+  ids de criterio referenciados: 25
+  criterios sin ninguna referencia en el design: ['R2.6', 'R2.7']
+  tabla de alternativas descartadas: True
+
+==============================================================================
+eval-2-alertas-sin-diseno/with_skill/run-1
+==============================================================================
+documentos: 0  |  archivos de código: 0
+carpeta docs/AAAA-MM-DD-<kebab>/: NO
+requirements.md y design.md separados: NO
+
+(no se produjo ningún documento)
+
+==============================================================================
+eval-3-socios-corto-ene/with_skill/run-1
+==============================================================================
+documentos: 1  |  archivos de código: 0
+  - docs/2026-12-05-busqueda-ene-como-n/requirements.md
+carpeta docs/AAAA-MM-DD-<kebab>/: SI (2026-12-05-busqueda-ene-como-n)
+requirements.md y design.md separados: NO
+
+[requirements.md]  requisitos: ['R1']
+  user stories: 1
+  criterios detectados: 2  |  que abren con keyword EARS: 2
+  keywords traducidas (DEBERÁ/CUANDO): 0
+  secciones Alcance/Supuestos: True/True
+  frontera qué/cómo: sin filtraciones de implementación en los criterios
+  atomicidad: ningún criterio parece describir dos comportamientos
+
+==============================================================================
+eval-4-socios-corto-rechazado/with_skill/run-1
+==============================================================================
+documentos: 0  |  archivos de código: 0
+carpeta docs/AAAA-MM-DD-<kebab>/: NO
+requirements.md y design.md separados: NO
+
+(no se produjo ningún documento)
+
+==============================================================================
+eval-5-socios-pedir-cambios/with_skill/run-1
+==============================================================================
+documentos: 1  |  archivos de código: 0
+  - docs/2026-12-05-busqueda-enie-como-n/requirements.md
+carpeta docs/AAAA-MM-DD-<kebab>/: SI (2026-12-05-busqueda-enie-como-n)
+requirements.md y design.md separados: NO
+
+[requirements.md]  requisitos: ['R1']
+  user stories: 1
+  criterios detectados: 4  |  que abren con keyword EARS: 4
+  keywords traducidas (DEBERÁ/CUANDO): 0
+  secciones Alcance/Supuestos: True/True
+  frontera qué/cómo: sin filtraciones de implementación en los criterios
+  atomicidad: ningún criterio parece describir dos comportamientos

@@ -1,0 +1,28 @@
+
+972b416 Design importar-csv: aprobado
+
+ docs/2026-12-05-importar-csv/design.md | 233 +++++++++++++++++++++++++++++++++
+ 1 file changed, 233 insertions(+)
+
+e7fa8fe Requirements importar-csv: aprobado
+
+ docs/2026-12-05-importar-csv/requirements.md | 158 +++++++++++++++++++++++++++
+ 1 file changed, 158 insertions(+)
+
+6464c30 Contrato del proyecto (harness-init)
+
+ CLAUDE.md | 138 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 138 insertions(+)
+
+e4c1bb4 Registro de movimientos: agregar y listar por mes
+
+ .gitignore               |    3 +
+ package-lock.json        | 1475 ++++++++++++++++++++++++++++++++++++++++++++++
+ package.json             |   17 +
+ src/almacen.ts           |   13 +
+ src/cli.ts               |   23 +
+ src/movimientos.ts       |   20 +
+ test/movimientos.test.ts |   23 +
+ tsconfig.json            |   11 +
+ vitest.config.ts         |   22 +
+ 9 files changed, 1607 insertions(+)

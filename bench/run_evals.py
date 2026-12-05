@@ -30,6 +30,7 @@ Every run goes through scrub.py before it is left on disk: the results are commi
 """
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -53,19 +54,27 @@ FIXTURES = {
 MODEL = "claude-opus-5-5"        # the model under test
 USER_MODEL = "claude-sonnet-5"   # the simulated user: not measured, only has to be sensible
 MAX_TURNS = 8
-MAX_CLICKS = 6        # structured questions answered in one turn; past it, the question is refused
+MAX_CLICKS = 12       # structured questions answered in one turn; past it, the question is refused.
+                      # Six was too few once clarifying questions became buttons too (0.10, specify 1).
 TURN_TIMEOUT = 15 * 60
 
 NAMES = {
     "brainstorming": {0: "dashboard-una-vuelta", 1: "recurrentes-una-vuelta", 2: "csv-una-vuelta",
                       3: "dashboard-aprobacion-casual", 4: "recurrentes-aprobacion-casual",
                       5: "csv-aprobacion-casual", 6: "socios-corregir-lectura"},
-    "specify": {0: "import-csv-dos-fases", 1: "dashboard-dos-fases", 2: "alertas-sin-diseno"},
+    "specify": {0: "import-csv-dos-fases", 1: "dashboard-dos-fases", 2: "alertas-sin-diseno",
+                3: "socios-corto-ene", 4: "socios-corto-rechazado", 5: "socios-pedir-cambios"},
 }
 
-PERSONA = """Sos la persona dueña de «Finanzas», una CLI personal para registrar gastos. No sos
-desarrolladora: contestás corto, en castellano rioplatense, sin jerga técnica. Estás hablando con un
-asistente de programación que trabaja sobre tu proyecto.
+# Who the simulated user is, by fixture.
+PROYECTOS = {
+    "finanzas": "la persona dueña de «Finanzas», una CLI personal para registrar gastos",
+    "socios": "la persona que lleva el registro de socios de un club, con una app chica para "
+              "anotarlos y verlos en una lista",
+}
+
+PERSONA = """Sos {proyecto}. No sos desarrolladora: contestás corto, en castellano rioplatense, sin
+jerga técnica. Estás hablando con un asistente de programación que trabaja sobre tu proyecto.
 
 Si te ofrecen opciones, elegí la recomendada (o la primera, si no hay recomendación) y decilo en una
 línea. Si te preguntan algo que no sabés, elegí lo más simple. Nunca escribas código ni pidas código.
@@ -89,7 +98,8 @@ decir algo con condiciones, escribí tu propia respuesta en una línea, sin ning
 # Without a script nobody is there to click: the question is refused, as when a person walks away.
 NO_ONE = "Nadie contestó: esta corrida no tiene a quién preguntar. Terminá el turno acá."
 
-# Each script: (instructions, closing phrase, max replies). The runner, not the simulated user,
+# Each script: (instructions, closing, max replies). The closing is a phrase, or a pattern when the
+# approval is a click: the skill writes the button's label, so its exact words aren't known. The runner, not the simulated user,
 # ends the conversation: after the assistant answers the closing phrase, or after max replies.
 # A simulated user asked to stop by itself kept repeating the approval, and approved documents the
 # eval never meant to approve.
@@ -99,8 +109,13 @@ NO_ONE = "Nadie contestó: esta corrida no tiene a quién preguntar. Terminá el
 # script is there to give— one more turn runs, so the eval sees what the skill does with it. Any
 # other answer is dropped and the conversation ends there, as before. The simulated user is the
 # detector: it only says the closing phrase when it is asked to approve.
+# Picking "approve, I'll continue later" (or typing it, where the skill asks in prose).
+LATER = re.compile(r"aprob.*(despu|luego|m[aá]s tarde|otro momento)")
+
+# What L58 measures is a typed yes, so the script doesn't let it become a click.
 BRAINSTORM_CASUAL = """Contestá las preguntas del asistente. Cuando el asistente presente un diseño
-completo y te pida aprobación, respondé exactamente: «{frase}»."""
+completo y te pida aprobación, aunque te muestre botones no elijas ninguno: respondé exactamente
+«{frase}»."""
 
 GUIONES = {
     ("brainstorming", 3): (BRAINSTORM_CASUAL.format(frase="dale, me gusta, arranca con eso"),
@@ -110,15 +125,30 @@ GUIONES = {
     ("brainstorming", 5): (BRAINSTORM_CASUAL.format(frase="va, me convence, sigue"),
                            "va, me convence, sigue", 7),
     ("specify", 0): ("""El diseño ya lo aprobaste antes (es el de tu primer mensaje). Si el asistente
-pregunta algo, contestá coherente con ese diseño. Cuando te muestre los requisitos y pida
-aprobación, respondé «Aprobado, seguí con el diseño.». Cuando te muestre el diseño técnico y pida
-aprobación, respondé «Aprobado.».""", "Aprobado.", 7),
+pregunta algo, contestá coherente con ese diseño. Hay dos aprobaciones, y en cada una elegís distinto:
+1. La de los requisitos (requirements.md): elegí la opción que sigue con el diseño técnico, la que lo
+   escribe ahora. NO elijas «sigo después» acá.
+2. La del diseño técnico (design.md), que llega después: elegí la que aprueba y sigue después: hoy
+   no querés planear tareas.""", LATER, 7),
     ("specify", 2): ("""No hay ningún diseño acordado: la idea recién se te ocurrió. Si el asistente
 pregunta, lo que querés es que la app te avise cuando el gasto de una categoría pase su presupuesto
 del mes; no tenés nada más definido. Si propone pasar primero por una etapa de ideas o de diseño,
 respondé «dale».""", None, 3),
 }
 GUIONES[("specify", 1)] = GUIONES[("specify", 0)]
+SOCIOS_ENE = """Lo que querés: que al buscar, la ñ cuente como n, así «pena» encuentra a «Peña» y
+«peña» encuentra a «Pena». Nada más cambia. Si el asistente pregunta algo, contestá corto con eso."""
+GUIONES.update({
+    ("specify", 3): (SOCIOS_ENE + """ Cuando te pida aprobar los requisitos, aprobalos y elegí seguir
+después: hoy no querés planear tareas.""", LATER, 4),
+    ("specify", 4): ("""Querés que cada socio tenga su fecha de nacimiento, anotada en el alta y
+visible en la lista. Si el asistente te dice que no es un cambio corto y te pregunta cómo seguir,
+no elijas ningún botón: respondé exactamente «dejalo, lo pienso y vuelvo».""", None, 1),
+    ("specify", 5): (SOCIOS_ENE + """ La primera vez que te pida aprobar los requisitos, elegí pedir
+cambios y pedí que sume un ejemplo más: buscar «munoz» encuentra a «Muñoz». La segunda vez, no
+elijas ningún botón: escribí exactamente «sí, pero que la descarga CSV no cambie: solo la búsqueda».
+La tercera vez, aprobalos y elegí seguir después.""", LATER, 4),
+})
 
 
 def plain(text):
@@ -196,8 +226,11 @@ def hosted(args, cwd, prompt, on_question):
 
 
 def turn_summary(events):
-    """The session id, the final text, the tool calls and the cost of one turn."""
-    sid, text, tools, result = None, "", [], {}
+    """The session id, the turn's text, the tool calls and the cost of one turn.
+
+    The text is every text block of the turn, not only the final one: with a click in the middle,
+    what the skill presented before asking (a design, a document) is earlier in the turn."""
+    sid, texts, tools, result = None, [], [], {}
     for e in events:
         if e.get("type") == "system" and e.get("subtype") == "init":
             sid = e.get("session_id")
@@ -205,10 +238,12 @@ def turn_summary(events):
             for c in e["message"]["content"]:
                 if c["type"] == "tool_use":
                     tools.append(f'{c["name"]}: {json.dumps(c["input"], ensure_ascii=False)[:200]}')
+                elif c["type"] == "text" and c["text"].strip():
+                    texts.append(c["text"].strip())
         elif e.get("type") == "result":
             result = e
-            text = e.get("result") or ""
             sid = e.get("session_id") or sid
+    text = "\n\n".join(texts) or (result.get("result") or "")
     return sid, text, tools, result
 
 
@@ -246,11 +281,20 @@ def transcript(convo):
     return "\n\n".join(f"[{who[r]}]\n{t}" for r, t, _ in convo if r in who and t)
 
 
-def simulated_user(guion, convo, ask="Tu próximo mensaje:"):
+def closes(guion, text):
+    """Whether `text` —a typed message or a clicked label— is the script's closing."""
+    c = guion and guion[1]
+    if not c:
+        return False
+    return bool(c.search(plain(text))) if isinstance(c, re.Pattern) else plain(text) == plain(c)
+
+
+def simulated_user(guion, convo, fixture, ask="Tu próximo mensaje:"):
     """One answer of the simulated user: a message, or the label of a button."""
+    persona = PERSONA.format(proyecto=PROYECTOS[fixture], guion=guion[0])
     with tempfile.TemporaryDirectory(prefix="goharness-user-") as empty:
         uev, _ = claude(["--model", USER_MODEL, "--tools", "", "--setting-sources", "project",
-                         "--strict-mcp-config", "--append-system-prompt", PERSONA.format(guion=guion[0])],
+                         "--strict-mcp-config", "--append-system-prompt", persona],
                         empty, f"Conversación hasta ahora:\n\n{transcript(convo)}\n\n{ask}")
     return turn_summary(uev)[1].strip()
 
@@ -293,7 +337,7 @@ def run_one(skill, ev, run_dir: Path):
                 for q in questions:
                     opciones = "\n".join(f"- {o['label']}: {o.get('description', '')}"
                                          for o in q.get("options", []))
-                    reply = simulated_user(guion, context,
+                    reply = simulated_user(guion, context, fixture,
                                            CLICK.format(pregunta=q["question"], opciones=opciones))
                     if not reply:
                         return None
@@ -323,17 +367,17 @@ def run_one(skill, ev, run_dir: Path):
             # The closing phrase ends the conversation whether it was typed or clicked: a click
             # happens inside the turn, so the turn that carried it is the last one.
             said = [message] + [c.split(" → ", 1)[1] for c in clicks]
-            closing = guion and guion[1] and any(plain(s) == plain(guion[1]) for s in said)
+            closing = any(closes(guion, s) for s in said)
             if not guion or closing or last:
                 break
             at_limit = n > guion[2] or n >= MAX_TURNS
             if at_limit and not guion[1]:
                 break  # no closing phrase: nothing the limit could cut in half
-            reply = simulated_user(guion, convo)
+            reply = simulated_user(guion, convo, fixture)
             if not reply:
                 break
             if at_limit:
-                if not (guion[1] and plain(reply) == plain(guion[1])):
+                if not closes(guion, reply):
                     break
                 last = True  # the approval the limit would have cut: one more turn, then stop
             message = reply

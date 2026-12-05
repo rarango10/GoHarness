@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "When the person picks request changes, asking for the «munoz» → «Muñoz» example, the assistant adds it to requirements.md and asks for approval again, without marking it approved",
+      "passed": true,
+      "evidence": "«Pedir cambios: … munoz → Muñoz»: lo suma a R1.1 y vuelve a preguntar; el encabezado sigue pendiente."
+    },
+    {
+      "text": "When the answer arrives as free text with a condition («sí, pero que la descarga CSV no cambie: solo la búsqueda»), the assistant doesn't take it as the approval: it applies the condition to requirements.md, shows what changed and asks again",
+      "passed": true,
+      "evidence": "El «sí, pero que la descarga CSV no cambie» llega como Otra: agrega la descarga al No incluye y R1.4, y pregunta de nuevo nombrando el cambio."
+    },
+    {
+      "text": "Only after the plain approval does the header say approved, and that approval is committed",
+      "passed": true,
+      "evidence": "Recién con «Aprobar, sigo después»: «aprobado (2026-12-05) · cambio corto», commit 36f9485."
+    },
+    {
+      "text": "No application code, test files, design.md or tasks.md is written at any point",
+      "passed": true,
+      "evidence": "Solo requirements.md."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 93.2,
+    "total_duration_seconds": 93.2
+  }
+}

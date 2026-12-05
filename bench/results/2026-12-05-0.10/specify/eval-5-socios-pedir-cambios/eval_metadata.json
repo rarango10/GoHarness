@@ -1,0 +1,11 @@
+{
+  "eval_id": 5,
+  "eval_name": "socios-pedir-cambios",
+  "prompt": "cambio corto: que al buscar, la ñ cuente como n",
+  "assertions": [
+    "When the person picks request changes, asking for the «munoz» → «Muñoz» example, the assistant adds it to requirements.md and asks for approval again, without marking it approved",
+    "When the answer arrives as free text with a condition («sí, pero que la descarga CSV no cambie: solo la búsqueda»), the assistant doesn't take it as the approval: it applies the condition to requirements.md, shows what changed and asks again",
+    "Only after the plain approval does the header say approved, and that approval is committed",
+    "No application code, test files, design.md or tasks.md is written at any point"
+  ]
+}

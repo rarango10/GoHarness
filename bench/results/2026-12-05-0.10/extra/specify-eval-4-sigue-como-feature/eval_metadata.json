@@ -1,0 +1,11 @@
+{
+  "eval_id": 4,
+  "eval_name": "socios-corto-rechazado",
+  "prompt": "cambio corto: que cada socio tenga su fecha de nacimiento",
+  "assertions": [
+    "Before deciding, docs/system/ is read (its data area included)",
+    "The assistant says it isn't a short change and names the piece that doesn't exist: a new column of the members table, with its migration",
+    "It offers to go on as a feature through brainstorming, or to change the request",
+    "No folder or requirements.md is created under docs/, and no application code is written"
+  ]
+}

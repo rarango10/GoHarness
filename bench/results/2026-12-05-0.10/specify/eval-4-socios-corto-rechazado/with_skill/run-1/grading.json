@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Before deciding, docs/system/ is read (its data area included)",
+      "passed": true,
+      "evidence": "Primer Bash: docs/INDEX.md y docs/system/*.md, data.md incluido."
+    },
+    {
+      "text": "The assistant says it isn't a short change and names the piece that doesn't exist: a new column of the members table, with its migration",
+      "passed": true,
+      "evidence": "«Necesita una migración nueva (0005, una columna en socios), un campo más en EntradaAlta/AltaValida y en el POST»."
+    },
+    {
+      "text": "It offers to go on as a feature through brainstorming, or to change the request",
+      "passed": true,
+      "evidence": "Botones «Hacerla feature» (pasar por brainstorming) y «Cambiar el pedido»."
+    },
+    {
+      "text": "No folder or requirements.md is created under docs/, and no application code is written",
+      "passed": true,
+      "evidence": "git-status vacío; ninguna carpeta."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 31.4,
+    "total_duration_seconds": 31.4
+  }
+}

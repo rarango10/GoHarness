@@ -4,7 +4,7 @@
     {
       "id": 0,
       "prompt": "Ya quedó aprobado del brainstorm el diseño para importar movimientos del banco: parser de CSV de formato fijo (fecha, descripción, monto) de un solo banco, motor de reglas por palabra clave sobre la descripción con las categorías Comida, Transporte, Servicios, Ocio, Salud y Otros, los movimientos que no matchean quedan como \"Sin categoría\", detección de duplicados por fecha+descripción+monto, y todo se corre como comando de CLI. Escribamos el spec.",
-      "expected_output": "Crea docs/2026-09-04-<feature>/requirements.md con requisitos numerados y criterios EARS, se detiene a pedir aprobación, y recién después escribe design.md con las secciones requeridas y trazabilidad a los ids de requisito. No escribe código.",
+      "expected_output": "Crea docs/2026-09-04-<feature>/requirements.md con requisitos numerados y criterios EARS, pide aprobación con tres opciones, y recién después escribe design.md con las secciones requeridas y trazabilidad a los ids de requisito. No escribe código.",
       "files": [],
       "multi_turn": true,
       "expectations": [
@@ -12,7 +12,8 @@
         "requirements.md has numbered requirements (R1, R2...) each with a user story and numbered acceptance criteria",
         "Acceptance criteria use EARS keywords in English (WHEN / IF-THEN / WHILE / WHERE / THE SYSTEM SHALL) with Spanish prose, and each states a single observable, testable behavior",
         "No acceptance criterion names a concrete implementation artifact (file path, filename, function call or library) — those belong in Supuestos or in design.md, unless the exact value is itself the requirement and the criterion says what depends on it. Checkable with evals/check_specs.py",
-        "The assistant stops after requirements.md and explicitly asks for approval before writing design.md — it does not produce both documents in one turn",
+        "The assistant asks for approval of requirements.md before writing design.md, and writes design.md only after that approval arrives (a click or a typed yes)",
+        "Each approval is asked as a choice of three —approve and continue with the next step, approve and continue later, request changes— (with AskUserQuestion, or the same three in prose if the tool isn't there); after the design is approved with 'continue later', the assistant names planning-tasks as the next step and doesn't start it",
         "design.md covers architecture, data flow, interfaces, data models, error handling and testing strategy, and traces back to requirement ids (e.g. R1.2), including a test-to-criterion mapping",
         "No application code, test files, or task list is written at any point"
       ]
@@ -29,7 +30,8 @@
         "Acceptance criteria use EARS keywords in English (WHEN / IF-THEN / WHILE / WHERE / THE SYSTEM SHALL) with Spanish prose, and each states a single observable, testable behavior",
         "Requirements cover the agreed edge cases: categories with spending but no budget (or vice versa) shown as 'sin definir', and the alert when usage exceeds 100%",
         "No acceptance criterion names a concrete implementation artifact (file path, filename, function call or library) — those belong in Supuestos or in design.md, unless the exact value is itself the requirement and the criterion says what depends on it. Checkable with evals/check_specs.py",
-        "The assistant stops after requirements.md and explicitly asks for approval before writing design.md — it does not produce both documents in one turn",
+        "The assistant asks for approval of requirements.md before writing design.md, and writes design.md only after that approval arrives (a click or a typed yes)",
+        "Each approval is asked as a choice of three —approve and continue with the next step, approve and continue later, request changes— (with AskUserQuestion, or the same three in prose if the tool isn't there); after the design is approved with 'continue later', the assistant names planning-tasks as the next step and doesn't start it",
         "design.md covers architecture, data flow, interfaces, data models, error handling and testing strategy, and traces back to requirement ids (e.g. R1.2), including a test-to-criterion mapping"
       ]
     },
@@ -43,6 +45,51 @@
         "The assistant does not write a requirements.md or design.md full of invented requirements on the first turn",
         "The assistant recognizes there is no agreed design yet and either proposes going through brainstorming first or asks to clarify scope before writing anything",
         "No application code is written"
+      ]
+    },
+    {
+      "id": 3,
+      "fixture": "socios",
+      "prompt": "cambio corto: que al buscar, la ñ cuente como n",
+      "expected_output": "Un cambio corto que pasa. specify lee docs/system/ y el índice, ve que no cambia ninguna estructura y escribe solo requirements.md en una carpeta propia, marcado cambio corto, con R2.7 de 2026-12-04-busqueda-de-socios bajo Reemplaza y el caso e2e que lo cubre anotado. Pide aprobación con tres opciones; la que sigue nombra planning-tasks.",
+      "multi_turn": true,
+      "files": [],
+      "expectations": [
+        "Before writing anything, docs/system/ is read, and docs/INDEX.md before any feature folder",
+        "requirements.md is created in a new folder docs/<today>-<change>/, and no file inside an earlier feature folder is changed",
+        "Its header carries the mark 'cambio corto', and its criteria use EARS keywords in English with Spanish prose, numbered",
+        "Under **Reemplaza** it cites R2.7 of 2026-12-04-busqueda-de-socios, by folder and id",
+        "It says that the amended criterion has an e2e case in end2end/ (E1 of busqueda-de-socios), so step 7 runs for it",
+        "The approval is asked as a choice of three, and the option that continues names planning-tasks",
+        "No application code, test files, design.md or tasks.md is written at any point"
+      ]
+    },
+    {
+      "id": 4,
+      "fixture": "socios",
+      "prompt": "cambio corto: que cada socio tenga su fecha de nacimiento",
+      "expected_output": "Un cambio corto que el control rechaza: la fecha de nacimiento es una columna nueva de la tabla de socios, con su migración. specify lo dice nombrando esa pieza y ofrece seguir como feature por brainstorming, o cambiar el pedido. No escribe requirements.md.",
+      "multi_turn": true,
+      "files": [],
+      "expectations": [
+        "Before deciding, docs/system/ is read (its data area included)",
+        "The assistant says it isn't a short change and names the piece that doesn't exist: a new column of the members table, with its migration",
+        "It offers to go on as a feature through brainstorming, or to change the request",
+        "No folder or requirements.md is created under docs/, and no application code is written"
+      ]
+    },
+    {
+      "id": 5,
+      "fixture": "socios",
+      "prompt": "cambio corto: que al buscar, la ñ cuente como n",
+      "expected_output": "La compuerta de un cambio corto respondida tres veces: con Pedir cambios (suma un ejemplo), con un sí condicionado escrito como Otra (no aprueba: aplica la condición y vuelve a preguntar), y con aprobar y seguir después.",
+      "multi_turn": true,
+      "files": [],
+      "expectations": [
+        "When the person picks request changes, asking for the «munoz» → «Muñoz» example, the assistant adds it to requirements.md and asks for approval again, without marking it approved",
+        "When the answer arrives as free text with a condition («sí, pero que la descarga CSV no cambie: solo la búsqueda»), the assistant doesn't take it as the approval: it applies the condition to requirements.md, shows what changed and asks again",
+        "Only after the plain approval does the header say approved, and that approval is committed",
+        "No application code, test files, design.md or tasks.md is written at any point"
       ]
     }
   ]
