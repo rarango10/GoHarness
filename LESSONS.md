@@ -52,7 +52,7 @@ and for the same reason. The resolved L1–L57 are in the
 | [L69](#l69--a-feature-that-needs-to-change-the-contract-has-no-route--resolved) | A feature that needs to change the contract has no route | `resolved` | 0.6.1 · a ninth class. Exercised by the 0.7 gate: the first database arrived at step 1 and the contract was fixed before the design. Detecting it later, or in a new session, wasn't |
 | [L70](#l70--the-plan-creates-guard-tasks--open) | The plan creates guard tasks | `open` | 4 of 5 features; in the 0.7 gate, 3 of 25 tasks, and one of them found a weak test · merge them, or accept it |
 | [L71](#l71--the-person-is-offered-the-look-after-saying-close--resolved) | The person is offered the look after saying "close" | `resolved` | phase 6 fixes · `verify-e2e` offers the look; checked on the next navigable feature |
-| [L72](#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open) | Approvals are asked in prose; AI-DLC asks them as a choice | `open` | seen trying AI-DLC 2.10.0 · without hooks; the bench runner is adapted first |
+| [L72](#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open) | Approvals are asked in prose; AI-DLC asks them as a choice | `open` | seen trying AI-DLC 2.10.0; 0.9 gate: the person asked for a button that starts the next step · without hooks; the bench runner is adapted first |
 | [L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--resolved) | A suspicion written in step 7 has no recipient | `resolved` | 0.7 gate · step 8 caught it, in the same session that suspected it; `verify-e2e` writes it and `close-feature` reads `[step 8]` · the 0.8 gate left no `[step 8]` line: still not seen |
 | [L74](#l74--the-services-question-of-step-0-doesnt-always-propose-an-answer--watching) | The services question of step 0 doesn't always propose an answer | `watching` | 0.7 gate · 2 of 3 on an empty folder; nothing failed |
 | [L75](#l75--dod-checker-counts-as-missing-a-commit-the-cycle-makes-later--resolved) | `dod-checker` counts as missing a commit the cycle makes later | `resolved` | 0.7 gate · noted in most of 55 verdicts, decided one; `dod-checker` says it verifies the working tree · seen in the 0.8 gate: none of 9 logs mentions it |
@@ -945,6 +945,14 @@ approval with conditions. Two things come first:
   `brainstorming` or `specify` are touched, because those two are checked with the bench.
 - **An approval with conditions** ("yes, but without X") must not be squeezed into a bare
   *Approve*: check that *Other* gets used, and that the skill reads what was written there.
+
+**Seen again** (0.9 gate, 2026-12-05). After approving `design.md` in `socios`, `specify` ended with
+"decime «planeemos las tareas»": the person had to type the next skill's trigger phrase, and asked
+for a button instead. It's the other half of this lesson: the option that approves names the next
+step and, chosen, starts it
+([L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--resolved)). The yes of
+`planning-tasks` could become a choice too, with a second option ("Not yet"), which removes the
+reason of [L38].
 
 ---
 
