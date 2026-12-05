@@ -1,6 +1,6 @@
 ---
 name: close-feature
-description: "Closes a finished feature: if it has a screen, it asks the person to look at it —against its visual reference, if the design declares one— before anything else; it runs the full hygiene command on the repo's final state, checks that all of dod-checker's verdicts are still true together, and makes the closing commit. A red moves the affected task down to in progress and hands it back to TDD. With a forge, it opens the review and reads its CI. It is step 8 of the cycle. Use it when the person says, in English or Spanish, 'let's close the feature / cerremos la feature', 'let's commit / commiteemos', 'ready to commit / listo para commitear', 'we're done with X / ya terminamos X', 'did the CI pass? / ¿pasó el CI?', or when every task is done and the e2e cycle has closed. It doesn't repair code, doesn't touch the task plan and doesn't approve anything: if something comes out red, it names the task that goes back to in progress and hands the fix back to the implement-task skill."
+description: "Closes a finished feature: if it has a screen, it asks the person to look at it —against its visual reference, if the design declares one— before anything else; it runs the full hygiene command on the repo's final state, checks that all of dod-checker's verdicts are still true together, brings docs/system/ and docs/INDEX.md up to date with what the design changed, and makes the closing commit. A red moves the affected task down to in progress and hands it back to TDD. With a forge, it opens the review and reads its CI. It is step 8 of the cycle. Use it when the person says, in English or Spanish, 'let's close the feature / cerremos la feature', 'let's commit / commiteemos', 'ready to commit / listo para commitear', 'we're done with X / ya terminamos X', 'did the CI pass? / ¿pasó el CI?', or when every task is done and the e2e cycle has closed. It doesn't repair code, doesn't touch the task plan and doesn't approve anything: if something comes out red, it names the task that goes back to in progress and hands the fix back to the implement-task skill."
 ---
 
 # Close Feature
@@ -115,8 +115,8 @@ lost — each task already has its commit with its id, so the work done is saved
    dependency not installed— say so explicitly instead of letting it run and counting the failure as
    a finding. A red from missing scaffolding doesn't reopen any task.
 
-4. **Green → contract, dependencies, backlog and closing commit.** Sections below, in that order;
-   with a forge, the closing has one more.
+4. **Green → contract, living documentation, dependencies, backlog and closing commit.** Sections
+   below, in that order; with a forge, the closing has one more.
 
 5. **Red → routing.** Section below. **Present the red and what you plan to do with it before
    touching `tasks.md`**: moving a task down from `done` mutates the only durable record of what is
@@ -166,6 +166,33 @@ against the final repo. Not the method's, which don't depend on the feature. If 
 **don't fix it here**: name `harness-init` in review mode, which is its producer, and stop until it
 comes back. If they are all still true, say so in one line and continue.
 
+## The living documentation
+
+`docs/system/` says what the system **is today**, and `docs/INDEX.md` has one line per closed
+feature. They are what the next `brainstorming` and `specify` read before any folder, so a closing
+that leaves them behind sends the next design to compare against a system that no longer exists.
+
+**If they don't exist yet:** in a project whose `docs/` has earlier closed features, don't build them
+here —that is a whole history, not this feature's closing—: name `harness-init` in review mode and
+stop until it comes back. In a project with no closed feature before this one, create them from
+`assets/<lang>/system-area-template.md` and `assets/<lang>/index-template.md`.
+
+1. **Apply "Changes to the current architecture"** of `design.md`, as amended. If an earlier pass of
+   this closing already applied it —the index has this feature's line—, go straight to the reread. A
+   design written before the section existed has none: write the change from the design and the
+   code, and say so.
+2. **Reread all of `docs/system/` against the final repo**: units, paths, interfaces, schema. Not
+   only what the section touched: a feature can make false a sentence it never mentioned, the way it
+   happens to the contract. **Where the text and the code disagree, the code wins**: fix the text and
+   say what differed and why — almost always an amendment, or a deviation in a task's `Log`.
+3. **Count the lines** of each file (`wc -l docs/system/*.md`). One over 150 is proposed split in
+   two areas, with the yes. **Never trimmed to fit**: what gets cut is what nobody was looking at.
+4. **Add the feature's line to `docs/INDEX.md`**: the date of the closing, the folder, what it
+   changed in `docs/system/`, and what of an earlier feature stopped being true —an obsolete
+   criterion or an amendment that names another folder—, or "—". Earlier lines aren't edited, and
+   neither are closed folders.
+5. **Show the change and the line, and wait for the yes.** They go into the closing commit.
+
 ## The dependencies
 
 If `CLAUDE.md` declares a dependency auditor, run it on the final state. **It is informative, and it
@@ -207,7 +234,8 @@ rest of each entry belongs to whoever wrote it, just like in `Follow-ups`.
 ## The closing commit
 
 It brings what the tasks didn't commit: the step 7 documents (`e2e-tests-plan.md`,
-`e2e-test-report.md`), the `end2end/` specs, `docs/pendientes.md` if you touched it, and the
+`e2e-test-report.md`), the `end2end/` specs, `docs/system/` and `docs/INDEX.md`,
+`docs/pendientes.md` if you touched it, and the
 configuration adjustments that came out of this step. **It doesn't replace or squash the per-task
 commits** — each one has its id and its diff, and that staggering is what makes `git log` work as a
 record. This one's message names the feature, not a task.
@@ -225,7 +253,8 @@ Only if `CLAUDE.md` has the forge block (`slot: forge`). Hygiene says the repo i
 the CI says it on a clean machine, and the feature isn't closed until both agree. The commands are in
 `references/forge-github.md`.
 
-**First time**, after the closing commit:
+**First time**, after the closing commit —which already carries `docs/system/` and the index line, so
+the review shows them and they reach `main` with the merge:
 
 1. **Ask for the yes to push the branch and open the review**, showing its title and its text: what
    the feature does and its folder in `docs/`. It is published, so it goes without personal data. If
@@ -291,8 +320,11 @@ The templates come twice, in `assets/en/` and `assets/es/`: `<lang>` is the proj
 
 - `assets/<lang>/pendientes-template.md` — structure of the project backlog, with its owner and reader
   rules. It is copied to `docs/pendientes.md` the first time a feature leaves something for another.
+- `assets/<lang>/index-template.md` and `assets/<lang>/system-area-template.md` — the structure of
+  `docs/INDEX.md` and of each file of `docs/system/`, created by the first closing of a project.
 - `references/forge-github.md` — the commands of the closing with a forge, for GitHub.
 
 Keywords go in the project's language (see the glossary in `task-format`): in a Spanish project,
 `hecho`, `en curso`, `cumple`, `**Verificación previa (superada):**`, `## Pendientes`, the
-header's `en revisión` and `cerrado`, and the backlog's `resuelto`.
+header's `en revisión` and `cerrado`, the backlog's `resuelto`, and the design's
+`## Cambios a la arquitectura actual`.
