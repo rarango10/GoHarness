@@ -52,6 +52,12 @@ Read, in this order: `requirements.md` (the numbered criteria are the plan's raw
 `design.md` (that's where the app's surface and how to bring it up come from) and `tasks.md` (the
 `Status` column says what is really implemented).
 
+**A short change** (`short change` in the header of `requirements.md`) has no `design.md`: check 1
+asks only for `requirements.md`, and check 3 reads `## Surface` in the design of the feature its
+**Replaces** names. It comes here only because a criterion it amends has an e2e case, so its plan
+isn't three new cases: it is those cases, amended to the new criterion where they already live in
+`end2end/`.
+
 Then check four things, and **stop everything if any of them fails**:
 
 1. **`requirements.md` and `design.md` say `approved`** in their header. If not, send them to the

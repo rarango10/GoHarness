@@ -66,7 +66,8 @@ lost — each task already has its commit with its id, so the work done is saved
 
 2. **If the feature is navigable, the person looks at it before the hygiene.** Read `## Surface` and
    `## Visual reference` of `design.md` (`## Superficie` and `## Referencia visual` in a Spanish
-   project). If the surface is navigable, this step isn't optional: **it is the only point of the
+   project); a short change has no `design.md`, so read them in the design of the feature its
+   **Replaces** names. If the surface is navigable, this step isn't optional: **it is the only point of the
    cycle where someone sees what was built**. `dod-checker` verifies code against criteria,
    `verify-e2e` verifies behavior and hygiene verifies that the repo is healthy. None of them answers
    "does this look the way it had to look?". It happened: a redesign closed with everything green and
@@ -181,7 +182,8 @@ stop until it comes back. In a project with no closed feature before this one, c
 1. **Apply "Changes to the current architecture"** of `design.md`, as amended. If an earlier pass of
    this closing already applied it —the index has this feature's line—, go straight to the reread. A
    design written before the section existed has none: write the change from the design and the
-   code, and say so.
+   code, and say so. A short change has no design: its change to `docs/system/`, if any, is the
+   sentence it made false, and the reread finds it.
 2. **Reread all of `docs/system/` against the final repo**: units, paths, interfaces, schema. Not
    only what the section touched: a feature can make false a sentence it never mentioned, the way it
    happens to the contract. **Where the text and the code disagree, the code wins**: fix the text and
@@ -190,8 +192,8 @@ stop until it comes back. In a project with no closed feature before this one, c
    two areas, with the yes. **Never trimmed to fit**: what gets cut is what nobody was looking at.
 4. **Add the feature's line to `docs/INDEX.md`**: the date of the closing, the folder, what it
    changed in `docs/system/`, and what of an earlier feature stopped being true —an obsolete
-   criterion or an amendment that names another folder—, or "—". Earlier lines aren't edited, and
-   neither are closed folders.
+   criterion or an amendment that names another folder—, or "—". For a short change, that is its
+   **Replaces**. Earlier lines aren't edited, and neither are closed folders.
 5. **Show the change and the line, and wait for the yes.** They go into the closing commit.
 
 ## The dependencies
