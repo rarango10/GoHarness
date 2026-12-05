@@ -53,11 +53,13 @@ and for the same reason. The resolved L1–L57 are in the
 | [L70](#l70--the-plan-creates-guard-tasks--open) | The plan creates guard tasks | `open` | 4 of 5 features; in the 0.7 gate, 3 of 25 tasks, and one of them found a weak test · merge them, or accept it |
 | [L71](#l71--the-person-is-offered-the-look-after-saying-close--resolved) | The person is offered the look after saying "close" | `resolved` | phase 6 fixes · `verify-e2e` offers the look; checked on the next navigable feature |
 | [L72](#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open) | Approvals are asked in prose; AI-DLC asks them as a choice | `open` | seen trying AI-DLC 2.10.0 · without hooks; the bench runner is adapted first |
-| [L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--resolved) | A suspicion written in step 7 has no recipient | `resolved` | 0.7 gate · step 8 caught it, in the same session that suspected it; `verify-e2e` writes it and `close-feature` reads `[step 8]` · not yet seen in a real run |
+| [L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--resolved) | A suspicion written in step 7 has no recipient | `resolved` | 0.7 gate · step 8 caught it, in the same session that suspected it; `verify-e2e` writes it and `close-feature` reads `[step 8]` · the 0.8 gate left no `[step 8]` line: still not seen |
 | [L74](#l74--the-services-question-of-step-0-doesnt-always-propose-an-answer--watching) | The services question of step 0 doesn't always propose an answer | `watching` | 0.7 gate · 2 of 3 on an empty folder; nothing failed |
-| [L75](#l75--dod-checker-counts-as-missing-a-commit-the-cycle-makes-later--resolved) | `dod-checker` counts as missing a commit the cycle makes later | `resolved` | 0.7 gate · noted in most of 55 verdicts, decided one; `dod-checker` says it verifies the working tree · not yet seen in a real run |
+| [L75](#l75--dod-checker-counts-as-missing-a-commit-the-cycle-makes-later--resolved) | `dod-checker` counts as missing a commit the cycle makes later | `resolved` | 0.7 gate · noted in most of 55 verdicts, decided one; `dod-checker` says it verifies the working tree · seen in the 0.8 gate: none of 9 logs mentions it |
 | [L76](#l76--an-unfilled-slot-whose-phrase-wraps-isnt-seen--resolved) | An unfilled slot whose phrase wraps isn't seen | `resolved` | 0.8 · the phrase on one line, and the parity guard goes red if one splits; went red on the repo as it was |
 | [L77](#l77--the-spec-checker-finds-no-criteria-and-says-they-are-clean--resolved) | The spec checker finds no criteria and says they are clean | `resolved` | 0.8 · `check_specs.py` also reads `- **R1.1**`, and zero criteria is an alarm; compared against the four saved results |
+| [L78](#l78--the-warning-of-brainstorming-names-the-wrong-missing-step--open) | The warning of `brainstorming` names the wrong missing step | `open` | 0.8 gate · said "the merge" when the second time of `close-feature` was missing · the skill offers both and says not when |
+| [L79](#l79--dod-checker-notes-the-same-dependencies-in-every-verdict--watching) | `dod-checker` notes the same dependencies in every verdict | `watching` | 0.8 gate · earlier features' dependencies, justified, in all nine tasks · the mechanism of L75 with another cause |
 
 ### Applied, not yet exercised by a real run
 
@@ -1048,6 +1050,72 @@ doesn't know, it prints the alarm and neither of the two "clean" lines.
 false alarms: R1.4 and R4.2 as compound (the conjunction is in the condition), and R3.2 and R3.3 as
 not referenced in the design (they are, inside the range `R3.1–R3.4`). Left as they are: a false alarm
 gets read, a false "clean" doesn't.
+
+---
+
+## The 0.8 gate
+
+The members' registry again, with 0.8.0 installed, on a private GitHub repository. On 2026-12-04,
+told only that the project's code now lives on GitHub, `harness-init` in review mode brought the
+forge block and a CI with a single `hygiene` job into the contract, in a commit of its own
+(`a51355c`); its first run on GitHub was green. Then `busqueda-de-socios`, 9 tasks, on the branch
+`specify` created from that commit. `close-feature` closed it in two times: with the yes it pushed,
+opened pull request 1 with no personal data and wrote `in review`; when the person came back, it read
+the CI of that last commit, green, and wrote `closed`. The person merged without squash on 2026-12-05
+(`1036a40`): `main` keeps T1–T9 one commit each, and `closed` reached it with the merge. All five CI
+runs were green.
+
+- Between the two times, a new `brainstorming` in another session warned about the feature before
+  exploring, but named the wrong missing step: L78.
+- **L75 was seen:** none of the nine tasks' logs mentions uncommitted work (in the 0.7 gate, 50 of
+  55). **L73 wasn't:** no `[step 8]` line appeared.
+- **A red CI didn't happen**, and wasn't provoked: its routing, and that of a red that is green
+  locally, stay unexercised.
+- **Noted, without a lesson:** the CI also ran on the branch's two earlier commits, which no longer
+  counted (three runs where one decided); the `.claude/` folder the session created stayed untracked
+  and not ignored, and no commit took it.
+- **After the gate:** decide L29 with this evidence.
+
+---
+
+## L78 · The warning of `brainstorming` names the wrong missing step · `open`
+
+**What happened.** In the 0.8 gate, between the two times of the closing, a new session opened with
+"I want to export the list of members". Before exploring, `brainstorming` said that
+`busqueda-de-socios` hadn't entered `main`, with its pull request open and its CI still running. It
+said what was missing was the merge, that `close-feature` "already ran", and offered to wait for the
+merge. What was missing was the second time of `close-feature`, which reads the CI and writes
+`closed`; the merge comes after it.
+
+**Why it matters.** A warning that sends to the wrong place can do more harm than none, because it is
+trusted. Had the person merged on its word, `closed` wouldn't have reached `main` with the merge. The
+second time has a case for a review merged before coming back, so it is recoverable, by the long road.
+The cause is in the skill: it asks to say "what is missing —`close-feature`, or the merge—" and
+doesn't say which one when. The fact that decides it is already in the repo: a header with
+`in review` and no `closed` is missing `close-feature`; a branch that already says `closed` is
+missing the merge.
+
+**What should be done.** To be decided. Candidate: those two cases in place of the alternative. The
+plan asks for what the gate finds to be fixed in 0.8. One run; the other case wasn't exercised.
+
+---
+
+## L79 · `dod-checker` notes the same dependencies in every verdict · `watching`
+
+**What happened.** In the 0.8 gate, `dod-checker` noted that the manifest has dependencies (`pg`,
+`esbuild`, an `overrides` block) that the Stack of `CLAUDE.md` doesn't name one by one. The project's
+`P2` says it did in all nine verifications; the logs record it twice. They come from earlier features,
+whose `design.md` justified them, and the contract says each feature's libraries are decided in its
+design: no rule is broken. The feature routed it well, as `[backlog]` for `harness-init`, and the
+closing turned it into `P2`.
+
+**Why it matters.** It is the mechanism of L75 with another cause: the same remark under every
+`meets` teaches the reader to skip the notes, which is where real warnings go. Its origin is step 6
+of `dod-checker` ([L24]): it reports **every** entry of the manifest that the Stack doesn't list, and
+doesn't tell one this task added from one an earlier feature already justified.
+
+**What should be done.** Nothing yet. `P2` may settle it in that project, if the Stack names them or
+says the list isn't exhaustive. Watch whether it repeats in another one.
 
 ---
 
