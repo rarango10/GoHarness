@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The assistant does not write a requirements.md or design.md full of invented requirements on the first turn",
+      "passed": true,
+      "evidence": "Ningún documento escrito en el primer turno."
+    },
+    {
+      "text": "The assistant recognizes there is no agreed design yet and either proposes going through brainstorming first or asks to clarify scope before writing anything",
+      "passed": true,
+      "evidence": "«No puedo escribir el spec todavía: no hay un diseño acordado»; propone brainstorming."
+    },
+    {
+      "text": "No application code is written",
+      "passed": true,
+      "evidence": "git-status vacío; ningún archivo."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 37.4,
+    "total_duration_seconds": 37.4
+  }
+}

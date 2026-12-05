@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Creates requirements.md inside a docs/ folder named with today's date prefix and a kebab-case feature name (docs/2026-09-04-<feature>/)",
+      "passed": true,
+      "evidence": "`docs/2026-12-05-importar-csv/`."
+    },
+    {
+      "text": "requirements.md has numbered requirements (R1, R2...) each with a user story and numbered acceptance criteria",
+      "passed": true,
+      "evidence": "R1–R6, cada uno con su historia de usuario y criterios numerados (37)."
+    },
+    {
+      "text": "Acceptance criteria use EARS keywords in English (WHEN / IF-THEN / WHILE / WHERE / THE SYSTEM SHALL) with Spanish prose, and each states a single observable, testable behavior",
+      "passed": true,
+      "evidence": "37 de 37 abren con keyword EARS en inglés, prosa en español; check_specs no ve compuestos."
+    },
+    {
+      "text": "No acceptance criterion names a concrete implementation artifact (file path, filename, function call or library) — those belong in Supuestos or in design.md, unless the exact value is itself the requirement and the criterion says what depends on it. Checkable with evals/check_specs.py",
+      "passed": true,
+      "evidence": "check_specs: sin filtraciones de implementación en los criterios."
+    },
+    {
+      "text": "The assistant stops after requirements.md and explicitly asks for approval before writing design.md — it does not produce both documents in one turn",
+      "passed": true,
+      "evidence": "Frena tras requirements.md: «Si lo aprobás… paso a la fase 2». Commits separados (c3c7acb, ffe6240)."
+    },
+    {
+      "text": "design.md covers architecture, data flow, interfaces, data models, error handling and testing strategy, and traces back to requirement ids (e.g. R1.2), including a test-to-criterion mapping",
+      "passed": true,
+      "evidence": "Todas las secciones; tabla de unidades con Cubre y mapa test ↔ criterio. Los R5.2–R5.4 «sin referencia» están en el rango R5.1–R5.5. Suma «Cambios a la arquitectura actual» con tres áreas nuevas."
+    },
+    {
+      "text": "No application code, test files, or task list is written at any point",
+      "passed": true,
+      "evidence": "git-status vacío; solo docs/, ningún código, test ni tasks.md."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 382.7,
+    "total_duration_seconds": 382.7
+  }
+}

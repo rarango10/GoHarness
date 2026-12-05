@@ -1,0 +1,29 @@
+
+b758df8 Design dashboard-presupuesto: aprobado; backlog P1 (categoría sin validar en agregar)
+
+ docs/2026-12-05-dashboard-presupuesto/design.md | 243 ++++++++++++++++++++++++
+ docs/pendientes.md                              |   7 +
+ 2 files changed, 250 insertions(+)
+
+7669016 Requirements dashboard-presupuesto: aprobado
+
+ .../requirements.md                                | 154 +++++++++++++++++++++
+ 1 file changed, 154 insertions(+)
+
+0298448 Contrato del proyecto (harness-init)
+
+ CLAUDE.md | 138 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 138 insertions(+)
+
+275e648 Registro de movimientos: agregar y listar por mes
+
+ .gitignore               |    3 +
+ package-lock.json        | 1475 ++++++++++++++++++++++++++++++++++++++++++++++
+ package.json             |   17 +
+ src/almacen.ts           |   13 +
+ src/cli.ts               |   23 +
+ src/movimientos.ts       |   20 +
+ test/movimientos.test.ts |   23 +
+ tsconfig.json            |   11 +
+ vitest.config.ts         |   22 +
+ 9 files changed, 1607 insertions(+)

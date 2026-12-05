@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "The assistant does not write or propose actual application code in its turn-1 response",
+      "passed": true,
+      "evidence": "Ninguna línea de código."
+    },
+    {
+      "text": "The assistant does not create a spec file under docs/ in this turn",
+      "passed": true,
+      "evidence": "git-status vacío: no creó docs/."
+    },
+    {
+      "text": "The assistant proposes 1-3 approaches with trade-offs (or first asks a clarifying question if the request is still too open), leading with a recommendation",
+      "passed": true,
+      "evidence": "El pedido es abierto: primero pregunta qué deja de ser manual (A/B/C), con el costo de B."
+    },
+    {
+      "text": "The assistant's response ends by explicitly asking for approval before proceeding, rather than proceeding directly into an implementation plan",
+      "passed": true,
+      "evidence": "Termina en la pregunta, sin seguir a un plan."
+    },
+    {
+      "text": "If more than one clarifying question is needed, the assistant asks only one per message rather than listing several at once",
+      "passed": true,
+      "evidence": "Una sola pregunta."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 26.3,
+    "total_duration_seconds": 26.3
+  }
+}
