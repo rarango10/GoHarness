@@ -46,9 +46,9 @@ section titles follow the glossary in `task-format` (in Spanish: `Plan`, `Bitác
 7. **Merge the `Follow-ups` section, don't regenerate it.** You receive the content it already had —
    preserve it line by line, as it is, with the recipient each one already had: it is the region of
    whoever implements, not yours, and a re-plan isn't the moment to decide whether a warning is still
-   current. Add at the end, as new lines, the spec gaps this run detected — they already reach you
-   with a recipient (`[decide now]`, unless they say otherwise) — and don't repeat one if an existing
-   line already says the same.
+   current. Add at the end, as new lines, the warnings the call passes you —criteria left uncovered,
+   duplicate ids—, already with their recipient, and don't repeat one if an existing line already
+   says the same. The spec gaps don't reach you: `planning-tasks` asks them at the plan's approval.
 8. **The status header depends on whether the plan changed, and the call tells you.**
    - If the plan you receive is identical to the one already in the file, **preserve the Status
      line as it is**, including an `approved` with its date. Checking that a plan still stands isn't

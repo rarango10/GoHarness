@@ -436,6 +436,9 @@ Rules:
   stop at any point without being left halfway.
 - Every task covers at least one criterion, except initial infrastructure or final integration — and
   in that case explain why in coversNote.
+- A criterion belongs to the task that completes it. Don't add a task whose only job is to pin a
+  criterion an earlier task already completes: its first test would pass with no code. Its test goes
+  in the task that completes the criterion.
 - Every criterion in the list above has to be covered by some task, or appear in
   unassignedCriteria with its reason.
 - Don't propose ids: the order of the array is the order of the plan.
@@ -696,12 +699,14 @@ of whoever implements, not yours, and a re-plan isn't the moment to decide wheth
 still current:
 ${existingPendientes ? existingPendientes : '(the section did not exist or had no real content)'}
 
-Add, as new lines, the spec gaps this run detected — they need a person to decide, so they go with
-recipient [decide now] unless they say otherwise. Don't repeat one if an existing line already says
-the same:
-${specGaps.length ? specGaps.map((g) => `- [decide now] ${g}`).join('\n') : '(none detected in this pass)'}
+Add, as new lines, the warnings this run computed on the final plan, with recipient [decide now].
+Don't repeat one if an existing line already says the same:
+${finalGaps.length || finalDupes.length ? '' : '(none in this pass)'}
 ${finalGaps.length ? `- [decide now] Criteria left uncovered: ${finalGaps.join(', ')}` : ''}
 ${finalDupes.length ? `- [decide now] Unresolved duplicate ids: ${finalDupes.join(', ')}` : ''}
+
+The spec gaps the reviewers found are NOT written here: planning-tasks asks them to the person at the
+plan's approval, where a stale one is dismissed and a real one becomes an amendment of the spec.
 
 Where the optional fields go, when the task brings them (follow assets/<lang>/tasks-template.md from the
 task-format skill):
@@ -759,6 +764,8 @@ return {
   uncoveredCriteria: finalGaps,
   duplicateIds: finalDupes,
   unreviewedTasks: queue,
+  // Asked by planning-tasks at the plan's approval, never written into tasks.md (L60): written
+  // there they had no reader, and the ones a later round settled stayed as stale [decide now].
   specGaps,
   plan: plan.map(summarize),
   writing: written || 'The writer failed: check tasks.md by hand.',

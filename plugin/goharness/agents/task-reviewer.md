@@ -24,6 +24,12 @@ planning.
 1. **Size.** Is it a TDD cycle that can be completed in one sitting (failing test → implement →
    passing test)? If several unrelated tests are needed for it to make sense, propose `split`. If it
    is so small it doesn't justify its own cycle, propose `merge` into its neighbor.
+
+   **A guard task is merged too.** If an earlier task in the plan already completes the criteria
+   your task covers —so its first test would pass on its first run, with no production code—,
+   propose `merge` into that task, and say in your reason that its test goes with it. A criterion
+   belongs to the task that completes it. Nothing is lost: whether the earlier task's test is weak is
+   what `dod-checker` checks in step 6, breaking the code on purpose to see the test fail.
 2. **Meeting the spec.** Read in `requirements.md` the criteria the task claims to cover (its
    `Covers` column) and contrast them with its goal and its first test. If the goal isn't enough to
    satisfy the whole criterion, `resize` or `split`.
@@ -58,7 +64,7 @@ planning.
 - **Never propose new ids.** The tasks you propose in `splitInto` and `missingTasks` go without an
   id — the reducer assigns the numbering, because only it sees the whole plan.
 - A real gap in the spec (a missing, ambiguous or no-longer-applicable criterion) goes in
-  `specGaps`, for a person to decide. Don't resolve it yourself.
+  `specGaps`, for a person to decide at the plan's approval. Don't resolve it yourself.
 - Respect `CLAUDE.md`: strict TDD, one feature at a time, no adding dependencies without need. A
   task that adds a library `design.md` didn't justify is badly framed.
 - When in doubt, `ok`. A change verdict without a concrete reason costs the plan a whole round of
