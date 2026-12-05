@@ -129,6 +129,21 @@ tarea: el paso 7 arranca con todas las tareas ya en `hecho`, y una tarea no lleg
 explícitamente —«R9.9: solo e2e»—: `planning-tasks` lo va a dejar fuera del `Cubre` de las tareas
 y lo va a asentar como criterio sin tarea, verificado en el paso 7.>
 
+## Cambios a la arquitectura actual
+
+<Qué cambia esta feature en `docs/system/`, la descripción de lo que el sistema es hoy. Solo la
+diferencia, por archivo — no el documento entero. Se escribe después de leer `docs/system/`: un
+cambio a algo que no leíste es una suposición. `close-feature` lo aplica al cerrar, lo contrasta con
+el código y suma la línea de la feature a `docs/INDEX.md`.>
+
+| Archivo de `docs/system/` | Cambio | Cómo queda |
+|---|---|---|
+| <`data.md`> | <agrega / reemplaza / saca: qué sección> | <el texto como tiene que quedar, o lo que se va> |
+
+<Un área nueva es una fila que agrega el archivo entero. Una enmienda que cambia el cómo también
+actualiza esta tabla. Si la feature no cambia nada —mismas unidades, interfaces y datos—, borrá la
+tabla y decilo en una línea: «Ninguno: <por qué>».>
+
 ## Decisiones y alternativas descartadas
 
 | Decisión | Alternativa considerada | Por qué se descartó |

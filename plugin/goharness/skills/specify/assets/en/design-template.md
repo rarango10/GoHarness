@@ -131,6 +131,21 @@ functions tested without it.>
 explicitly —"R9.9: e2e only"—: `planning-tasks` will leave it out of the tasks' `Covers` and record
 it as a criterion without a task, verified in step 7.>
 
+## Changes to the current architecture
+
+<What this feature changes in `docs/system/`, the description of what the system is today. Only the
+difference, per file — not the whole document. It is written after reading `docs/system/`: a change
+to something you didn't read is a guess. `close-feature` applies it when closing, checks it against
+the code and adds the feature's line to `docs/INDEX.md`.>
+
+| File of `docs/system/` | Change | How it reads afterwards |
+|---|---|---|
+| <`data.md`> | <add / replace / remove: which section> | <the text as it has to read, or what goes away> |
+
+<A new area is a row that adds the whole file. An amendment that changes the how updates this table
+too. If the feature changes nothing —same units, interfaces and data—, delete the table and say so in
+one line: "None: <why>".>
+
 ## Decisions and rejected alternatives
 
 | Decision | Alternative considered | Why it was rejected |
