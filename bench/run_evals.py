@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
 Runs a skill's evals (plugin/goharness/skills/<skill>/evals/evals.json) against the plugin as a
-real person would use it: `claude -p` in a throwaway copy of fixture-finanzas, with the plugin
-loaded from disk and none of the user's own settings.
+real person would use it: `claude -p` in a throwaway copy of a fixture, with the plugin loaded from
+disk and none of the user's own settings. The fixture is fixture-finanzas unless the eval names
+another in its `fixture` field: fixture-socios is a project with history (closed features,
+docs/system/ and docs/INDEX.md).
 
 Multi-turn evals get a simulated user: a second `claude -p`, with no tools, that answers from a
 per-eval script (GUIONES below); the runner decides when the conversation ends.
@@ -32,7 +34,13 @@ from scrub import scrub
 
 REPO = Path(__file__).resolve().parent.parent
 PLUGIN = REPO / "plugin" / "goharness"
-FIXTURE = REPO / "bench" / "fixture-finanzas"
+# Each fixture and the commits it is seeded with: (files, message), in order. `None` takes what is
+# left. The history matters to the skills: they read the contract's commit and the git log.
+FIXTURES = {
+    "finanzas": [(":!CLAUDE.md", "Registro de movimientos: agregar y listar por mes"),
+                 ("CLAUDE.md", "Contrato del proyecto (harness-init)")],
+    "socios": [(None, "Registro de socios: cinco features cerradas")],
+}
 
 MODEL = "claude-opus-5-5"        # the model under test
 USER_MODEL = "claude-sonnet-5"   # the simulated user: not measured, only has to be sensible
@@ -42,7 +50,7 @@ TURN_TIMEOUT = 15 * 60
 NAMES = {
     "brainstorming": {0: "dashboard-una-vuelta", 1: "recurrentes-una-vuelta", 2: "csv-una-vuelta",
                       3: "dashboard-aprobacion-casual", 4: "recurrentes-aprobacion-casual",
-                      5: "csv-aprobacion-casual"},
+                      5: "csv-aprobacion-casual", 6: "socios-corregir-lectura"},
     "specify": {0: "import-csv-dos-fases", 1: "dashboard-dos-fases", 2: "alertas-sin-diseno"},
 }
 
@@ -121,17 +129,16 @@ def turn_summary(events):
     return sid, text, tools, result
 
 
-def seed(workdir: Path):
-    """A clean copy of the fixture, as a repo with two commits: the code, then the contract."""
-    shutil.copytree(FIXTURE, workdir)
+def seed(workdir: Path, fixture: str):
+    """A clean copy of the fixture, as a repo with the commits FIXTURES gives it."""
+    shutil.copytree(REPO / "bench" / f"fixture-{fixture}", workdir)
     git = lambda *a: subprocess.run(["git", *a], cwd=workdir, check=True, capture_output=True)
     git("init", "-q", "-b", "main")
     git("config", "user.name", "Bench")
     git("config", "user.email", "bench@example.com")
-    git("add", "-A", ":!CLAUDE.md")
-    git("commit", "-q", "-m", "Registro de movimientos: agregar y listar por mes")
-    git("add", "CLAUDE.md")
-    git("commit", "-q", "-m", "Contrato del proyecto (harness-init)")
+    for files, message in FIXTURES[fixture]:
+        git("add", "-A", *([files] if files else []))
+        git("commit", "-q", "-m", message)
     return git("rev-parse", "HEAD").stdout.decode().strip()
 
 
@@ -158,8 +165,9 @@ def run_one(skill, ev, run_dir: Path):
                          "output_tokens": 0, "turns": 0}
     started = time.time()
     with tempfile.TemporaryDirectory(prefix="goharness-bench-") as tmp:
-        workdir = Path(tmp) / "finanzas"
-        base = seed(workdir)
+        fixture = ev.get("fixture", "finanzas")
+        workdir = Path(tmp) / fixture
+        base = seed(workdir, fixture)
         # The plugin runs from a copy, with every permission granted: a person approves what the
         # harness asks, and an installed plugin reads its own templates without asking. With
         # prompts left unanswered, specify could not read its templates and the run was invalid.

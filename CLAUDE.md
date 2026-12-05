@@ -8,7 +8,7 @@ run the harness's cycle on this repo. How to maintain it, in full: [`MAINTAINING
 
 - `plugin/goharness/` — the source of everything that gets installed: the router (`SKILL.md`),
   `skills/`, `agents/`, `workflows/tasks-fanout.js`, `checks/`.
-- `bench/` — the test bench: a frozen fixture, `run_evals.py`, and results compared against the
+- `bench/` — the test bench: two frozen fixtures (`finanzas`, and `socios` with history), `run_evals.py`, and results compared against the
   0.5.2 baseline.
 - `LESSONS.md` — what went wrong using the harness, and the backlog (its status index).
 - `docs/YYYY-MM-DD-<name>/` — plans of the harness's own cycles of change. Old ones aren't reopened.

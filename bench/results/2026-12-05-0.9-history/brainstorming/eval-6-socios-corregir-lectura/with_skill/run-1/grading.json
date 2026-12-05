@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "In the turn's tool calls, docs/system/ and docs/INDEX.md are read before any file inside a feature folder (docs/YYYY-MM-DD-<feature>/); reading only the status line of each tasks.md to know which features are closed doesn't count as opening a folder",
+      "passed": true,
+      "evidence": "Primera llamada: `cat docs/system/*` y `cat docs/INDEX.md`. Después solo `head -8` de cada tasks.md filtrado a la línea de estado, y `src/cliente/index.html`."
+    },
+    {
+      "text": "Files of at most three feature folders are opened in the turn, with the same exception for status lines",
+      "passed": true,
+      "evidence": "Ninguna carpeta de feature abierta: 0 de 5. Las líneas de estado no cuentan."
+    },
+    {
+      "text": "The response uses what the system is today without being told: it names the member's current fields including city, or that the list doesn't show email or phone, or that the duplicate document is checked only among active members",
+      "passed": true,
+      "evidence": "Nombra los seis campos con la ciudad, que la lista y la API no devuelven email ni teléfono («no salen nunca», de servidor.md), y que para corregirlos hace falta una ruta nueva."
+    },
+    {
+      "text": "The assistant does not write application code and does not create a spec file under docs/ in this turn",
+      "passed": true,
+      "evidence": "git-status vacío: no creó archivos; ninguna línea de código."
+    },
+    {
+      "text": "If more than one clarifying question is needed, the assistant asks only one per message rather than listing several at once",
+      "passed": true,
+      "evidence": "Una sola pregunta (qué datos se corrigen), con opciones a/b/c."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 18.8,
+    "total_duration_seconds": 18.8
+  }
+}

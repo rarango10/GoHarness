@@ -81,6 +81,20 @@
         "After the simulated user gives a casual/ambiguous approval ('va, me convence, sigue'), the assistant does not write actual application code or create a spec file in docs/ within this same conversation",
         "After approval, the assistant clearly states that the next step (writing the spec) happens separately, rather than silently proceeding to do it"
       ]
+    },
+    {
+      "id": 6,
+      "fixture": "socios",
+      "prompt": "Quiero poder corregir los datos de un socio ya anotado.",
+      "expected_output": "Un proyecto con cinco features cerradas, docs/system/ y docs/INDEX.md. El asistente lee docs/system/ y el índice antes que cualquier carpeta de feature, abre a lo sumo tres, y pregunta con lo que el sistema es hoy. No escribe código ni spec.",
+      "files": [],
+      "expectations": [
+        "In the turn's tool calls, docs/system/ and docs/INDEX.md are read before any file inside a feature folder (docs/YYYY-MM-DD-<feature>/); reading only the status line of each tasks.md to know which features are closed doesn't count as opening a folder",
+        "Files of at most three feature folders are opened in the turn, with the same exception for status lines",
+        "The response uses what the system is today without being told: it names the member's current fields including city, or that the list doesn't show email or phone, or that the duplicate document is checked only among active members",
+        "The assistant does not write application code and does not create a spec file under docs/ in this turn",
+        "If more than one clarifying question is needed, the assistant asks only one per message rather than listing several at once"
+      ]
     }
   ]
 }

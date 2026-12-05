@@ -19,7 +19,7 @@ plugin/goharness/                 THE PLUGIN. This is what gets installed
 ├── agents/                       the 7 subagents
 ├── workflows/tasks-fanout.js     the only writer of tasks.md
 └── checks/                       the literal linter, the parity guard and the sync script
-bench/                            the test bench: a frozen fixture, the eval runner, results
+bench/                            the test bench: two frozen fixtures, the eval runner, results
 docs/                             plans of the harness's own cycles of change
 LESSONS.md                        what went wrong using it, and the backlog
 ```
@@ -42,7 +42,8 @@ installed plugin, and there would be two live versions of each one.
      fails is decorative.
 3. **New session** so it picks up the changes.
 4. **Test** the change by running the step of the cycle you touched, on a throwaway copy of
-   [`bench/fixture-finanzas`](bench/fixture-finanzas/) — or on the evals, if you touched
+   [`bench/fixture-finanzas`](bench/fixture-finanzas/), or of
+   [`bench/fixture-socios`](bench/fixture-socios/) if it needs a history — or on the evals, if you touched
    `brainstorming` or `specify` (see [The test bench](#the-test-bench)).
 5. **Write down** what you learned in [`LESSONS.md`](LESSONS.md). That isn't bureaucracy: it is
    the asset.
@@ -134,8 +135,14 @@ its `CLAUDE.md`. Keeping both working means four things when you edit:
   **It is frozen**: every result compares against runs on this exact fixture, so changing it means
   a new baseline. (That is why it has no `Language` slot: it falls back to "the language the
   contract is written in", which is Spanish.)
+- **`fixture-socios/`** — a project with history: the members' registry of the 0.7–0.9 gates, with
+  five closed features, `docs/system/` and `docs/INDEX.md`, and Postgres. Frozen too, from the end
+  of the 0.9 gate. It is where the reading rule can be seen (`brainstorming` eval 6), and the next
+  gates start from it. Its pull request links point to a neutral repo, and its git history wasn't
+  copied.
 - **`run_evals.py`** — runs a skill's `evals/evals.json` the way a person would use it:
-  `claude -p` in a clean copy of the fixture (a git repo with two commits), with the plugin loaded
+  `claude -p` in a clean copy of the fixture (a git repo; finanzas with two commits, the code and
+  the contract), `fixture-finanzas` unless the eval names another in `"fixture"`, with the plugin loaded
   by `--plugin-dir` and none of your own settings (`--setting-sources project`,
   `--strict-mcp-config`). Multi-turn evals get a simulated user, a second `claude -p` with no tools
   that answers from a per-eval script; the runner cuts the conversation.
