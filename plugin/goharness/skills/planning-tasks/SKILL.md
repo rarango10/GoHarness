@@ -65,9 +65,13 @@ duration and the run's `logs`. It is the same data `/workflows` showed live: if 
 lost at launch, it arrives here anyway.
 
 **The name may come with a prefix.** If the harness is packaged as a plugin, the workflow is
-registered as `<plugin-name>:tasks-fanout` and the bare name doesn't resolve. Launch the bare one
-anyway: if it doesn't exist, the error lists the available names and you take the right one from
-there — it's explained below. Don't invent the prefix before having that list.
+registered as `<plugin-name>:tasks-fanout` and the bare name doesn't resolve. You already know that
+prefix: it is your own. Invoked as `<plugin>:planning-tasks` (say, `goharness:planning-tasks`),
+launch `<plugin>:tasks-fanout` with `"agentPrefix": "<plugin>:"` in `args`; invoked by the bare
+name, launch the bare one. A launch that
+fails on the name every time is a red the person sees on every plan, and learns to ignore. If it
+fails anyway, the error lists the available names and you take the right one from there — it's
+explained below.
 
 ### If something fails at launch
 
@@ -98,10 +102,10 @@ it in `agentPrefix`: the workflow's agents are namespaced the same way, and with
 discovers the prefix by making one agent fail on every run — a red in `/workflows` that teaches
 people to ignore reds.
 
-Don't hardcode the prefix or guess it: take it from the list. The plugin's name changes depending
-on how it's installed, and a local copy of the workflow coexists with the plugin's under different
-names —there is no shadowing for workflows—, so the list is the only reliable source for which one
-really exists.
+Don't hardcode a prefix or guess another one: take it from the list. The plugin's name changes
+depending on how it's installed, and a local copy of the workflow coexists with the plugin's under
+different names —there is no shadowing for workflows—, so once your own name failed, the list is the
+only reliable source for which one really exists.
 
 *The workflow isn't there in any form.* If no entry ends in `:tasks-fanout`, the registry doesn't
 have it. It's built when the session starts, so a workflow created or edited mid-session falls out
@@ -124,10 +128,12 @@ implements writes them — that isn't planning.)
 ## 4. Ask for the plan's approval
 
 With the run's result in hand, say in the chat what the plan is (how many tasks, what changed if
-it existed) and where it is, and then **the spec gaps the run reported** (`specGaps`), one per line.
-They aren't written into `tasks.md`: they are questions about the spec, and this is the moment the
-person can answer them, with the design just read. A stale one is dismissed here; a real one is an
-amendment, through `specify`.
+it existed) and where it is. **The spec gaps the run reported** (`specGaps`) aren't written into
+`tasks.md`: they are questions about the spec, and this is the moment the person can answer them,
+with the design just read. A stale one is dismissed here; a real one is an amendment, through
+`specify`. **They go in the text of the question itself, one per line** —or "no spec gaps" when there
+are none—: a question can arrive on screen without the chat before it, and a gap nobody saw is
+approved blind.
 
 Then ask with `AskUserQuestion`, its labels in the person's language:
 

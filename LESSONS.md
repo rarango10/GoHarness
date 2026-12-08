@@ -63,10 +63,10 @@ and for the same reason. The resolved L1–L57 are in the
 | [L80](#l80--a-commit-read-as-a-closed-feature-sends-to-harness-init-for-nothing--resolved) | A commit read as a closed feature sends to `harness-init` for nothing | `resolved` | 0.9 evals · 4 of 6 runs of `brainstorming`; "closed feature" now says folder and header, in the three skills that ask it; run again, evals 0 and 2 named it 0 times |
 | [L81](#l81--brainstorming-says-no-criterion-is-amended-without-having-read-them--watching) | `brainstorming` says no criterion is amended without having read them | `watching` | 0.9 gate · R4.2 of the first feature, not cited in `cliente.md`; `specify` caught it · 0.10 gate: named the criteria it would replace and left the ids to `specify`
 | [L82](#l82--e2e-triager-narrows-the-run-to-the-features-folder--watching) | `e2e-triager` narrows the run to the feature's folder | `watching` | 0.9 gate · 1 of 2 features; step 8 caught the shared-data clash it hid · 0.10 gate: 2 of 2 ran the whole suite
-| [L83](#l83--planning-tasks-launches-the-workflow-by-a-name-that-fails-every-time--open) | `planning-tasks` launches the workflow by a name that fails, every time | `open` | 0.10 gate · 2 of 2 launches, a red the person asked about; fixed in 0.10 |
+| [L83](#l83--planning-tasks-launches-the-workflow-by-a-name-that-fails-every-time--resolved) | `planning-tasks` launches the workflow by a name that fails, every time | `resolved` | 0.10.1 · the skill launches with its own prefix; a real run: first call `goharness:tasks-fanout`, no red |
 | [L84](#l84--approving-the-design-launches-the-plan-and-it-surprised-the-person--watching) | Approving the design launches the plan, and it surprised the person | `watching` | 0.10 gate · H2 as designed; the person chose to leave it as it is |
 | [L85](#l85--the-plans-approval-offers-one-task-at-a-time-but-not-the-run--open) | The plan's approval offers one task at a time, but not the run | `open` | 0.10 gate · eight typed yeses for eight tasks; asked by the person, for 0.11 |
-| [L86](#l86--the-plans-approval-is-asked-without-the-plan-or-its-spec-gaps-in-the-chat--open) | The plan's approval is asked without the plan or its spec gaps in the chat | `open` | 0.10 gate · 2 of 2; a gap reached the person only as an option's example; fixed in 0.10 |
+| [L86](#l86--the-plans-approval-is-asked-without-the-plan-or-its-spec-gaps-in-the-chat--resolved) | The plan's approval is asked without the plan or its spec gaps in the chat | `resolved` | 0.10.1 · the gaps go in the question's text; a real run: both gaps of the seeded plan in the question |
 
 ### Applied, not yet exercised by a real run
 
@@ -569,7 +569,7 @@ gaps at all. `planning-tasks` asks them at the plan's approval, and a real one b
 through `specify`. Checked on a seeded plan in step 6: two gaps in the approval question, `Pendientes`
 empty. **In the gate**, the feature's run reported one gap and `tasks.md` stayed without it — but the
 gap reached the person only as an example inside an option, which is
-[L86](#l86--the-plans-approval-is-asked-without-the-plan-or-its-spec-gaps-in-the-chat--open).
+[L86](#l86--the-plans-approval-is-asked-without-the-plan-or-its-spec-gaps-in-the-chat--resolved).
 
 ---
 
@@ -1291,7 +1291,7 @@ data repeated across specs would be each project's decision, not the harness's.
 
 ---
 
-## L83 · `planning-tasks` launches the workflow by a name that fails, every time · `open`
+## L83 · `planning-tasks` launches the workflow by a name that fails, every time · `resolved`
 
 **What happened.** In the 0.10 gate, both launches of `tasks-fanout` (the short change and the
 feature) first called the bare name, got `Workflow "tasks-fanout" not found. Available: …,
@@ -1305,6 +1305,10 @@ it for the agents inside the workflow; the launch kept it.
 **What should be done.** The skill already knows its prefix: it was invoked as
 `goharness:planning-tasks`. Launch `<that prefix>tasks-fanout` first, with `agentPrefix`; the bare
 name and the error's list stay as the fallback for a harness that isn't a plugin.
+
+**Applied** as written (0.10.1), and the paragraph of the fallback no longer says the error's list
+is the only reliable source. **Checked** on a copy of `socios` with the plan of step 6: the first and
+only call was `goharness:tasks-fanout` with `"agentPrefix": "goharness:"`, and no call failed.
 
 ---
 
@@ -1344,7 +1348,7 @@ whoever implements wants green; the independent verdict per task is the counterw
 
 ---
 
-## L86 · The plan's approval is asked without the plan or its spec gaps in the chat · `open`
+## L86 · The plan's approval is asked without the plan or its spec gaps in the chat · `resolved`
 
 **What happened.** `planning-tasks` says: with the run's result, say in the chat what the plan is
 and the spec gaps, one per line, and then ask. In the 0.10 gate, both times, the question came with no
@@ -1358,6 +1362,10 @@ If they aren't shown, nobody decides them: the approval is blind, and the gap is
 
 **What should be done.** The gaps go inside the question, where they can't be skipped: one per line
 in its text, or "no spec gaps" when there are none. The chat summary of the plan stays as it is.
+
+**Applied** as written (0.10.1). **Checked** on the same copy: the question opened with "Antes de
+aprobarlo, mirá estos 2 huecos del spec", each gap on its own line —a message left "por definir" in
+`design.md`, and a test strategy that doesn't name the client's notice—, and only then asked.
 
 ---
 
