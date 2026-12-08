@@ -156,9 +156,9 @@ something, it is fixed in 0.10.
 [L38]: https://github.com/rarango10/GoHarness-es/blob/main/lecciones.md#l38--preguntá-y-esperá-el-sí-se-tradujo-a-una-pregunta-estructurada-inválida--resuelto-lote-8
 [L58]: ../../LESSONS.md#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--resolved
 [L59]: ../../LESSONS.md#l59--one-question-at-a-time-announced-four-asked--watching
-[L60]: ../../LESSONS.md#l60--the-task-writer-carries-over-spec-gaps-already-resolved--open
-[L70]: ../../LESSONS.md#l70--the-plan-creates-guard-tasks--open
-[L72]: ../../LESSONS.md#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open
+[L60]: ../../LESSONS.md#l60--the-task-writer-carries-over-spec-gaps-already-resolved--resolved
+[L70]: ../../LESSONS.md#l70--the-plan-creates-guard-tasks--resolved
+[L72]: ../../LESSONS.md#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--resolved
 [L80]: ../../LESSONS.md#l80--a-commit-read-as-a-closed-feature-sends-to-harness-init-for-nothing--resolved
 [L81]: ../../LESSONS.md#l81--brainstorming-says-no-criterion-is-amended-without-having-read-them--watching
 [L82]: ../../LESSONS.md#l82--e2e-triager-narrows-the-run-to-the-features-folder--watching

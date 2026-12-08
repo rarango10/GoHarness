@@ -39,8 +39,8 @@ and for the same reason. The resolved L1–L57 are in the
 | [L50](#l50--a-requested-domain-skill-wasnt-invoked-the-contract-pointed-to-its-copy--open) | A requested domain skill wasn't invoked: the contract pointed to its copy | `open` | outside the harness for now: the generic part is in L49 |
 | [L53](#l53--dependency-security-has-no-step-it-was-seen-by-accident--partially-resolved) | Dependency security has no step: it was seen by accident | **`partially resolved`** | batch 14 · `close-feature` + a slot in the template. The baseline looks at the manifest, not the transitive tree |
 | [L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--resolved) | An approval that carries a verb to start starts the next step | `resolved` | 0.8 · "After Approval" names the verb; eval 3: 1 of 4 before, 3 of 3 after |
-| [L59](#l59--one-question-at-a-time-announced-four-asked--watching) | "One question at a time", announced; four asked | `watching` | 1 of 1 in the baseline; four passes since: the phase 3 evals and both features of each phase 6 run |
-| [L60](#l60--the-task-writer-carries-over-spec-gaps-already-resolved--open) | The task writer carries over spec gaps already resolved | `open` | seen in the phase 2 workflow test, and a close case in the 0.7 gate: four stale `[decidir ya]` left in a closed feature |
+| [L59](#l59--one-question-at-a-time-announced-four-asked--watching) | "One question at a time", announced; four asked | `watching` | 1 of 1 in the baseline; five passes since: the phase 3 evals, both features of each phase 6 run, and the 0.10 gate, with buttons
+| [L60](#l60--the-task-writer-carries-over-spec-gaps-already-resolved--resolved) | The task writer carries over spec gaps already resolved | `resolved` | 0.10 · the writer no longer receives spec gaps; they are asked at the plan's approval (H8) · gate: none reached `tasks.md`, but see L86
 | [L61](#l61--the-compound-criterion-detector-only-knows-spanish--resolved) | The compound-criterion detector only knows Spanish | `resolved` | 0.6.1 · one rule per language; on the real English specs, 4 false alarms → 0 |
 | [L62](#l62--an-eval-script-shorter-than-the-conversation-leaves-expectations-unevaluated--resolved) | An eval script shorter than the conversation leaves expectations unevaluated | `resolved` | 0.6.1 · one approval turn past the limit; checked with a fake `claude` · confirmed by a real eval in 0.8, which used the extra turn |
 | [L63](#l63--the-contract-marks-are-still-in-spanish--resolved) | The contract marks are still in Spanish | `resolved` | 0.6.1 · `slot:` / `rule:` and three slot ids in English; old contracts read in both forms, not migrated |
@@ -50,9 +50,9 @@ and for the same reason. The resolved L1–L57 are in the
 | [L67](#l67--harness-init-installs-a-dependency-nobody-was-asked-about--resolved) | `harness-init` installs a dependency nobody was asked about | `resolved` | phase 6 fixes · confirmed: six dependencies installed, six in the Stack |
 | [L68](#l68--the-workflow-discovers-the-agent-prefix-by-failing-every-run--resolved) | The workflow discovers the agent prefix by failing, every run | `resolved` | phase 6 fixes · confirmed: the run got the prefix, no agent failed |
 | [L69](#l69--a-feature-that-needs-to-change-the-contract-has-no-route--resolved) | A feature that needs to change the contract has no route | `resolved` | 0.6.1 · a ninth class. Exercised by the 0.7 gate: the first database arrived at step 1 and the contract was fixed before the design. Detecting it later, or in a new session, wasn't |
-| [L70](#l70--the-plan-creates-guard-tasks--open) | The plan creates guard tasks | `open` | 4 of 5 features; in the 0.7 gate, 3 of 25 tasks, and one of them found a weak test · merge them, or accept it |
+| [L70](#l70--the-plan-creates-guard-tasks--resolved) | The plan creates guard tasks | `resolved` | 0.10 · the draft makes none and the reviewers merge one (H7); a real run merged T7 into T4 · gate: 0 of 9 tasks; a criterion already met went inside its task, red by sabotage
 | [L71](#l71--the-person-is-offered-the-look-after-saying-close--resolved) | The person is offered the look after saying "close" | `resolved` | phase 6 fixes · `verify-e2e` offers the look; checked on the next navigable feature |
-| [L72](#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--open) | Approvals are asked in prose; AI-DLC asks them as a choice | `open` | seen trying AI-DLC 2.10.0; 0.9 gate: the person asked for a button that starts the next step · without hooks; the bench runner is adapted first |
+| [L72](#l72--approvals-between-steps-are-asked-in-prose-ai-dlc-asks-them-as-a-choice--resolved) | Approvals are asked in prose; AI-DLC asks them as a choice | `resolved` | 0.10 · every gate of `brainstorming`, `specify` and `planning-tasks` is a choice (H2, H3) · gate: all of them as buttons, *Request changes* and *Other* read first, *Approve and continue* chained four steps
 | [L73](#l73--a-suspicion-written-in-step-7-has-no-recipient--resolved) | A suspicion written in step 7 has no recipient | `resolved` | 0.7 gate · step 8 caught it, in the same session that suspected it; `verify-e2e` writes it and `close-feature` reads `[step 8]` · the 0.8 gate left no `[step 8]` line: still not seen |
 | [L74](#l74--the-services-question-of-step-0-doesnt-always-propose-an-answer--watching) | The services question of step 0 doesn't always propose an answer | `watching` | 0.7 gate · 2 of 3 on an empty folder; nothing failed |
 | [L75](#l75--dod-checker-counts-as-missing-a-commit-the-cycle-makes-later--resolved) | `dod-checker` counts as missing a commit the cycle makes later | `resolved` | 0.7 gate · noted in most of 55 verdicts, decided one; `dod-checker` says it verifies the working tree · seen in the 0.8 gate: none of 9 logs mentions it |
@@ -61,8 +61,12 @@ and for the same reason. The resolved L1–L57 are in the
 | [L78](#l78--the-warning-of-brainstorming-names-the-wrong-missing-step--resolved) | The warning of `brainstorming` names the wrong missing step | `resolved` | 0.8.1 · what is missing is read from the feature's header; three planted cases right, evals 30/30 |
 | [L79](#l79--dod-checker-notes-the-same-dependencies-in-every-verdict--watching) | `dod-checker` notes the same dependencies in every verdict | `watching` | 0.8 gate · earlier features' dependencies, justified, in all nine tasks · the mechanism of L75 with another cause |
 | [L80](#l80--a-commit-read-as-a-closed-feature-sends-to-harness-init-for-nothing--resolved) | A commit read as a closed feature sends to `harness-init` for nothing | `resolved` | 0.9 evals · 4 of 6 runs of `brainstorming`; "closed feature" now says folder and header, in the three skills that ask it; run again, evals 0 and 2 named it 0 times |
-| [L81](#l81--brainstorming-says-no-criterion-is-amended-without-having-read-them--watching) | `brainstorming` says no criterion is amended without having read them | `watching` | 0.9 gate · R4.2 of the first feature, not cited in `cliente.md`; `specify` caught it |
-| [L82](#l82--e2e-triager-narrows-the-run-to-the-features-folder--watching) | `e2e-triager` narrows the run to the feature's folder | `watching` | 0.9 gate · 1 of 2 features; step 8 caught the shared-data clash it hid |
+| [L81](#l81--brainstorming-says-no-criterion-is-amended-without-having-read-them--watching) | `brainstorming` says no criterion is amended without having read them | `watching` | 0.9 gate · R4.2 of the first feature, not cited in `cliente.md`; `specify` caught it · 0.10 gate: named the criteria it would replace and left the ids to `specify`
+| [L82](#l82--e2e-triager-narrows-the-run-to-the-features-folder--watching) | `e2e-triager` narrows the run to the feature's folder | `watching` | 0.9 gate · 1 of 2 features; step 8 caught the shared-data clash it hid · 0.10 gate: 2 of 2 ran the whole suite
+| [L83](#l83--planning-tasks-launches-the-workflow-by-a-name-that-fails-every-time--open) | `planning-tasks` launches the workflow by a name that fails, every time | `open` | 0.10 gate · 2 of 2 launches, a red the person asked about; fixed in 0.10 |
+| [L84](#l84--approving-the-design-launches-the-plan-and-it-surprised-the-person--watching) | Approving the design launches the plan, and it surprised the person | `watching` | 0.10 gate · H2 as designed; the person chose to leave it as it is |
+| [L85](#l85--the-plans-approval-offers-one-task-at-a-time-but-not-the-run--open) | The plan's approval offers one task at a time, but not the run | `open` | 0.10 gate · eight typed yeses for eight tasks; asked by the person, for 0.11 |
+| [L86](#l86--the-plans-approval-is-asked-without-the-plan-or-its-spec-gaps-in-the-chat--open) | The plan's approval is asked without the plan or its spec gaps in the chat | `open` | 0.10 gate · 2 of 2; a gap reached the person only as an option's example; fixed in 0.10 |
 
 ### Applied, not yet exercised by a real run
 
@@ -359,7 +363,7 @@ the strong proof isn't adopted:
   to watch the test fail. Nothing suggests a task skipped it.
 - **Some tasks have no red to commit.** T7 of `busqueda-de-socios` tested behaviour T5 had already
   built: its tests passed on the first run, and it broke the code on purpose to see them catch it, and
-  said so. Tasks that pass on their first run with no production code aren't rare either ([L70](#l70--the-plan-creates-guard-tasks--open): 3 of 25 in the 0.7 gate). Two commits per task
+  said so. Tasks that pass on their first run with no production code aren't rare either ([L70](#l70--the-plan-creates-guard-tasks--resolved): 3 of 25 in the 0.7 gate). Two commits per task
   would make those invent a red commit or carry an exception.
 - **The forge helps less than expected.** Merged without squash, the red commits reach `main`'s
   history anyway; the CI only looks at the tip, but the history keeps red steps.
@@ -535,9 +539,12 @@ asked them one at a time.
 
 *Evidence: [baseline](bench/results/2026-09-29-baseline-0.5.2/README.md).*
 
+**And in the 0.10 gate**, with buttons: `brainstorming` asked the four open decisions of the
+birth-date feature one question at a time, each a choice.
+
 ---
 
-## L60 · The task writer carries over spec gaps already resolved · `open`
+## L60 · The task writer carries over spec gaps already resolved · `resolved`
 
 **What happened.** In the real test of `tasks-fanout` during phase 2 of the move (2026-09-30), on a
 copy of the fixture, `task-writer` wrote into the plan `specGaps` that came from earlier rounds and
@@ -556,6 +563,13 @@ first reading, before the new tasks existed, and the new plan and the design had
 them. `task-writer` merges `Follow-ups` and nobody may delete a line there, so the session added a
 fifth, `[paso 8]`, saying the four were resolved, and the feature closed with all five. So here the
 gap goes stale inside one round: keeping only this round's gaps wouldn't be enough.
+
+**Resolved in 0.10** (H8), by another path than the two above: the writer no longer receives the spec
+gaps at all. `planning-tasks` asks them at the plan's approval, and a real one becomes an amendment
+through `specify`. Checked on a seeded plan in step 6: two gaps in the approval question, `Pendientes`
+empty. **In the gate**, the feature's run reported one gap and `tasks.md` stayed without it — but the
+gap reached the person only as an example inside an option, which is
+[L86](#l86--the-plans-approval-is-asked-without-the-plan-or-its-spec-gaps-in-the-chat--open).
 
 ---
 
@@ -859,7 +873,7 @@ run. No feature was finished there.
 
 ---
 
-## L70 · The plan creates guard tasks · `open`
+## L70 · The plan creates guard tasks · `resolved`
 
 **What happened.** In both features, two tasks passed on their first run with no code change (T5 and
 T8 in the first, T3 and T4 in the second), and their goals said so in advance: they pin a criterion
@@ -882,6 +896,13 @@ The evidence cuts both ways. T10 and T11 were green because T9 had already writt
 its `Registro` said so. But in T11, breaking the code on purpose showed that the plan's first test
 still passed against a use case that did try to save, and a stronger one was added (a spy
 repository). Merging guard tasks must not lose that check.
+
+**Resolved in 0.10** (H7): the draft doesn't create guard tasks, and a reviewer that finds one
+proposes merging it into the task that completes its criteria, its test going along; whether that
+test is weak stays `dod-checker`'s, by sabotage. Checked on a seeded plan in step 6: T7 merged into T4,
+ids issued up to T8, T7 not reused. **In the gate**, 8 tasks, none a guard: the criterion already met
+before its task (R5.1, the search ignores the birth date) went inside T4, and its red was obtained by
+breaking `busqueda.ts` on purpose, as the merged task's check asks. The merge itself wasn't needed.
 
 ---
 
@@ -919,7 +940,7 @@ look already given in the session counts — as both Spanish closings already di
 
 ---
 
-## L72 · Approvals between steps are asked in prose; AI-DLC asks them as a choice · `open`
+## L72 · Approvals between steps are asked in prose; AI-DLC asks them as a choice · `resolved`
 
 **What happened.** Trying AWS's AI-DLC (2.10.0) on a small app (2026-10-03), the maintainer saw each
 stage end with a structured question (`AskUserQuestion`): "Build and Test complete. How would you
@@ -955,6 +976,13 @@ step and, chosen, starts it
 ([L58](#l58--an-approval-that-carries-a-verb-to-start-starts-the-next-step--resolved)). The yes of
 `planning-tasks` could become a choice too, with a second option ("Not yet"), which removes the
 reason of [L38].
+
+**Resolved in 0.10** (H2, H3): every gate of `brainstorming`, each phase of `specify` and both yeses of
+`planning-tasks` are a choice of three —*Approve and continue with <next>*, *Approve, I'll continue
+later*, *Request changes*—, and *Other* is read first. The bench clicks as a host (0.10 step 1).
+**In the gate**: *Approve and continue* chained brainstorming → requirements → design → plan → T1;
+*Request changes* on the design, with a typed condition (also reject ages over 140), was applied and
+asked again. `verify-e2e`, outside H3, asked its plan gate with buttons too: harmless, and not a rule.
 
 ---
 
@@ -1235,6 +1263,10 @@ touching it amends something, and `brainstorming` stated it as a fact instead of
 leaves amendments to `specify` instead of denying them, or the area template asks for the criterion
 in interface facts too, not only in invariants.
 
+**In the 0.10 gate** it went the way of the first candidate, unasked: `brainstorming` named the
+criteria the birth date would replace (the row of `ciudad`, the CSV's columns) and left the exact ids
+to `specify`, which cited them.
+
 ---
 
 ## L82 · `e2e-triager` narrows the run to the feature's folder · `watching`
@@ -1254,6 +1286,78 @@ plan's prose, and nothing checks it.
 **What should be done.** Nothing yet: the instruction already says the right thing, and step 8 caught
 it. If it repeats, the triager's step says "the whole suite, not the feature's folder". A check for
 data repeated across specs would be each project's decision, not the harness's.
+
+**In the 0.10 gate**, 2 of 2 ran the whole suite: 14 tests for the short change, 17 for the feature.
+
+---
+
+## L83 · `planning-tasks` launches the workflow by a name that fails, every time · `open`
+
+**What happened.** In the 0.10 gate, both launches of `tasks-fanout` (the short change and the
+feature) first called the bare name, got `Workflow "tasks-fanout" not found. Available: …,
+goharness:tasks-fanout` in red, and relaunched with the prefix. The skill says to do exactly that:
+launch the bare one and read the prefix from the error. The person saw the red and asked about it.
+
+**Why it matters.** It is [L68](#l68--the-workflow-discovers-the-agent-prefix-by-failing-every-run--resolved)
+one level up: a red on every run, installed as a plugin, which teaches people to ignore reds. L68 fixed
+it for the agents inside the workflow; the launch kept it.
+
+**What should be done.** The skill already knows its prefix: it was invoked as
+`goharness:planning-tasks`. Launch `<that prefix>tasks-fanout` first, with `agentPrefix`; the bare
+name and the error's list stay as the fallback for a harness that isn't a plugin.
+
+---
+
+## L84 · Approving the design launches the plan, and it surprised the person · `watching`
+
+**What happened.** In the 0.10 gate the person picked *Aprobar y seguir con el plan* on the design,
+and `planning-tasks` launched `tasks-fanout` with no further question. That is H2 as designed: the
+option's description named the workflow and its agents, and picking it is the yes to launch. But the
+person didn't expect the launch, and raised it: the label says "continue with the plan", not "launch
+about ten agents now".
+
+**Why it matters.** With buttons, the label is what gets read for sure; the description, sometimes.
+
+**What should be done.** Nothing: the person chose to leave it as it is, now that it's known. If it
+surprises someone again, two candidates: a label that says the cost ("Approve and launch the plan,
+~10 agents"), or `planning-tasks` asking its launch question always.
+
+---
+
+## L85 · The plan's approval offers one task at a time, but not the run · `open`
+
+**What happened.** In the 0.10 gate the birth-date feature had 8 tasks, and the person typed "Sí,
+sigue con T<n>" eight times. `implement-task` has had `--modo corrido` for long, but only the literal
+phrase turns it on, and nothing offers it. The person asked for it as an option.
+
+**Why it matters.** The rule against inferring the run protects an explicit intent, not a phrase: a
+picked option is as explicit as the phrase, and can be found.
+
+**What should be done** (validated with the person, for 0.11). A fourth option in `planning-tasks`'
+approval, *Approve and do them all in a row*: picking it starts `implement-task` with
+`--modo corrido`. What `--modo corrido` never waives stays: each task verified by `dod-checker`, a stop
+on any verdict other than `meets`, the yes for a second round, and a stop for a change to the spec or
+the design. After the last task it stops and names step 7. Touches `planning-tasks`, `implement-task`
+and rule 3 in the router and both templates ("or picked at the plan's approval"). The risk is
+[L29](#l29--the-evidence-that-there-was-tdd-is-self-reported-prose--accepted-limit)'s: in a run,
+whoever implements wants green; the independent verdict per task is the counterweight.
+
+---
+
+## L86 · The plan's approval is asked without the plan or its spec gaps in the chat · `open`
+
+**What happened.** `planning-tasks` says: with the run's result, say in the chat what the plan is
+and the spec gaps, one per line, and then ask. In the 0.10 gate, both times, the question came with no
+text before it. The feature's run reported one gap (R1.6, whose persistence is tested in T3 but
+covered by T4); it reached the person only as the example inside *Request changes* ("for example,
+move R1.6 to T3"), and the plan was approved without it being read. It turned out harmless: T4 relied
+on T3's test and said so.
+
+**Why it matters.** H8 moved the spec gaps out of `tasks.md` so a person decides them at the approval.
+If they aren't shown, nobody decides them: the approval is blind, and the gap is lost twice.
+
+**What should be done.** The gaps go inside the question, where they can't be skipped: one per line
+in its text, or "no spec gaps" when there are none. The chat summary of the plan stays as it is.
 
 ---
 
