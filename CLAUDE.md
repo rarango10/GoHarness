@@ -38,7 +38,8 @@ too — they cost quota, so only the skills you touched, one run per eval.
 - **Fewer rules, not more.** A lesson becomes a rule only if, without it, something that matters
   fails.
 - **Nothing is deleted from `LESSONS.md`**; a false lesson is marked `discarded`.
-- **This repo is public.** No personal data in a commit: bench results go through `bench/scrub.py`
-  (the runner does it), and anything else is checked before pushing.
+- **This repo is public.** No personal or corporate data in a commit —an employer's hosts, URLs,
+  internal names or data included—: bench results go through `bench/scrub.py` (the runner does it),
+  and anything else is checked before pushing.
 - **Publishing:** push `main` before the tag, and confirm with a real install — see
   `MAINTAINING.md`.
