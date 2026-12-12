@@ -102,10 +102,10 @@ is exactly what made taking the harness to another repo manual work.
 <!-- rule: task-is-the-unit -->
 3. **The unit of step 5 is the task, not the phase.** Eleven tasks are eleven cycles, each closed
    by a `dod-checker` verdict and its approval. The gate between tasks is waived only with
-   `implement-task`'s vocabulary (`--modo corrido`), never by inference; each task's verification
-   and the stop on a lesser verdict are never waived. And the second round of the same task —when a
-   verdict came out lower than `meets`— also waits for the yes, always: it is not "the next task",
-   so `--modo corrido` does not reach it.
+   `implement-task`'s vocabulary (`--modo corrido`) or by picking the run at the plan's approval,
+   never by inference; each task's verification and the stop on a lesser verdict are never waived.
+   And the second round of the same task —when a verdict came out lower than `meets`— also waits for
+   the yes, always: it is not "the next task", so `--modo corrido` does not reach it.
 
 <!-- rule: done-means-verified -->
 <!-- rule: verdict-on-a-state -->

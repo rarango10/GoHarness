@@ -126,11 +126,11 @@ sigue con el paso siguiente; en el resto, el skill solo lo nombra.
   terminado de verdad.
 <!-- rule: task-is-the-unit -->
 - **La unidad del paso 5 es la tarea, no la fase.** Once tareas son once ciclos. La compuerta entre
-  tareas se renuncia solo con el vocabulario de `implement-task` (`--modo corrido`), nunca por
-  inferencia; que cada tarea se verifique y que un veredicto menor corte la corrida no se renuncian
-  en ningún modo. Y la segunda ronda de una misma tarea —cuando un veredicto salió menor que
-  `cumple`— también espera el sí, siempre, en cualquier modo: no es «la tarea siguiente», así que
-  `--modo corrido` no la alcanza.
+  tareas se renuncia solo con el vocabulario de `implement-task` (`--modo corrido`) o eligiendo la
+  corrida al aprobar el plan, nunca por inferencia; que cada tarea se verifique y que un veredicto
+  menor corte la corrida no se renuncian en ningún modo. Y la segunda ronda de una misma tarea
+  —cuando un veredicto salió menor que `cumple`— también espera el sí, siempre, en cualquier modo:
+  no es «la tarea siguiente», así que `--modo corrido` no la alcanza.
 <!-- rule: one-commit-per-task -->
 - **Un commit por tarea, con su id en el mensaje.**
 <!-- rule: verdict-on-a-state -->

@@ -124,11 +124,11 @@ continues with the next step; anywhere else the skill only names it.
   **DoD**. The `Status` column is the durable record of what is truly finished.
 <!-- rule: task-is-the-unit -->
 - **The unit of step 5 is the task, not the phase.** Eleven tasks are eleven cycles. The gate
-  between tasks is waived only with `implement-task`'s vocabulary (`--modo corrido`), never by
-  inference; each task's verification and the stop on a lesser verdict are never waived, in any
-  mode. And the second round of the same task —when a verdict came out lower than `meets`— also
-  waits for the yes, always, in any mode: it is not "the next task", so `--modo corrido` does not
-  reach it.
+  between tasks is waived only with `implement-task`'s vocabulary (`--modo corrido`) or by picking
+  the run at the plan's approval, never by inference; each task's verification and the stop on a
+  lesser verdict are never waived, in any mode. And the second round of the same task —when a
+  verdict came out lower than `meets`— also waits for the yes, always, in any mode: it is not "the
+  next task", so `--modo corrido` does not reach it.
 <!-- rule: one-commit-per-task -->
 - **One commit per task, with its id in the message.**
 <!-- rule: verdict-on-a-state -->
