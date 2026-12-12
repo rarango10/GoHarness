@@ -138,16 +138,20 @@ approved blind.
 Then ask with `AskUserQuestion`, its labels in the person's language:
 
 - **Approve and continue with T1** — its description names `implement-task` and the task's title.
+- **Approve and do them all in a row**, only when the plan has more than one task — its description
+  says that `implement-task` will do them one after another with `--modo corrido`, without a yes in
+  between, each still verified by `dod-checker`, and that the run stops on any verdict other than
+  `meets`.
 - **Approve, I'll continue later.**
 - **Request changes** — to the spec (a gap that is real: name `specify`) or to the plan (relaunch
   the workflow with the request in `args`: `{"specDir": "…", "request": "<what the person asked>"}`).
 
-What comes in *Other* is read first: a yes with a condition isn't a yes to this plan. With either
-approval, **write `> Status: approved (YYYY-MM-DD)` in the header of `tasks.md`** (in Spanish,
+What comes in *Other* is read first: a yes with a condition isn't a yes to this plan. With any of
+the approvals, **write `> Status: approved (YYYY-MM-DD)` in the header of `tasks.md`** (in Spanish,
 `> Estado: aprobado (AAAA-MM-DD)`) —that line and nothing else of the file— **and commit it right
 there**: whoever receives the yes records it, and the chat gets lost. Then start `implement-task`
-with T1 if that was the pick; otherwise name it and stop. If the tool isn't available, ask the same
-in prose.
+with T1 if that was the pick, or with `--modo corrido` in its invocation if the run was; otherwise
+name it and stop. If the tool isn't available, ask the same in prose.
 
 If the workflow kept the header as it was because the plan didn't change, it is already approved:
 say so, and don't ask again.

@@ -21,7 +21,8 @@ By default there is **one gate per task**: when finishing each one you stop and 
 before starting the next.
 
 That gate can be waived, and **only in one way**: the invocation literally brings
-`--modo corrido`. Nothing else turns it on.
+`--modo corrido` — typed by the person, or passed by `planning-tasks` when the person picked the run
+at the plan's approval. Nothing else turns it on.
 
 **Don't infer it.** "Let's implement T3, T4 and T5" **is a list, not a waiver** — it says which
 tasks have to be done, not that the yes between them can be skipped. Hurry doesn't turn it on
@@ -255,10 +256,10 @@ Don't start the path you named in the same message: it is another step, with its
 
 ## When all tasks are `done`
 
-Say so and stop. What follows is **step 7**, the end-to-end verification of the `verify-e2e`
-skill: `dod-checker` answered eleven times "does this task meet its criteria?", and none of those
-answers says whether the whole feature walks. They are different verifications and neither replaces
-the other.
+Say so and stop, in any mode. What follows is **step 7**, the end-to-end verification of the
+`verify-e2e` skill: `dod-checker` answered eleven times "does this task meet its criteria?", and none
+of those answers says whether the whole feature walks. They are different verifications and neither
+replaces the other.
 
 Don't start it yourself: name it. **Read the `## Surface` section of `design.md`** (`## Superficie`
 in a Spanish project): if it declares not navigable, there is no step 7 to run for this feature, and
