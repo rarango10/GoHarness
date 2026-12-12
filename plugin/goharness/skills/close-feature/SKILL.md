@@ -198,17 +198,25 @@ stop until it comes back. In a project with no closed feature before this one, c
 
 ## The dependencies
 
-If `CLAUDE.md` declares a dependency auditor, run it on the final state. **It is informative, and it
-blocks only what this feature brought.** To tell them apart, look at the manifest's diff since before
-the feature's first commit (`git log --oneline -- <manifest>` and `git diff`, read only):
+If `CLAUDE.md` declares a dependency auditor, run it twice: on the final state, and on the state
+before the feature's first commit (with a forge, where its branch left `main`). **It is informative,
+and it blocks only what this feature brought.** For the earlier state, extract that commit into a
+throwaway folder (`git archive <commit> | tar -x -C <tmp>`), run the same command there, and delete
+the folder. Then compare the two lists by package and advisory:
 
-- **A vulnerability in a package the feature added or bumped** is the feature's. It is a red: the
-  task that brought that package moves down to `in progress`, with the routing of "What to do with a
-  red".
-- **An inherited vulnerability** —the package was already there, with that version, before the
-  feature— is reported and doesn't block. If it isn't in the backlog, it goes in as a new entry in
-  the next step. Its fix is almost always a version jump of the toolchain, and that is a feature of
-  its own: done here, it would invalidate every verdict of this one.
+- **A finding only in the final list** is the feature's, whether the package is a direct dependency
+  or comes through another one. It is a red: the task whose commit changed the manifest or the
+  lockfile so that it came in (`git log --oneline -- <manifest> <lockfile>`, read only) moves down to
+  `in progress`, with the routing of "What to do with a red".
+- **A finding in both lists** is inherited, and is reported and doesn't block. If it isn't in the
+  backlog, it goes in as a new entry in the next step. Its fix is almost always a version jump of
+  the toolchain, and that is a feature of its own: done here, it would invalidate every verdict of
+  this one.
+
+If the auditor can't run on the earlier state, say why in one line and tell them apart by the
+manifest's diff instead: a vulnerable package the feature added or bumped is its own, and the rest
+is treated as inherited; the report says that a finding that comes through another package can't be
+attributed this way.
 
 If the contract says "none" or doesn't have the slot, say so in one line and continue: the missing
 slot is a finding for `harness-init`, not a red of this feature.
