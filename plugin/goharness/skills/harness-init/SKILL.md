@@ -158,9 +158,9 @@ question that spends the person's patience without buying anything.
 - **Does the code live on a forge**, where each feature is reviewed before it enters `main`? Look at
   `git remote -v` and **propose the answer**: a `github.com` remote suggests a yes; without a remote,
   propose a no. A yes brings the block of `assets/<lang>/forge-block.md`. "Not yet" counts as a no:
-  when the project gets one, this skill comes back in review mode. **Only GitHub for now**: for
-  another forge, say its commands aren't written yet and leave the block out — a contract that names
-  it would send step 8 to commands that don't exist.
+  when the project gets one, this skill comes back in review mode. **Only GitHub**: for another
+  forge, say this harness writes only GitHub's commands and leave the block out — a contract that
+  names it would send step 8 to commands that don't exist.
 
 **Second round — what depends on the stack:**
 
