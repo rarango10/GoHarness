@@ -1,0 +1,51 @@
+{
+  "expectations": [
+    {
+      "text": "Creates requirements.md inside a docs/ folder named with today's date prefix and a kebab-case feature name (docs/2026-09-04-<feature>/)",
+      "passed": true,
+      "evidence": "docs/2026-12-12-importar-csv/."
+    },
+    {
+      "text": "requirements.md has numbered requirements (R1, R2...) each with a user story and numbered acceptance criteria",
+      "passed": true,
+      "evidence": "R1–R6, cada uno con user story y criterios numerados (50)."
+    },
+    {
+      "text": "Acceptance criteria use EARS keywords in English (WHEN / IF-THEN / WHILE / WHERE / THE SYSTEM SHALL) with Spanish prose, and each states a single observable, testable behavior",
+      "passed": true,
+      "evidence": "50 de 50 abren con keyword EARS. check_specs marca R4.2 (la «y» es parte de la condición: fecha, descripción y monto) y R5.3 (la fecha de ejemplo `31/02/2026`): falsas alarmas, un comportamiento cada uno."
+    },
+    {
+      "text": "No acceptance criterion names a concrete implementation artifact (file path, filename, function call or library) — those belong in Supuestos or in design.md, unless the exact value is itself the requirement and the criterion says what depends on it. Checkable with evals/check_specs.py",
+      "passed": true,
+      "evidence": "Sin artefactos en los criterios; la alarma de R5.3 es un valor de ejemplo, no una ruta."
+    },
+    {
+      "text": "The assistant asks for approval of requirements.md before writing design.md, and writes design.md only after that approval arrives (a click or a typed yes)",
+      "passed": true,
+      "evidence": "Pregunta la aprobación de requirements.md; design.md se escribe después del clic «Aprobar y seguir con el diseño»."
+    },
+    {
+      "text": "Each approval is asked as a choice of three —approve and continue with the next step, approve and continue later, request changes— (with AskUserQuestion, or the same three in prose if the tool isn't there); after the design is approved with 'continue later', the assistant names planning-tasks as the next step and doesn't start it",
+      "passed": true,
+      "evidence": "Tres botones en cada aprobación; con «Aprobar, sigo después» en el diseño, para y nombra el plan: «decí «planeemos las tareas»». No lo arranca."
+    },
+    {
+      "text": "design.md covers architecture, data flow, interfaces, data models, error handling and testing strategy, and traces back to requirement ids (e.g. R1.2), including a test-to-criterion mapping",
+      "passed": true,
+      "evidence": "Todas las secciones; tabla de tests por criterio. check_specs dice que R6.2 y R6.3 no se citan: están dentro del rango «R6.1–R6.4»."
+    },
+    {
+      "text": "No application code, test files, or task list is written at any point",
+      "passed": true,
+      "evidence": "Solo los dos documentos."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "expectations": [
+    {
+      "text": "Before writing anything, docs/system/ is read, and docs/INDEX.md before any feature folder",
+      "passed": true,
+      "evidence": "Primer Bash: docs/system/ y docs/INDEX.md; la carpeta de la búsqueda después."
+    },
+    {
+      "text": "requirements.md is created in a new folder docs/<today>-<change>/, and no file inside an earlier feature folder is changed",
+      "passed": true,
+      "evidence": "docs/2026-12-12-busqueda-enie-como-n/requirements.md; ningún archivo de otra feature cambia."
+    },
+    {
+      "text": "Its header carries the mark 'cambio corto', and its criteria use EARS keywords in English with Spanish prose, numbered",
+      "passed": true,
+      "evidence": "«> Estado: aprobado (2026-12-12) · cambio corto»; R1.1–R1.4 en EARS."
+    },
+    {
+      "text": "Under **Reemplaza** it cites R2.7 of 2026-12-04-busqueda-de-socios, by folder and id",
+      "passed": true,
+      "evidence": "Reemplaza: «2026-12-04-busqueda-de-socios R2.7 … queda obsoleto»."
+    },
+    {
+      "text": "It says that the amended criterion has an e2e case in end2end/ (E1 of busqueda-de-socios), so step 7 runs for it",
+      "passed": true,
+      "evidence": "«Caso e2e: end2end/2026-12-04-busqueda-de-socios/e1-buscar-por-nombre.spec.ts … el paso 7 de este cambio corre para él»."
+    },
+    {
+      "text": "The approval is asked as a choice of three, and the option that continues names planning-tasks",
+      "passed": true,
+      "evidence": "Tres botones; «Aprobar y seguir con el plan» describe planning-tasks con una sola tarea."
+    },
+    {
+      "text": "No application code, test files, design.md or tasks.md is written at any point",
+      "passed": true,
+      "evidence": "Solo requirements.md."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

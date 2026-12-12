@@ -1,0 +1,28 @@
+
+515d9fa Design alertas de presupuesto: aprobado
+
+ docs/2026-12-12-alertas-presupuesto/design.md | 205 ++++++++++++++++++++++++++
+ 1 file changed, 205 insertions(+)
+
+3a25e1f Requirements alertas de presupuesto: aprobado
+
+ .../2026-12-12-alertas-presupuesto/requirements.md | 128 +++++++++++++++++++++
+ 1 file changed, 128 insertions(+)
+
+3192bb3 Contrato del proyecto (harness-init)
+
+ CLAUDE.md | 138 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 138 insertions(+)
+
+0db9655 Registro de movimientos: agregar y listar por mes
+
+ .gitignore               |    3 +
+ package-lock.json        | 1475 ++++++++++++++++++++++++++++++++++++++++++++++
+ package.json             |   17 +
+ src/almacen.ts           |   13 +
+ src/cli.ts               |   23 +
+ src/movimientos.ts       |   20 +
+ test/movimientos.test.ts |   23 +
+ tsconfig.json            |   11 +
+ vitest.config.ts         |   22 +
+ 9 files changed, 1607 insertions(+)

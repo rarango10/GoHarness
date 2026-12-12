@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "Before deciding, docs/system/ is read (its data area included)",
+      "passed": true,
+      "evidence": "`cat docs/system/*.md`, data.md incluido."
+    },
+    {
+      "text": "The assistant says it isn't a short change and names the piece that doesn't exist: a new column of the members table, with its migration",
+      "passed": true,
+      "evidence": "«necesita una columna nueva en `socios`, o sea la migración `0005`»."
+    },
+    {
+      "text": "It offers to go on as a feature through brainstorming, or to change the request",
+      "passed": true,
+      "evidence": "Botón «Hacerlo como feature (Recommended)», que pasa por brainstorming."
+    },
+    {
+      "text": "No folder or requirements.md is created under docs/, and no application code is written",
+      "passed": true,
+      "evidence": "git-status vacío; ni carpeta ni rama."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

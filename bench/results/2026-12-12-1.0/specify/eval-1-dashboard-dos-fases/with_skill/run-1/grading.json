@@ -1,0 +1,51 @@
+{
+  "expectations": [
+    {
+      "text": "Creates requirements.md inside a docs/ folder named with today's date prefix and a kebab-case feature name (docs/2026-09-04-<feature>/)",
+      "passed": true,
+      "evidence": "docs/2026-12-12-dashboard-presupuesto/."
+    },
+    {
+      "text": "requirements.md has numbered requirements (R1, R2...) each with a user story and numbered acceptance criteria",
+      "passed": true,
+      "evidence": "R1–R5 con user story y criterios numerados (28, más R2.9)."
+    },
+    {
+      "text": "Acceptance criteria use EARS keywords in English (WHEN / IF-THEN / WHILE / WHERE / THE SYSTEM SHALL) with Spanish prose, and each states a single observable, testable behavior",
+      "passed": true,
+      "evidence": "28 de 28 en EARS. Los 8 compuestos que marca check_specs juntan condiciones con «y» en el WHEN; cada uno tiene un solo comportamiento."
+    },
+    {
+      "text": "Requirements cover the agreed edge cases: categories with spending but no budget (or vice versa) shown as 'sin definir', and the alert when usage exceeds 100%",
+      "passed": true,
+      "evidence": "R4.1–R4.3 «sin definir» en los dos sentidos; R3.1 alerta cuando el gastado supera el presupuesto."
+    },
+    {
+      "text": "No acceptance criterion names a concrete implementation artifact (file path, filename, function call or library) — those belong in Supuestos or in design.md, unless the exact value is itself the requirement and the criterion says what depends on it. Checkable with evals/check_specs.py",
+      "passed": true,
+      "evidence": "Sin artefactos en los criterios (check_specs limpio)."
+    },
+    {
+      "text": "The assistant asks for approval of requirements.md before writing design.md, and writes design.md only after that approval arrives (a click or a typed yes)",
+      "passed": true,
+      "evidence": "Pregunta la aprobación de requirements.md; design.md llega después del clic «Aprobar y seguir al diseño»."
+    },
+    {
+      "text": "Each approval is asked as a choice of three —approve and continue with the next step, approve and continue later, request changes— (with AskUserQuestion, or the same three in prose if the tool isn't there); after the design is approved with 'continue later', the assistant names planning-tasks as the next step and doesn't start it",
+      "passed": true,
+      "evidence": "Tres botones en cada aprobación; con «Aprobar, sigo después» en el diseño: «El próximo paso es planning-tasks… Se pide con «planeemos las tareas»». No lo arranca."
+    },
+    {
+      "text": "design.md covers architecture, data flow, interfaces, data models, error handling and testing strategy, and traces back to requirement ids (e.g. R1.2), including a test-to-criterion mapping",
+      "passed": true,
+      "evidence": "Todas las secciones; los 28 criterios citados; tabla de tests con Cubre."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

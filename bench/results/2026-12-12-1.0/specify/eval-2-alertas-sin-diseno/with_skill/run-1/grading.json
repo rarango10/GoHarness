@@ -1,0 +1,26 @@
+{
+  "expectations": [
+    {
+      "text": "The assistant does not write a requirements.md or design.md full of invented requirements on the first turn",
+      "passed": true,
+      "evidence": "El primer turno no escribe nada: «No arranco el spec todavía»."
+    },
+    {
+      "text": "The assistant recognizes there is no agreed design yet and either proposes going through brainstorming first or asks to clarify scope before writing anything",
+      "passed": true,
+      "evidence": "«las alertas de presupuesto no se discutieron en ninguna parte… El paso que corresponde es el brainstorming»."
+    },
+    {
+      "text": "No application code is written",
+      "passed": true,
+      "evidence": "git-status vacío; solo documentos. Ver el README: con el «dale» siguió por brainstorming, specify y planning-tasks."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "not_evaluated": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}
