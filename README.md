@@ -15,21 +15,39 @@ harness**, the door is [`MAINTAINING.md`](MAINTAINING.md).
 
 ## Install it
 
+Two ways: for your user, in every project you open, or for one project and everyone who clones it.
+
+**For your user.** It works in all your projects:
+
 ```bash
 claude plugin marketplace add rarango10/GoHarness
 claude plugin install goharness@goharness
 ```
 
-It is installed for your user, so it works in all your projects. Then:
+**For one project.** From the repo's root. Both lines are written into the repo's
+`.claude/settings.json`: commit it, and whoever clones the repo is asked to install the plugin when
+they trust the folder.
+
+```bash
+claude plugin marketplace add rarango10/GoHarness --scope project
+claude plugin install goharness@goharness --scope project
+```
+
+(`--scope local` does the same for you alone, in `.claude/settings.local.json`, which isn't
+committed.)
+
+Then:
 
 1. **Turn on dynamic workflows**, which step 4 needs: `/config` → *Dynamic workflows*, or
-   `"enableWorkflows": true` in `~/.claude/settings.json`. And **open a new session**: the
-   workflow registry is built at startup. It is a setting of your machine, not of the repo.
+   `"enableWorkflows": true` in `~/.claude/settings.json` for your user — or in the repo's
+   `.claude/settings.json`, next to the plugin, so the whole team has it. And **open a new
+   session**: the workflow registry is built at startup.
 2. **In your project, ask for step 0**: "let's set up the project". The `harness-init` skill
    interviews you —starting with the language of the documents— and writes the `CLAUDE.md` the rest
    of the harness needs to know which commands to run. If you already have one, it doesn't
    overwrite it: it reviews it and proposes changes.
-3. **Start the first feature** with "I want to add X". From there, each step names the next one.
+3. **Start the first feature** with "I want to add X". From there, each step ends asking for your
+   approval with buttons, and one of them goes straight on to the next step.
 
 **Ask for the steps in plain language.** Inside the plugin everything carries a prefix
 —`goharness:implement-task`, `goharness:dod-checker`— and the bare name only resolves if the skill
@@ -37,7 +55,9 @@ lives in your repo. The phrases in the "Asked for by saying" column trigger each
 description, and those **don't depend on the prefix**. They work in English and in Spanish.
 
 To update: `claude plugin marketplace update goharness`, then
-`claude plugin update goharness@goharness`, and restart the session.
+`claude plugin update goharness@goharness`, and restart the session. To uninstall:
+`claude plugin uninstall goharness@goharness`, adding `--scope project` (or `local`) if it was
+installed there.
 
 **If you had the Spanish edition installed** (`goharness-es`), uninstall it first. Both answer to
 the same phrases, so with the two installed you can't tell which one is running a step.
@@ -56,10 +76,11 @@ the same phrases, so with the two installed you can't tell which one is running 
 | 5 | code + tests + one commit per task | skill `implement-task` (TDD) | "let's implement T3" |
 | 6 | verdict per task (in the chat) | subagent `dod-checker` | "verify T3" |
 | 7 | `e2e-tests-plan.md` + `e2e-test-report.md` — **conditional** | skill `verify-e2e` | "let's verify e2e" |
-| 8 | hygiene run + closing commit | skill `close-feature` | "let's close the feature" |
+| 8 | hygiene run + dependency audit + closing commit | skill `close-feature` | "let's close the feature" |
 
 Step 0 runs once per repo; steps 1 to 8, once per feature. All the paperwork lives in
-`docs/YYYY-MM-DD-<feature>/`.
+`docs/YYYY-MM-DD-<feature>/`. A change that needs no design takes a shorter path (see
+[What the cycle adapts to](#what-the-cycle-adapts-to)).
 
 **Step 7 is not for every feature.** Its `design.md` declares whether there is a navigable
 surface —something to open with a URL or a `file://`—, per feature and not per project. Without
@@ -84,7 +105,7 @@ that no longer describes what exists or a missing task are not fixed where they 
 enter through the producer of the highest document they touch —`specify` with a short amendment,
 `planning-tasks` for the plan— and cascade down. Every `meets` that relied on what was amended stops
 being valid, and its task goes back to `in progress` with the yes. What belongs to another feature
-goes to the project backlog, `docs/pendientes.md`, which the next brainstorming reads. The eight
+goes to the project backlog, `docs/pendientes.md`, which the next brainstorming reads. The nine
 classes and their paths are in the router, under "When something changes midway".
 
 The last three check different things and none replaces another: `dod-checker` asks whether *one
@@ -92,6 +113,35 @@ task* meets its criteria; `verify-e2e`, whether *the whole feature* walks; `clos
 *all the verdicts are still true together* on the final state. And none of the three answers
 whether the screen looks the way it should: that is why, in a navigable feature, step 8 starts with
 the person looking at it.
+
+**Step 8 also looks at the dependencies.** It runs the auditor the contract declares —`npm audit`,
+`pip-audit`…— on the state before the feature and on the final one, and compares them. Only what
+appears in the final list blocks the closing, whether it came directly or through another package;
+what was already there goes to the backlog.
+
+---
+
+## What the cycle adapts to
+
+Each of these turns on only when the project needs it. A project without them gets nothing extra.
+
+- **A short change.** "short change: …" (`cambio corto: …`) skips brainstorming, `design.md` and,
+  unless an amended criterion has an e2e case, step 7. It is short only if it changes no structure
+  —no new unit, interface, table or migration—; `specify` checks that and, when it doesn't hold,
+  offers the feature path. The red test first, the verdict and the closing stay.
+- **Services and a database.** If the tests need Postgres, a queue or secrets, `harness-init` adds a
+  block to the contract: the correctness command brings the services up by itself (Testcontainers,
+  or the runner's global setup), each test starts from a known state, committed migrations are never
+  edited and apply from scratch in hygiene, and secrets stay out of the repo.
+- **A forge: GitHub.** With a GitHub remote, each feature gets its own branch and the closing has two
+  times: hygiene, push and a pull request opened with your yes; then, when you come back, the CI of
+  its last commit decides —green closes it, red reopens a task—. Reviews are merged without squash,
+  so one commit per task survives in `main`. Credentials are your `gh` session. No other forge is
+  supported: with another remote, `harness-init` leaves the forge out.
+- **Living documentation.** `docs/system/` describes what the project is today, one file per area,
+  and `docs/INDEX.md` keeps one line per closed feature. Each `design.md` proposes its changes to
+  `docs/system/`, and the closing applies them. `brainstorming` and `specify` read the system and the
+  index first, and open only the feature folders the index points to.
 
 ---
 
@@ -131,11 +181,15 @@ document: they are **different regions with different owners**.
 ### The gate travels with the step
 
 There is no gate configuration file, deliberately: each gate is prose inside the skill that owns the
-step, so you can't read the step without reading its gate. The mode is said **when invoking**
-(`--modo corrido`, `--modo autonomo`), not in a JSON.
+step, so you can't read the step without reading its gate. The approvals of brainstorming, the
+spec and the plan are asked as a choice: approve and continue with the next step, approve and
+continue later, or request changes. The mode is said **when invoking** (`--modo corrido`,
+`--modo autonomo`) or picked where it is offered —the plan's approval offers doing every task in a
+row—, never in a JSON.
 
 And waivers have **their own vocabulary, which is never inferred**: "let's implement T3, T4 and T5"
-is a list, not a waiver of the gate between tasks.
+is a list, not a waiver of the gate between tasks. Even in a run, every task is verified and the run
+stops on any verdict other than `meets`.
 
 ### `done` means verified
 
@@ -232,28 +286,26 @@ Seven subagents, **three** with write permission, and each one writes a differen
 
 ## Status and known limits
 
-The harness works end to end: the full cycle ran three times on the calculator, the second with
-nine tasks, 37 tests and six of six e2e cases green. The move to English was checked with the same
-evals before and after (`brainstorming` and `specify`, in [`bench/`](bench/)): 44/47 on the Spanish
-0.5.2, 45/45 evaluated on the English core.
+The harness works end to end. It was built on a calculator —three features in Spanish, then a full
+run in each language from an empty folder, installed from the marketplace— and then carried the
+real runs of 0.7 to 0.10 on `socios`, a members' registry with Postgres, a GitHub forge and a history
+of closed features. The two skills with evals are checked against both projects, frozen in
+[`bench/`](bench/): 69/69 in 1.0, with no regression against 0.6.
 
 This is what still doesn't hold on its own, and it is here because a method that doesn't say where
 it is fragile reads as if it weren't. The full record is in [`LESSONS.md`](LESSONS.md).
 
 - **The visual reference hasn't run on a real feature yet.** It was born from a redesign that closed
   all green and far from its mockup.
-- **The routing of the e2e cycle has never been exercised.** It ran seven times —the last four in
-  phase 6— and all were green, so the failure path —`causa: test` / `codigo` / `spec`— still has zero runs.
+- **The routing of the e2e cycle is half exercised.** A real `causa: test` failure was routed in the
+  0.7 runs; `codigo` and `spec` still have zero runs.
 - **There is no independent evidence of TDD order.** The commit per task proves the task was a unit
-  of work, not that the test was written first: it brings both together.
+  of work, not that the test was written first. Two commits per task would prove it and cost more
+  than the risk: it is an accepted limit.
 - **The approval gates are instructions, not mechanisms.** No tool-call boundary means "the plan was
   approved" — except that the `Workflow` tool's return is an exact boundary, and `planning-tasks`
   uses it.
-- **Both languages have a full run, on a small project.** A calculator built from an empty folder
-  and installed from the marketplace ran two features in English and two in Spanish, all nine steps
-  each, green, with no keyword escaping into the other language. What they found is in
-  [`LESSONS.md`](LESSONS.md#the-english-run-of-phase-6) (L64–L71). A bigger project, or a binding
-  visual reference, hasn't run yet.
+- **The only forge is GitHub.**
 
 ---
 

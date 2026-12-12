@@ -153,7 +153,9 @@ its `CLAUDE.md`. Keeping both working means four things when you edit:
 - **`scrub.py`** — removes personal data (home paths, username, connected services) from results.
   The runner applies it to every run, because the results are committed to a public repo.
 - **`results/`** — one folder per run of the bench, each with a `README.md` that summarizes it.
-  The reference is [`2026-09-29-baseline-0.5.2`](bench/results/2026-09-29-baseline-0.5.2/README.md).
+  A new run is compared against [`2026-09-30-phase3-en`](bench/results/2026-09-30-phase3-en/README.md)
+  (0.6, for the evals that existed then) and against the latest one,
+  [`2026-12-12-1.0`](bench/results/2026-12-12-1.0/README.md).
 
 The recipe:
 
